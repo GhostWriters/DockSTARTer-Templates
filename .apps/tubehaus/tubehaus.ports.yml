@@ -1,0 +1,4 @@
+services:
+  tubehaus-web<__instance>:
+    ports:
+      - ${TUBEHAUS<__INSTANCE>__PORT_8080?}:8080

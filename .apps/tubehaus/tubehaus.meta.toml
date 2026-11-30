@@ -1,0 +1,16 @@
+[app]
+description = "A private YouTube client: self-hosted web version (one docker compose) and native apps for Android, Windows, macOS, Linux and iPad/iPhone. No Google account, no tracking."
+helptext = "{{|App|}}TubeHaus{{[-]}} is a self-hosted YouTube frontend with subscriptions, playback, offline saving, SponsorBlock, Cloudflare WARP, and bgutil PO-token support."
+website = "https://github.com/biolend83/tubehaus"
+
+["tubehaus<__instance>:HT_PUBLIC_URL"]
+helpline = "Public URL where browsers open TubeHaus (e.g. http://localhost:8080)."
+
+["tubehaus<__instance>:HT_WARP"]
+helpline = "Enable Cloudflare WARP inside container (1 = enabled, 0 = disabled)."
+
+["tubehaus<__instance>:HT_PROXY"]
+helpline = "Optional proxy for YouTube requests (host:port)."
+
+["tubehaus<__instance>:HT_VID_PREFETCH"]
+helpline = "Number of videos to prefetch ahead (0 to save traffic, default 4)."

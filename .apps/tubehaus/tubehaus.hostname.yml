@@ -1,0 +1,3 @@
+services:
+  tubehaus<__instance>:
+    hostname: ${TUBEHAUS<__INSTANCE>__HOSTNAME?}

@@ -1,0 +1,3 @@
+services:
+  tubehaus<__instance>:
+    image: ghcr.io/biolend83/tubehaus:${TUBEHAUS<__INSTANCE>__TAG?}
