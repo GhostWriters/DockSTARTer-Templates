@@ -15,4 +15,4 @@ Open the web UI at:
 http://<host-ip>:8080
 ```
 
-On first launch, check `docker logs tubehaus` for the initial setup code.
+Set `HT_PUBLIC_URL` in `.env.app.tubehaus` to your server's externally reachable URL (for example `http://<host-ip>:8080` or `https://tube.example.com`) so links and redirects work from remote devices. On first launch, check `docker logs tubehaus` for the initial setup code.

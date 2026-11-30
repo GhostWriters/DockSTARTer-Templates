@@ -6,6 +6,8 @@ services:
       - TZ=${TZ?}
     cap_add:
       - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
     init: true
     restart: ${TUBEHAUS<__INSTANCE>__RESTART?}
     volumes:
@@ -25,13 +27,14 @@ services:
     restart: ${TUBEHAUS<__INSTANCE>__RESTART?}
     environment:
       - TUBEHAUS_SITE=:8080
-      - TUBEHAUS_SERVER=${TUBEHAUS<__INSTANCE>__CONTAINER_NAME?}:3010
+      - TUBEHAUS_SERVER=tubehaus<__instance>:3010
       - TUBEHAUS_AUTH=auto
     depends_on:
-      - tubehaus<__instance>
+      tubehaus<__instance>:
+        condition: service_healthy
 
   tubehaus-bgutil<__instance>:
     image: brainicism/bgutil-ytdlp-pot-provider:latest
     container_name: ${TUBEHAUS<__INSTANCE>__CONTAINER_NAME?}-bgutil
     restart: ${TUBEHAUS<__INSTANCE>__RESTART?}
-    network_mode: service:${TUBEHAUS<__INSTANCE>__CONTAINER_NAME?}
+    network_mode: service:tubehaus<__instance>

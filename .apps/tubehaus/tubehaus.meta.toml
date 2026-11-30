@@ -4,7 +4,7 @@ helptext = "{{|App|}}TubeHaus{{[-]}} is a self-hosted YouTube frontend with subs
 website = "https://github.com/biolend83/tubehaus"
 
 ["tubehaus<__instance>:HT_PUBLIC_URL"]
-helpline = "Public URL where browsers open TubeHaus (e.g. http://localhost:8080)."
+helpline = "Externally reachable URL where browsers open TubeHaus (e.g. http://<host-ip>:8080 or https://tube.example.com). Leave blank to infer from request."
 
 ["tubehaus<__instance>:HT_WARP"]
 helpline = "Enable Cloudflare WARP inside container (1 = enabled, 0 = disabled)."
