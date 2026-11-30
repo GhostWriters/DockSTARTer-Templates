@@ -1,0 +1,7 @@
+services:
+  tubehaus<__instance>:
+    image: ghcr.io/biolend83/tubehaus:${TUBEHAUS<__INSTANCE>__TAG?}
+  tubehaus<__instance>-web:
+    image: ghcr.io/biolend83/tubehaus-web:${TUBEHAUS<__INSTANCE>___WEB__TAG?}
+  tubehaus<__instance>-bgutil:
+    image: brainicism/bgutil-ytdlp-pot-provider:${TUBEHAUS<__INSTANCE>___BGUTIL__TAG?}
