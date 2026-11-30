@@ -1,0 +1,18 @@
+# Octo
+
+[![GitHub Stars](https://img.shields.io/github/stars/winters27/octo?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/winters27/octo)
+[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/octo)
+
+## Description
+
+[Octo](https://github.com/winters27/octo) turns Navidrome into a self-hosted music service — search beyond your library, stream anything instantly, and keep what you love, powered by `octo-yt-dlp-shim`, `slskd`, and `octo-sonic`.
+
+## Install/Setup
+
+Point your Subsonic client (or Octo Web UI) to:
+
+```text
+http://<host-ip>:5274
+```
+
+Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network), and set `OCTO__SLSKD__USERNAME` / `OCTO__SLSKD__PASSWORD` (i.e. `OCTO___SLSKD__USERNAME` and `OCTO___SLSKD__PASSWORD`) in `.env` (both must be non-empty for `slskd` to start). `slskd` binds its Web UI to `127.0.0.1:5030` by default.

@@ -1,0 +1,22 @@
+[app]
+description = "Turn Navidrome into a self-hosted music service - search beyond your library, stream anything instantly, and keep what you love."
+helptext = "{{|App|}}Octo{{[-]}} sits in front of Navidrome as a Subsonic proxy, adding instant YouTube Music and Soulseek search, streaming, downloading, lyrics, and sonic radio."
+website = "https://github.com/winters27/octo"
+
+["octo<__instance>:Subsonic__Url"]
+helpline = "Upstream Navidrome/Subsonic URL (e.g. http://navidrome:4533)."
+
+["octo<__instance>:Subsonic__AdminUsername"]
+helpline = "Optional Navidrome admin username for automatic library detection and rescans."
+
+["octo<__instance>:Subsonic__AdminPassword"]
+helpline = "Optional Navidrome admin password."
+
+["octo<__instance>:Subsonic__DownloadSource"]
+helpline = "Primary download source (Soulseek, YouTube, or Auto)."
+
+["octo<__instance>:LastFm__ApiKey"]
+helpline = "Optional Last.fm API key for radio and discovery."
+
+["octo<__instance>:LastFm__ApiSecret"]
+helpline = "Optional Last.fm API shared secret for authenticated/signed requests."
