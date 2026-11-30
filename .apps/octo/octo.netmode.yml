@@ -1,3 +1,0 @@
-services:
-  octo<__instance>:
-    network_mode: ${OCTO<__INSTANCE>__NETWORK_MODE?}
