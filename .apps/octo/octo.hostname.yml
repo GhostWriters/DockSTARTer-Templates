@@ -1,3 +1,9 @@
 services:
   octo<__instance>:
     hostname: ${OCTO<__INSTANCE>__HOSTNAME?}
+  octo<__instance>-ytdlpshim:
+    hostname: ${OCTO<__INSTANCE>___YTDLPSHIM__HOSTNAME?}
+  octo<__instance>-sonic:
+    hostname: ${OCTO<__INSTANCE>___SONIC__HOSTNAME?}
+  octo<__instance>-slskd:
+    hostname: ${OCTO<__INSTANCE>___SLSKD__HOSTNAME?}

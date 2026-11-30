@@ -15,4 +15,4 @@ Point your Subsonic client (or Octo Web UI) to:
 http://<host-ip>:5274
 ```
 
-Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network), and set `OCTO__SLSKD_USERNAME` / `OCTO__SLSKD_PASSWORD` in `.env`. `slskd` binds its Web UI to `127.0.0.1:5030` by default.
+Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network), and set `OCTO__SLSKD__USERNAME` / `OCTO__SLSKD__PASSWORD` (i.e. `OCTO___SLSKD__USERNAME` and `OCTO___SLSKD__PASSWORD`) in `.env` (both must be non-empty for `slskd` to start). `slskd` binds its Web UI to `127.0.0.1:5030` by default.

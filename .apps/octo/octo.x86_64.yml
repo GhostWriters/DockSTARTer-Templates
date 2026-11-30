@@ -1,3 +1,9 @@
 services:
   octo<__instance>:
     image: ghcr.io/winters27/octo:${OCTO<__INSTANCE>__TAG?}
+  octo<__instance>-ytdlpshim:
+    image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>___YTDLPSHIM__TAG?}
+  octo<__instance>-sonic:
+    image: ghcr.io/winters27/octo-sonic:${OCTO<__INSTANCE>___SONIC__TAG?}
+  octo<__instance>-slskd:
+    image: slskd/slskd:${OCTO<__INSTANCE>___SLSKD__TAG?}

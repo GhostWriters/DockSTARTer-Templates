@@ -6,40 +6,42 @@ services:
       - ASPNETCORE_ENVIRONMENT=Production
       - TZ=${TZ?}
       - Library__DownloadPath=/music
-      - Soulseek__Username=${OCTO<__INSTANCE>__SLSKD_USERNAME?}
-      - Soulseek__Password=${OCTO<__INSTANCE>__SLSKD_PASSWORD?}
+      - Soulseek__Username=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
+      - Soulseek__Password=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
     restart: ${OCTO<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/config:/app/config
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
     depends_on:
-      octo-yt-dlp-shim<__instance>:
+      octo<__instance>-ytdlpshim:
         condition: service_started
-      octo-slskd<__instance>:
+      octo<__instance>-slskd:
         condition: service_started
-      octo-sonic<__instance>:
+      octo<__instance>-sonic:
         condition: service_healthy
 
-  octo-yt-dlp-shim<__instance>:
-    image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>__TAG?}
-    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-yt-dlp-shim
-    restart: ${OCTO<__INSTANCE>__RESTART?}
+  octo<__instance>-ytdlpshim:
+    container_name: ${OCTO<__INSTANCE>___YTDLPSHIM__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>___ytdlpshim
     environment:
-      - DOWNLOAD_ROOT=/music
-      - YTDLP_PATH=/opt/ytdlp/yt-dlp
-      - META_DB_PATH=/var/lib/ytshim/meta.db
-      - YTDLP_PLAYER_CLIENT=visionos
+      - TZ=${TZ?}
+    restart: ${OCTO<__INSTANCE>___YTDLPSHIM__RESTART?}
     volumes:
-      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytdlp-cache:/root/.cache/yt-dlp
-      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytshim-cache:/var/lib/ytshim
-      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytdlp-bin:/opt/ytdlp
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytdlp-cache:/root/.cache/yt-dlp
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytshim-cache:/var/lib/ytshim
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytdlp-bin:/opt/ytdlp
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
 
-  octo-sonic<__instance>:
-    image: ghcr.io/winters27/octo-sonic:${OCTO<__INSTANCE>__TAG?}
-    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-sonic
-    restart: ${OCTO<__INSTANCE>__RESTART?}
+  octo<__instance>-sonic:
+    container_name: ${OCTO<__INSTANCE>___SONIC__CONTAINER_NAME?}
+    environment:
+      - TZ=${TZ?}
+      - MUSIC_ROOT=/music
+      - ANALYSE_CONCURRENCY=1
+      - SONIC_ENABLED=true
+    restart: ${OCTO<__INSTANCE>___SONIC__RESTART?}
     init: true
     read_only: true
     tmpfs:
@@ -49,11 +51,8 @@ services:
     security_opt:
       - no-new-privileges:true
     user: "65534:65534"
-    environment:
-      - MUSIC_ROOT=/music
-      - ANALYSE_CONCURRENCY=1
-      - SONIC_ENABLED=true
     volumes:
+      - /etc/localtime:/etc/localtime:ro
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music:ro
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
@@ -62,17 +61,16 @@ services:
       retries: 5
       start_period: 10s
 
-  octo-slskd<__instance>:
-    image: slskd/slskd:latest
-    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-slskd
-    restart: ${OCTO<__INSTANCE>__RESTART?}
+  octo<__instance>-slskd:
+    container_name: ${OCTO<__INSTANCE>___SLSKD__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>___slskd
     environment:
-      - SLSKD_REMOTE_CONFIGURATION=false
-      - SLSKD_DOWNLOADS_DIR=/music
-      - SLSKD_USERNAME=${OCTO<__INSTANCE>__SLSKD_USERNAME?}
-      - SLSKD_PASSWORD=${OCTO<__INSTANCE>__SLSKD_PASSWORD?}
-      - SLSKD_SHARE_FILTER=[\\/]\.octo-;\.octo-tmp$$;\.part$$;\.tmp$$
+      - TZ=${TZ?}
+      - SLSKD_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
+      - SLSKD_PASSWORD=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
+    restart: ${OCTO<__INSTANCE>___SLSKD__RESTART?}
     volumes:
-      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/slskd-state:/app
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-slskd:/app
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/share:ro
