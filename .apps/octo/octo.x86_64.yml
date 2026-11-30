@@ -1,0 +1,3 @@
+services:
+  octo<__instance>:
+    image: ghcr.io/winters27/octo:${OCTO<__INSTANCE>__TAG?}

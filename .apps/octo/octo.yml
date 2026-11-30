@@ -1,0 +1,69 @@
+services:
+  octo<__instance>:
+    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - TZ=${TZ?}
+      - Library__DownloadPath=/music
+      - YouTube__ShimUrl=http://octo-yt-dlp-shim<__instance>:8080
+      - Soulseek__BaseUrl=http://octo-slskd<__instance>:5030
+      - RadioSources__SonicUrl=http://octo-sonic<__instance>:8080
+    restart: ${OCTO<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/config:/app/config
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+    depends_on:
+      - octo-yt-dlp-shim<__instance>
+      - octo-slskd<__instance>
+
+  octo-yt-dlp-shim<__instance>:
+    image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>__TAG?}
+    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-yt-dlp-shim
+    restart: ${OCTO<__INSTANCE>__RESTART?}
+    environment:
+      - DOWNLOAD_ROOT=/music
+      - YTDLP_PATH=/opt/ytdlp/yt-dlp
+      - META_DB_PATH=/var/lib/ytshim/meta.db
+      - YTDLP_PLAYER_CLIENT=visionos
+    volumes:
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytdlp-cache:/root/.cache/yt-dlp
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytshim-cache:/var/lib/ytshim
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/ytdlp-bin:/opt/ytdlp
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+
+  octo-sonic<__instance>:
+    image: ghcr.io/winters27/octo-sonic:${OCTO<__INSTANCE>__TAG?}
+    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-sonic
+    restart: ${OCTO<__INSTANCE>__RESTART?}
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "65534:65534"
+    environment:
+      - MUSIC_ROOT=/music
+      - ANALYSE_CONCURRENCY=1
+      - SONIC_ENABLED=true
+    volumes:
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music:ro
+
+  octo-slskd<__instance>:
+    image: slskd/slskd:latest
+    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-slskd
+    restart: ${OCTO<__INSTANCE>__RESTART?}
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_DOWNLOADS_DIR=/music
+      - SLSKD_USERNAME=slskd
+      - SLSKD_PASSWORD=slskd
+      - SLSKD_SHARE_FILTER=[\\/]\.octo-;\.octo-tmp$$;\.part$$;\.tmp$$
+    volumes:
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/slskd-state:/app
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/share:ro
