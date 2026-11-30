@@ -5,7 +5,7 @@
 
 ## Description
 
-[Octo](https://github.com/winters27/octo) is a Subsonic proxy for Navidrome that adds YouTube Music (`octo-yt-dlp-shim`), Soulseek (`slskd`), and sonic audio analysis (`octo-sonic`) for search, streaming, downloading, and radio.
+[Octo](https://github.com/winters27/octo) turns Navidrome into a self-hosted music service — search beyond your library, stream anything instantly, and keep what you love, powered by `octo-yt-dlp-shim`, `slskd`, and `octo-sonic`.
 
 ## Install/Setup
 
@@ -15,4 +15,4 @@ Point your Subsonic client (or Octo Web UI) to:
 http://<host-ip>:5274
 ```
 
-Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network). `slskd` is available on port `5030` (default credentials `slskd` / `slskd`).
+Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network), and set `OCTO__SLSKD_USERNAME` / `OCTO__SLSKD_PASSWORD` in `.env`. `slskd` binds its Web UI to `127.0.0.1:5030` by default.

@@ -6,17 +6,20 @@ services:
       - ASPNETCORE_ENVIRONMENT=Production
       - TZ=${TZ?}
       - Library__DownloadPath=/music
-      - YouTube__ShimUrl=http://octo-yt-dlp-shim<__instance>:8080
-      - Soulseek__BaseUrl=http://octo-slskd<__instance>:5030
-      - RadioSources__SonicUrl=http://octo-sonic<__instance>:8080
+      - Soulseek__Username=${OCTO<__INSTANCE>__SLSKD_USERNAME?}
+      - Soulseek__Password=${OCTO<__INSTANCE>__SLSKD_PASSWORD?}
     restart: ${OCTO<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/config:/app/config
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
     depends_on:
-      - octo-yt-dlp-shim<__instance>
-      - octo-slskd<__instance>
+      octo-yt-dlp-shim<__instance>:
+        condition: service_started
+      octo-slskd<__instance>:
+        condition: service_started
+      octo-sonic<__instance>:
+        condition: service_healthy
 
   octo-yt-dlp-shim<__instance>:
     image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>__TAG?}
@@ -52,16 +55,22 @@ services:
       - SONIC_ENABLED=true
     volumes:
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music:ro
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   octo-slskd<__instance>:
     image: slskd/slskd:latest
     container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}-slskd
     restart: ${OCTO<__INSTANCE>__RESTART?}
     environment:
-      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_REMOTE_CONFIGURATION=false
       - SLSKD_DOWNLOADS_DIR=/music
-      - SLSKD_USERNAME=slskd
-      - SLSKD_PASSWORD=slskd
+      - SLSKD_USERNAME=${OCTO<__INSTANCE>__SLSKD_USERNAME?}
+      - SLSKD_PASSWORD=${OCTO<__INSTANCE>__SLSKD_PASSWORD?}
       - SLSKD_SHARE_FILTER=[\\/]\.octo-;\.octo-tmp$$;\.part$$;\.tmp$$
     volumes:
       - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/slskd-state:/app

@@ -17,3 +17,6 @@ helpline = "Primary download source (Soulseek, YouTube, or Auto)."
 
 ["octo<__instance>:LastFm__ApiKey"]
 helpline = "Optional Last.fm API key for radio and discovery."
+
+["octo<__instance>:LastFm__ApiSecret"]
+helpline = "Optional Last.fm API shared secret for authenticated/signed requests."
