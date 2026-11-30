@@ -1,3 +1,5 @@
 services:
   tubehaus<__instance>:
     hostname: ${TUBEHAUS<__INSTANCE>__HOSTNAME?}
+  tubehaus<__instance>-web:
+    hostname: ${TUBEHAUS<__INSTANCE>___WEB__HOSTNAME?}
