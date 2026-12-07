@@ -37,3 +37,10 @@ To send the app's traffic through hotio's VPN, see
 Each image may keep the app's own settings in a different place inside the
 config folder, so back up the folder before switching an app that's already set
 up, and check its settings afterwards.
+
+### Default Login
+
+Every image starts NZBGet with its stock login, username `nzbget` and password
+`tegbzn6789`. Change it straight away in NZBGet's Settings → Security. With
+linuxserver's or the official image you can set it instead with `NZBGET_USER`
+and `NZBGET_PASS` in `.env.app.nzbget`, which apply on every start.

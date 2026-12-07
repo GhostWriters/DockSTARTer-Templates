@@ -87,7 +87,7 @@ helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN 
 helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
 
 ["nzbget<__instance>:NZBGET_USER"]
-helpline = "official image only: the web UI's username, set on every start. Blank keeps the one in nzbget.conf."
+helpline = "linuxserver and official images: the web UI's username, set on every start. Blank keeps the one in nzbget.conf."
 
 ["nzbget<__instance>:NZBGET_PASS"]
-helpline = "official image only: the web UI's password, set on every start. Blank keeps the one in nzbget.conf."
+helpline = "linuxserver and official images: the web UI's password, set on every start. Blank keeps the one in nzbget.conf."
