@@ -1,0 +1,79 @@
+[app]
+description = "Meta search for NZB indexers"
+helptext = "{{|App|}}NZBHydra2{{[-]}} is a meta search for NZB indexers. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+website = "https://github.com/theotherp/nzbhydra2"
+
+["NZBHYDRA2<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Switching on an existing install starts with a fresh config."
+
+[["NZBHYDRA2<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["NZBHYDRA2<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Always use linuxserver's image (lscr.io/linuxserver/nzbhydra2), even if the default changes."
+
+[["NZBHYDRA2<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/nzbhydra2), with its built-in WireGuard VPN."
+
+["nzbhydra2<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
+
+["nzbhydra2<__instance>:VPN_ENABLED"]
+helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
+
+["nzbhydra2<__instance>:VPN_CONF"]
+helpline = "hotio image only: the WireGuard config's name in /config/wireguard, without .conf."
+
+["nzbhydra2<__instance>:VPN_PROVIDER"]
+helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
+
+["nzbhydra2<__instance>:VPN_LAN_NETWORK"]
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks."
+
+["nzbhydra2<__instance>:VPN_LAN_LEAK_ENABLED"]
+helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
+
+["nzbhydra2<__instance>:VPN_EXPOSE_PORTS_ON_LAN"]
+helpline = "hotio image only: extra ports to open to the LAN, e.g. 8118/tcp for Privoxy."
+
+["nzbhydra2<__instance>:VPN_AUTO_PORT_FORWARD"]
+helpline = "hotio image only: 'true' gets a forwarded port from proton or pia."
+
+["nzbhydra2<__instance>:VPN_PORT_REDIRECTS"]
+helpline = "hotio image only: static port redirects, e.g. 3000@3001/tcp."
+
+["nzbhydra2<__instance>:VPN_HEALTHCHECK_ENABLED"]
+helpline = "hotio image only: 'true' stops the container when the VPN connectivity check fails."
+
+["nzbhydra2<__instance>:VPN_NAMESERVERS"]
+helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["nzbhydra2<__instance>:VPN_PIA_USER"]
+helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
+
+["nzbhydra2<__instance>:VPN_PIA_PASS"]
+helpline = "hotio image only: PIA password, used with VPN_PROVIDER pia."
+
+["nzbhydra2<__instance>:VPN_PIA_PREFERRED_REGION"]
+helpline = "hotio image only: PIA region. Blank picks a random server."
+
+["nzbhydra2<__instance>:VPN_PIA_DIP_TOKEN"]
+helpline = "hotio image only: PIA dedicated IP token, if you have one."
+
+["nzbhydra2<__instance>:VPN_PIA_PORT_FORWARD_PERSIST"]
+helpline = "hotio image only: PIA port forward persistence, used with VPN_PROVIDER pia (see hotio's docs)."
+
+["nzbhydra2<__instance>:PRIVOXY_ENABLED"]
+helpline = "hotio image only: 'true' runs the Privoxy proxy on port 8118."
+
+["nzbhydra2<__instance>:UNBOUND_ENABLED"]
+helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN is off."
+
+["nzbhydra2<__instance>:UNBOUND_NAMESERVERS"]
+helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
