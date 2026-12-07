@@ -34,7 +34,7 @@ helpline = "hotio image only: the WireGuard config's name in /config/wireguard, 
 helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
 
 ["tautulli<__instance>:VPN_LAN_NETWORK"]
-helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks."
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks. Defaults to GLOBAL_LAN_NETWORK."
 
 ["tautulli<__instance>:VPN_LAN_LEAK_ENABLED"]
 helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."

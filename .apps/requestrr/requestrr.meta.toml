@@ -1,10 +1,10 @@
 [app]
 description = "{{|App|}}Requestrr{{[-]}} is a chatbot used to simplify using services like {{|App|}}Sonarr{{[-]}}/{{|App|}}Radarr{{[-]}}/{{|App|}}Lidarr{{[-]}}/{{|App|}}Overseerr{{[-]}}/{{|App|}}Ombi{{[-]}} via the use of chat!"
-helptext = "{{|App|}}Requestrr{{[-]}} is a chatbot used to simplify using services like {{|App|}}Sonarr{{[-]}}/{{|App|}}Radarr{{[-]}}/{{|App|}}Lidarr{{[-]}}/{{|App|}}Overseerr{{[-]}}/{{|App|}}Ombi{{[-]}} via the use of chat! It can run thomst08's image or hotio's, which adds a built-in WireGuard VPN."
+helptext = "{{|App|}}Requestrr{{[-]}} is a chatbot used to simplify using services like {{|App|}}Sonarr{{[-]}}/{{|App|}}Radarr{{[-]}}/{{|App|}}Lidarr{{[-]}}/{{|App|}}Overseerr{{[-]}}/{{|App|}}Ombi{{[-]}} via the use of chat! It can run the developer's own image or hotio's, which adds a built-in WireGuard VPN."
 website = "https://github.com/thomst08/requestrr/wiki"
 
 ["REQUESTRR<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, thomst08 for thomst08's (the developer's own), hotio for hotio's (built-in WireGuard VPN). Both use the same config folder, but files thomst08's image created may be owned by root and need chown to your user before hotio can change them."
+helpline = "Which image to run: blank for the template's default, official for the developer's own (thomst08/requestrr), hotio for hotio's (built-in WireGuard VPN). Both use the same config folder, but files the official image created may be owned by root and need chown to your user before hotio can change them."
 
 [["REQUESTRR<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
@@ -12,9 +12,9 @@ label = "Default"
 help = "Follow the template's default image."
 
 [["REQUESTRR<__INSTANCE>__IMAGE_SOURCE".options]]
-value = "'thomst08'"
-label = "thomst08"
-help = "Always use thomst08's image (thomst08/requestrr), even if the default changes."
+value = "'official'"
+label = "Official"
+help = "Always use the developer's own image (thomst08/requestrr), even if the default changes."
 
 [["REQUESTRR<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "'hotio'"
@@ -34,7 +34,7 @@ helpline = "hotio image only: the WireGuard config's name in /config/wireguard, 
 helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
 
 ["requestrr<__instance>:VPN_LAN_NETWORK"]
-helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks."
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks. Defaults to GLOBAL_LAN_NETWORK."
 
 ["requestrr<__instance>:VPN_LAN_LEAK_ENABLED"]
 helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
