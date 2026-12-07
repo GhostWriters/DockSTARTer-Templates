@@ -4,7 +4,7 @@ helptext = "{{|App|}}Plex{{[-]}} organizes video, music and photos from personal
 website = "https://plex.tv/"
 
 ["PLEX<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Switching on an existing install starts with a fresh config."
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
 
 [["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
