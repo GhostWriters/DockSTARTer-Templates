@@ -7,9 +7,10 @@ status: deprecated
 
 DEPRECATION NOTICE: This image is deprecated as of 2024-02-28 and replaced with [Lyrion Music Server](lyrionmusicserver.md).
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/doliana/logitech-media-server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/doliana/logitech-media-server)
-[![GitHub Stars](https://img.shields.io/github/stars/DOliana/docker-image-logitech-media-server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/DOliana/docker-image-logitech-media-server)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/logitechmediaserver)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/doliana/logitech-media-server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/doliana/logitech-media-server) [![GitHub Stars](https://img.shields.io/github/stars/DOliana/docker-image-logitech-media-server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/DOliana/docker-image-logitech-media-server) |
+| ---: | --- |
 
 ## Description
 

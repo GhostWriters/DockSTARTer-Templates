@@ -1,8 +1,11 @@
 # Plex
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/plex?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/plex)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-plex)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/plex)
+
+| **lsio** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/plex?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/plex) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-plex) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fplex-607D8B?style=flat-square&logo=github)](https://github.com/hotio/plex/pkgs/container/plex) [![GitHub Stars](https://img.shields.io/github/stars/hotio/plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/plex) |
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/plexinc/pms-docker?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/plexinc/pms-docker) [![GitHub Stars](https://img.shields.io/github/stars/plexinc/pms-docker?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/plexinc/pms-docker) |
 
 ## Description
 

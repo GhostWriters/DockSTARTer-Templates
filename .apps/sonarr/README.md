@@ -1,8 +1,10 @@
 # Sonarr
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/sonarr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/sonarr)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-sonarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-sonarr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/sonarr)
+
+| **lsio** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/sonarr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/sonarr) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-sonarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-sonarr) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fsonarr-607D8B?style=flat-square&logo=github)](https://github.com/hotio/sonarr/pkgs/container/sonarr) [![GitHub Stars](https://img.shields.io/github/stars/hotio/sonarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/sonarr) |
 
 ## Description
 

@@ -1,8 +1,11 @@
 # Tautulli
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/tautulli?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/tautulli)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-tautulli?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-tautulli)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/tautulli)
+
+| **lsio** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/tautulli?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/tautulli) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-tautulli?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-tautulli) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Ftautulli-607D8B?style=flat-square&logo=github)](https://github.com/hotio/tautulli/pkgs/container/tautulli) [![GitHub Stars](https://img.shields.io/github/stars/hotio/tautulli?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/tautulli) |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-tautulli%2Ftautulli-607D8B?style=flat-square&logo=github)](https://github.com/Tautulli/Tautulli/pkgs/container/tautulli) [![GitHub Stars](https://img.shields.io/github/stars/Tautulli/Tautulli?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/Tautulli/Tautulli) |
 
 ## Description
 
