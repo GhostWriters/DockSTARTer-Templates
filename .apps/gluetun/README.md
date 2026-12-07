@@ -20,5 +20,5 @@ environment variables for your VPN provider.
 `.env` value to have Transmission use Gluetun
 
 ```env
-TRANSMISSION_NETWORK_MODE="container:gluetun"
+TRANSMISSION__NETWORK_MODE='service:gluetun'
 ```
