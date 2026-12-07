@@ -1,0 +1,82 @@
+[app]
+description = "Music download manager for Usenet and BitTorrent users"
+helptext = "{{|App|}}Lidarr{{[-]}} is a music download manager for Usenet and BitTorrent. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+website = "https://lidarr.audio/"
+
+["LIDARR<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Switching on an existing install starts with a fresh config."
+
+[["LIDARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["LIDARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Always use linuxserver's image (lscr.io/linuxserver/lidarr), even if the default changes."
+
+[["LIDARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/lidarr), with its built-in WireGuard VPN."
+
+["lidarr<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
+
+["lidarr<__instance>:VPN_ENABLED"]
+helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
+
+["lidarr<__instance>:VPN_CONF"]
+helpline = "hotio image only: the WireGuard config's name in /config/wireguard, without .conf."
+
+["lidarr<__instance>:VPN_PROVIDER"]
+helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
+
+["lidarr<__instance>:VPN_LAN_NETWORK"]
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks."
+
+["lidarr<__instance>:VPN_LAN_LEAK_ENABLED"]
+helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
+
+["lidarr<__instance>:VPN_EXPOSE_PORTS_ON_LAN"]
+helpline = "hotio image only: extra ports to open to the LAN, e.g. 8118/tcp for Privoxy."
+
+["lidarr<__instance>:VPN_AUTO_PORT_FORWARD"]
+helpline = "hotio image only: 'true' gets a forwarded port from proton or pia."
+
+["lidarr<__instance>:VPN_PORT_REDIRECTS"]
+helpline = "hotio image only: static port redirects, e.g. 3000@3001/tcp."
+
+["lidarr<__instance>:VPN_HEALTHCHECK_ENABLED"]
+helpline = "hotio image only: 'true' stops the container when the VPN connectivity check fails."
+
+["lidarr<__instance>:VPN_NAMESERVERS"]
+helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["lidarr<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
+
+["lidarr<__instance>:VPN_PIA_USER"]
+helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
+
+["lidarr<__instance>:VPN_PIA_PASS"]
+helpline = "hotio image only: PIA password, used with VPN_PROVIDER pia."
+
+["lidarr<__instance>:VPN_PIA_PREFERRED_REGION"]
+helpline = "hotio image only: PIA region. Blank picks a random server."
+
+["lidarr<__instance>:VPN_PIA_DIP_TOKEN"]
+helpline = "hotio image only: PIA dedicated IP token, if you have one."
+
+["lidarr<__instance>:VPN_PIA_PORT_FORWARD_PERSIST"]
+helpline = "hotio image only: PIA port forward persistence, used with VPN_PROVIDER pia (see hotio's docs)."
+
+["lidarr<__instance>:PRIVOXY_ENABLED"]
+helpline = "hotio image only: 'true' runs the Privoxy proxy on port 8118."
+
+["lidarr<__instance>:UNBOUND_ENABLED"]
+helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN is off."
+
+["lidarr<__instance>:UNBOUND_NAMESERVERS"]
+helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
