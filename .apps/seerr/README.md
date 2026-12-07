@@ -1,7 +1,10 @@
 # Seerr
 
-[![GitHub Stars](https://img.shields.io/github/stars/hotio/seerr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/seerr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/seerr)
+
+| **hotio** (default) | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fseerr-607D8B?style=flat-square&logo=github)](https://github.com/hotio/seerr/pkgs/container/seerr) [![GitHub Stars](https://img.shields.io/github/stars/hotio/seerr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/seerr) |
+| ---: | --- |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-seerr--team%2Fseerr-607D8B?style=flat-square&logo=github)](https://github.com/seerr-team/seerr/pkgs/container/seerr) [![GitHub Stars](https://img.shields.io/github/stars/seerr-team/seerr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/seerr-team/seerr) |
 
 ## Description
 

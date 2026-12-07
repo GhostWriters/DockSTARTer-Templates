@@ -1,8 +1,9 @@
 # Cloudflared
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/cloudflare/cloudflared?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/cloudflare/cloudflared)
-[![GitHub Stars](https://img.shields.io/github/stars/cloudflare/cloudflared?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/cloudflare/cloudflared)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/cloudflared)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/cloudflare/cloudflared?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/cloudflare/cloudflared) [![GitHub Stars](https://img.shields.io/github/stars/cloudflare/cloudflared?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/cloudflare/cloudflared) |
+| ---: | --- |
 
 ## Description
 

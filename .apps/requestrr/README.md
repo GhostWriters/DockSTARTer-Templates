@@ -1,8 +1,10 @@
 # Requestrr
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/thomst08/requestrr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/thomst08/requestrr)
-[![GitHub Stars](https://img.shields.io/github/stars/thomst08/requestrr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/thomst08/requestrr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/requestrr)
+
+| **official** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/thomst08/requestrr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/thomst08/requestrr) [![GitHub Stars](https://img.shields.io/github/stars/thomst08/requestrr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/thomst08/requestrr) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Frequestrr-607D8B?style=flat-square&logo=github)](https://github.com/hotio/requestrr/pkgs/container/requestrr) [![GitHub Stars](https://img.shields.io/github/stars/hotio/requestrr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/requestrr) |
 
 ## Description
 

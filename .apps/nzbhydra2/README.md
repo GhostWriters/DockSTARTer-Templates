@@ -1,8 +1,10 @@
 # NZBHydra 2
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/nzbhydra2?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/nzbhydra2)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-nzbhydra2?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-nzbhydra2)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/nzbhydra2)
+
+| **lsio** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/nzbhydra2?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/nzbhydra2) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-nzbhydra2?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-nzbhydra2) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fnzbhydra2-607D8B?style=flat-square&logo=github)](https://github.com/hotio/nzbhydra2/pkgs/container/nzbhydra2) [![GitHub Stars](https://img.shields.io/github/stars/hotio/nzbhydra2?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/nzbhydra2) |
 
 ## Description
 
