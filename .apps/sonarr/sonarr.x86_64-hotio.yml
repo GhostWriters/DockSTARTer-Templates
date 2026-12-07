@@ -1,0 +1,3 @@
+services:
+  sonarr<__instance>:
+    image: ghcr.io/hotio/sonarr:${SONARR<__INSTANCE>__TAG?}

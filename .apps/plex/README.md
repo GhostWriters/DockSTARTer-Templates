@@ -18,6 +18,34 @@ This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
 
+### Choosing an Image
+
+`PLEX__IMAGE_SOURCE` in `.env` picks which image runs (for an instance,
+`PLEX__<INSTANCE>__IMAGE_SOURCE`):
+
+| Value | Image |
+| --- | --- |
+| blank or `default` | the template's default image |
+| `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-plex/) `lscr.io/linuxserver/plex`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
+| `hotio` | [hotio's](https://hotio.dev/containers/plex/) `ghcr.io/hotio/plex`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+
+The settings in `.env.app.plex` are grouped by the image they apply to; the
+other image ignores them.
+
+To send the app's traffic through hotio's VPN, see
+[hotio's images](https://dockstarter.com/images/hotio/).
+
+Each image may keep the app's own settings in a different place inside the
+config folder, so back up the folder before switching an app that's already set
+up, and check its settings afterwards.
+
+The two images name some settings differently:
+
+| Purpose | linuxserver | hotio |
+| --- | --- | --- |
+| Claim the server | `PLEX_CLAIM` | `PLEX_CLAIM_TOKEN` |
+| Updates | `VERSION` (`docker`, `latest`, `public`, `plexpass`) | `PLEX_BETA_INSTALL` (`false`, `true` for the Plex Pass beta, or a URL to a Plex `.deb`) |
+
 ### Common Issue: Playback fails for certain media
 
 One possible resolution to this issue is to remove the codecs folder:
@@ -49,6 +77,9 @@ If you are starting the Plex container for the first time and cannot claim your
 server to set it up there are 3 methods you can try to resolve the issue:
 
 #### 1. Set the PLEX_CLAIM variable
+
+With hotio's image the variable is `PLEX_CLAIM_TOKEN` instead (see
+[Choosing an Image](#choosing-an-image)).
 
 ```bash
 docker stop plex
@@ -127,6 +158,9 @@ Edit `~/.config/compose/.env.app.plex` and set:
 ```bash
 VERSION=plexpass
 ```
+
+With hotio's image, set `PLEX_BETA_INSTALL='true'` instead to install the Plex
+Pass beta.
 
 Then run:
 
