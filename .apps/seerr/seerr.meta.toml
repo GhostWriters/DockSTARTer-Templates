@@ -22,17 +22,22 @@ value = "'wg0'"
 label = "wg0 (default)"
 
 ["seerr<__instance>:VPN_PROVIDER"]
-helpline = "VPN provider for PIA-specific features. Use 'custom' for other providers."
+helpline = "VPN provider. Use 'generic' for your own WireGuard config with any provider."
 
 [["seerr<__instance>:VPN_PROVIDER".options]]
-value = "'custom'"
-label = "Custom"
+value = "'generic'"
+label = "Generic"
 help = "Use your own WireGuard config file."
+
+[["seerr<__instance>:VPN_PROVIDER".options]]
+value = "'proton'"
+label = "Proton VPN"
+help = "Use your own Proton WireGuard config, with automatic port forwarding."
 
 [["seerr<__instance>:VPN_PROVIDER".options]]
 value = "'pia'"
 label = "Private Internet Access"
-help = "Enables automatic port forwarding with PIA."
+help = "Creates the WireGuard config from the VPN_PIA_* settings, with automatic port forwarding."
 
 ["seerr<__instance>:VPN_LAN_NETWORK"]
 helpline = "Your LAN subnet in CIDR notation. Required for local access through the VPN."
@@ -50,7 +55,7 @@ value = "'true'"
 label = "Allowed"
 
 ["seerr<__instance>:VPN_AUTO_PORT_FORWARD"]
-helpline = "Automatically request a forwarded port from the VPN provider (PIA only)."
+helpline = "Automatically request a forwarded port from the VPN provider (Proton or PIA only)."
 
 [["seerr<__instance>:VPN_AUTO_PORT_FORWARD".options]]
 value = "'true'"
