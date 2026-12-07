@@ -25,9 +25,10 @@ you need assistance setting up this application please visit our
 | blank or `default` | the template's default image |
 | `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-tautulli/) `lscr.io/linuxserver/tautulli`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
 | `hotio` | [hotio's](https://hotio.dev/containers/tautulli/) `ghcr.io/hotio/tautulli`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`ghcr.io/tautulli/tautulli`](https://docs.tautulli.com/installation) |
 
 The settings in `.env.app.tautulli` are grouped by the image they apply to; the
-other image ignores them.
+other images ignore them.
 
 To send the app's traffic through hotio's VPN, see
 [hotio's images](https://dockstarter.com/images/hotio/).

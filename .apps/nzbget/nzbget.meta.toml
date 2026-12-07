@@ -1,10 +1,10 @@
 [app]
 description = "Efficient usenet downloader"
-helptext = "{{|App|}}NZBGet{{[-]}} is an efficient usenet downloader. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+helptext = "{{|App|}}NZBGet{{[-]}} is an efficient usenet downloader. It can run linuxserver's image, hotio's, which adds a built-in WireGuard VPN, or the developer's own."
 website = "https://nzbget.com/"
 
 ["NZBGET<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN), official for the developer's own (nzbgetcom/nzbget). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
 
 [["NZBGET<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
@@ -20,6 +20,11 @@ help = "Always use linuxserver's image (lscr.io/linuxserver/nzbget), even if the
 value = "'hotio'"
 label = "hotio"
 help = "Use hotio's image (ghcr.io/hotio/nzbget), with its built-in WireGuard VPN."
+
+[["NZBGET<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Use the developer's own image (nzbgetcom/nzbget)."
 
 ["nzbget<__instance>:DOCKER_MODS"]
 helpline = "linuxserver image only: docker mods to install, separated by |."
@@ -80,3 +85,9 @@ helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN 
 
 ["nzbget<__instance>:UNBOUND_NAMESERVERS"]
 helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
+
+["nzbget<__instance>:NZBGET_USER"]
+helpline = "official image only: the web UI's username, set on every start. Blank keeps the one in nzbget.conf."
+
+["nzbget<__instance>:NZBGET_PASS"]
+helpline = "official image only: the web UI's password, set on every start. Blank keeps the one in nzbget.conf."

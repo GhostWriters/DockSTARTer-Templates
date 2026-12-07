@@ -1,10 +1,10 @@
 [app]
 description = "Organizes all of your video, music and photo collections"
-helptext = "{{|App|}}Plex{{[-]}} organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+helptext = "{{|App|}}Plex{{[-]}} organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. It can run linuxserver's image, hotio's, which adds a built-in WireGuard VPN, or the developer's own."
 website = "https://plex.tv/"
 
 ["PLEX<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN), official for the developer's own (plexinc/pms-docker). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
 
 [["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
@@ -21,11 +21,16 @@ value = "'hotio'"
 label = "hotio"
 help = "Use hotio's image (ghcr.io/hotio/plex), with its built-in WireGuard VPN."
 
+[["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Use the developer's own image (plexinc/pms-docker)."
+
 ["plex<__instance>:DOCKER_MODS"]
 helpline = "linuxserver image only: docker mods to install, separated by |."
 
 ["plex<__instance>:PLEX_CLAIM"]
-helpline = "linuxserver image only: claim token from plex.tv/claim (expires in 4 minutes)."
+helpline = "linuxserver and official images: claim token from plex.tv/claim (expires in 4 minutes)."
 helptext = """Get a claim token at https://plex.tv/claim to link this server to your Plex account. \
 Tokens expire within 4 minutes of generation, so set this value immediately after obtaining the token."""
 
@@ -123,3 +128,9 @@ helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN 
 
 ["plex<__instance>:UNBOUND_NAMESERVERS"]
 helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
+
+["plex<__instance>:ADVERTISE_IP"]
+helpline = "official image only: URLs to advertise to clients, e.g. http://192.168.1.10:32400/. Set on the first start only."
+
+["plex<__instance>:ALLOWED_NETWORKS"]
+helpline = "official image only: networks allowed without signing in, e.g. 192.168.1.0/24. Set on the first start only."

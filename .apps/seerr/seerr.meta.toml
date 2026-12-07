@@ -1,10 +1,28 @@
 [app]
 description = "A request management and media discovery tool"
-helptext = "Seerr is a request management and media discovery tool built to work with your existing {{|App|}}Plex{{[-]}} or {{|App|}}Jellyfin{{[-]}} ecosystem."
+helptext = "Seerr is a request management and media discovery tool built to work with your existing {{|App|}}Plex{{[-]}} or {{|App|}}Jellyfin{{[-]}} ecosystem. It can run hotio's image, which adds a built-in WireGuard VPN, or the developer's own."
 website = "https://seerr.dev/"
 
+["SEERR<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, hotio for hotio's (built-in WireGuard VPN), official for the developer's own (ghcr.io/seerr-team/seerr). Both use the same config folder and keep the same files."
+
+[["SEERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["SEERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Always use hotio's image (ghcr.io/hotio/seerr), with its built-in WireGuard VPN, even if the default changes."
+
+[["SEERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Use the developer's own image (ghcr.io/seerr-team/seerr)."
+
 ["seerr<__instance>:VPN_ENABLED"]
-helpline = "Enable VPN for this container."
+helpline = "hotio image only: enable VPN for this container."
 
 [["seerr<__instance>:VPN_ENABLED".options]]
 value = "'false'"
@@ -15,14 +33,14 @@ value = "'true'"
 label = "Enabled"
 
 ["seerr<__instance>:VPN_CONF"]
-helpline = "WireGuard config file name (without .conf) inside the wireguard config directory."
+helpline = "hotio image only: WireGuard config file name (without .conf) inside the wireguard config directory."
 
 [["seerr<__instance>:VPN_CONF".options]]
 value = "'wg0'"
 label = "wg0 (default)"
 
 ["seerr<__instance>:VPN_PROVIDER"]
-helpline = "VPN provider. Use 'generic' for your own WireGuard config with any provider."
+helpline = "hotio image only: VPN provider. Use 'generic' for your own WireGuard config with any provider."
 
 [["seerr<__instance>:VPN_PROVIDER".options]]
 value = "'generic'"
@@ -40,10 +58,10 @@ label = "Private Internet Access"
 help = "Creates the WireGuard config from the VPN_PIA_* settings, with automatic port forwarding."
 
 ["seerr<__instance>:VPN_LAN_NETWORK"]
-helpline = "Your LAN subnet in CIDR notation. Required for local access through the VPN."
+helpline = "hotio image only: your LAN subnet in CIDR notation. Required for local access through the VPN."
 
 ["seerr<__instance>:VPN_LAN_LEAK_ENABLED"]
-helpline = "Allow LAN traffic to bypass the VPN tunnel."
+helpline = "hotio image only: allow LAN traffic to bypass the VPN tunnel."
 
 [["seerr<__instance>:VPN_LAN_LEAK_ENABLED".options]]
 value = "'false'"
@@ -55,7 +73,7 @@ value = "'true'"
 label = "Allowed"
 
 ["seerr<__instance>:VPN_AUTO_PORT_FORWARD"]
-helpline = "Automatically request a forwarded port from the VPN provider (Proton or PIA only)."
+helpline = "hotio image only: automatically request a forwarded port from the VPN provider (Proton or PIA only)."
 
 [["seerr<__instance>:VPN_AUTO_PORT_FORWARD".options]]
 value = "'true'"
@@ -66,7 +84,7 @@ value = "'false'"
 label = "Disabled"
 
 ["seerr<__instance>:VPN_HEALTHCHECK_ENABLED"]
-helpline = "Periodically check VPN connectivity and restart if it drops."
+helpline = "hotio image only: periodically check VPN connectivity and restart if it drops."
 
 [["seerr<__instance>:VPN_HEALTHCHECK_ENABLED".options]]
 value = "'false'"
@@ -77,7 +95,7 @@ value = "'true'"
 label = "Enabled"
 
 ["seerr<__instance>:PRIVOXY_ENABLED"]
-helpline = "Enable Privoxy HTTP proxy inside the container."
+helpline = "hotio image only: enable Privoxy HTTP proxy inside the container."
 
 [["seerr<__instance>:PRIVOXY_ENABLED".options]]
 value = "'false'"
@@ -88,7 +106,7 @@ value = "'true'"
 label = "Enabled"
 
 ["seerr<__instance>:UNBOUND_ENABLED"]
-helpline = "Enable Unbound DNS resolver inside the container."
+helpline = "hotio image only: enable Unbound DNS resolver inside the container."
 
 [["seerr<__instance>:UNBOUND_ENABLED".options]]
 value = "'false'"

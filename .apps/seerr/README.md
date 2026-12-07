@@ -12,3 +12,24 @@
 This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
+
+### Choosing an Image
+
+`SEERR__IMAGE_SOURCE` in `.env` picks which image runs (for an instance,
+`SEERR__<INSTANCE>__IMAGE_SOURCE`):
+
+| Value | Image |
+| --- | --- |
+| blank or `default` | the template's default image |
+| `hotio` | [hotio's](https://hotio.dev/containers/seerr/) `ghcr.io/hotio/seerr`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`ghcr.io/seerr-team/seerr`](https://docs.seerr.dev/getting-started/docker) |
+
+The VPN settings in `.env.app.seerr` only apply to hotio's image; the official
+image ignores them.
+
+To send the app's traffic through hotio's VPN, see
+[hotio's images](https://dockstarter.com/images/hotio/).
+
+Both images keep Seerr's files in the same config folder, and both run as your
+user (`PUID`/`PGID`), so its settings carry over when you switch. Back up the
+folder first anyway.

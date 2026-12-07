@@ -1,10 +1,10 @@
 [app]
 description = "Cross-platform free and open-source BitTorrent client"
-helptext = "{{|App|}}qBittorrent{{[-]}} is a cross-platform free and open-source BitTorrent client. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+helptext = "{{|App|}}qBittorrent{{[-]}} is a cross-platform free and open-source BitTorrent client. It can run linuxserver's image, hotio's, which adds a built-in WireGuard VPN, or the developer's own."
 website = "https://www.qbittorrent.org/"
 
 ["QBITTORRENT<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN), official for the developer's own (qbittorrentofficial/qbittorrent-nox). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
 
 [["QBITTORRENT<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
@@ -20,6 +20,11 @@ help = "Always use linuxserver's image (lscr.io/linuxserver/qbittorrent), even i
 value = "'hotio'"
 label = "hotio"
 help = "Use hotio's image (ghcr.io/hotio/qbittorrent), with its built-in WireGuard VPN."
+
+[["QBITTORRENT<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Use the developer's own image (qbittorrentofficial/qbittorrent-nox)."
 
 ["qbittorrent<__instance>:DOCKER_MODS"]
 helpline = "linuxserver image only: docker mods to install, separated by |."
@@ -83,3 +88,16 @@ helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN 
 
 ["qbittorrent<__instance>:UNBOUND_NAMESERVERS"]
 helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
+
+["qbittorrent<__instance>:QBT_LEGAL_NOTICE"]
+helpline = "official image only: 'confirm' once you've read qBittorrent's legal notice, to stop it being shown at every start."
+
+[["qbittorrent<__instance>:QBT_LEGAL_NOTICE".options]]
+value = "''"
+label = "Not confirmed"
+help = "The legal notice is shown in the log at every start."
+
+[["qbittorrent<__instance>:QBT_LEGAL_NOTICE".options]]
+value = "'confirm'"
+label = "Confirmed"
+help = "qBittorrent is a file sharing program: any content you share is your sole responsibility."
