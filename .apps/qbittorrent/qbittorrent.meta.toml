@@ -24,6 +24,9 @@ help = "Use hotio's image (ghcr.io/hotio/qbittorrent), with its built-in WireGua
 ["qbittorrent<__instance>:DOCKER_MODS"]
 helpline = "linuxserver image only: docker mods to install, separated by |."
 
+["qbittorrent<__instance>:LIBTORRENT"]
+helpline = "hotio image only: the libtorrent version qBittorrent uses, v1 or v2. Must not be blank."
+
 ["qbittorrent<__instance>:VPN_ENABLED"]
 helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
 
@@ -53,6 +56,9 @@ helpline = "hotio image only: 'true' stops the container when the VPN connectivi
 
 ["qbittorrent<__instance>:VPN_NAMESERVERS"]
 helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["qbittorrent<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
 
 ["qbittorrent<__instance>:VPN_PIA_USER"]
 helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."

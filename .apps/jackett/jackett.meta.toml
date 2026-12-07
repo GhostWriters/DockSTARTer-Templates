@@ -54,6 +54,9 @@ helpline = "hotio image only: 'true' stops the container when the VPN connectivi
 ["jackett<__instance>:VPN_NAMESERVERS"]
 helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
 
+["jackett<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
+
 ["jackett<__instance>:VPN_PIA_USER"]
 helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
 
