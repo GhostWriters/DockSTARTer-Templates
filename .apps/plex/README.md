@@ -18,6 +18,38 @@ This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
 
+### Choosing an Image
+
+`PLEX__IMAGE_SOURCE` in `.env` picks which image runs (for an instance,
+`PLEX__<INSTANCE>__IMAGE_SOURCE`):
+
+| Value | Image |
+| --- | --- |
+| blank or `default` | the template's default image |
+| `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-plex/) `lscr.io/linuxserver/plex`, which supports [docker mods](https://mods.linuxserver.io/) through `DOCKER_MODS` |
+| `hotio` | [hotio's](https://hotio.dev/containers/plex/) `ghcr.io/hotio/plex`, which has a built-in WireGuard VPN |
+
+The settings in `.env.app.plex` are grouped by the image they apply to; the
+other image ignores them.
+
+To send the app's traffic through WireGuard with hotio's image, put your
+WireGuard config at `~/.config/appdata/plex/wireguard/wg0.conf` (in your
+`DOCKER_VOLUME_CONFIG` folder; the name follows `VPN_CONF`), then set
+`VPN_ENABLED='true'` and `VPN_LAN_NETWORK` to your LAN, e.g. `192.168.1.0/24`,
+so the web UI stays reachable. hotio's docs cover providers with automatic port
+forwarding (`VPN_PROVIDER` `proton` or `pia`).
+
+Each image may keep the app's own settings in a different place inside the
+config folder, so back up the folder before switching an app that's already set
+up, and check its settings afterwards.
+
+The two images name some settings differently:
+
+| Purpose | linuxserver | hotio |
+| --- | --- | --- |
+| Claim the server | `PLEX_CLAIM` | `PLEX_CLAIM_TOKEN` |
+| Updates | `VERSION` (`docker`, `latest`, `public`, `plexpass`) | `PLEX_BETA_INSTALL` (`false`, `true` for the Plex Pass beta, or a URL to a Plex `.deb`) |
+
 ### Common Issue: Playback fails for certain media
 
 One possible resolution to this issue is to remove the codecs folder:
