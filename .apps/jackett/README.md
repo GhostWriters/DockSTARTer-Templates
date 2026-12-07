@@ -51,3 +51,7 @@ To solve this issue, either run Jackett with hotio's image and its built-in VPN
 - Inside the Jackett webui, set proxy type to `HTTP`
 - Set Proxy URL to Gluetun's service name: `gluetun`
 - Set Proxy port to `8888`
+
+Gluetun publishes port 8888 on the host, so anyone who can reach the host can
+use the proxy. To require a login, set `HTTPPROXY_USER` and `HTTPPROXY_PASSWORD`
+in `.env.app.gluetun`, and enter them in Jackett's proxy settings.
