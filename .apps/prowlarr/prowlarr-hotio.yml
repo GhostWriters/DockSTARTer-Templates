@@ -8,6 +8,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORTS=9696/tcp
     restart: ${PROWLARR<__INSTANCE>__RESTART?}
     volumes:

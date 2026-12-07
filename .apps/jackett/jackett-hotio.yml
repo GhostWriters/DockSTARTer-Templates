@@ -8,6 +8,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORTS=9117/tcp
     restart: ${JACKETT<__INSTANCE>__RESTART?}
     volumes:

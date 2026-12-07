@@ -8,6 +8,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORTS=8080/tcp
     restart: ${SABNZBD<__INSTANCE>__RESTART?}
     volumes:

@@ -8,6 +8,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORTS=6789/tcp
     restart: ${NZBGET<__INSTANCE>__RESTART?}
     volumes:

@@ -8,6 +8,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORTS=5076/tcp
     restart: ${NZBHYDRA2<__INSTANCE>__RESTART?}
     volumes:
