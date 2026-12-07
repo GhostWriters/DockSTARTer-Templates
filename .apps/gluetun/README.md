@@ -22,3 +22,21 @@ environment variables for your VPN provider.
 ```env
 TRANSMISSION__NETWORK_MODE='service:gluetun'
 ```
+
+With a network mode set, DockSTARTer leaves out the app's own port mappings, as
+compose doesn't allow them. Publish the app's ports on Gluetun instead, in
+`docker-compose.override.yml` (see
+[overrides](https://dockstarter.com/overrides/introduction/)):
+
+```yaml
+services:
+  gluetun:
+    ports:
+      - ${TRANSMISSION__PORT_9091?}:9091
+```
+
+Then run `ds -c`. Only the web UI port needs publishing: peers reach the app
+through the VPN, so an incoming peer port needs your VPN provider's port
+forwarding (see the [wiki](https://github.com/qdm12/gluetun-wiki)), not a host
+port. Other containers reach the app through Gluetun's name, e.g.
+`gluetun:9091` in place of `transmission:9091`.
