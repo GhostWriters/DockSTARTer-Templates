@@ -82,6 +82,9 @@ server to set it up there are 3 methods you can try to resolve the issue:
 
 #### 1. Set the PLEX_CLAIM variable
 
+With hotio's image the variable is `PLEX_CLAIM_TOKEN` instead (see
+[Choosing an Image](#choosing-an-image)).
+
 ```bash
 docker stop plex
 docker rm plex
@@ -159,6 +162,9 @@ Edit `~/.config/compose/.env.app.plex` and set:
 ```bash
 VERSION=plexpass
 ```
+
+With hotio's image, set `PLEX_BETA_INSTALL='true'` instead to install the Plex
+Pass beta.
 
 Then run:
 

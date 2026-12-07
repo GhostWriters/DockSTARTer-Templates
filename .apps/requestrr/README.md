@@ -25,8 +25,9 @@ you need assistance setting up this application please visit our
 | `thomst08` | thomst08's `thomst08/requestrr`, the developer's own image |
 | `hotio` | [hotio's](https://hotio.dev/containers/requestrr/) `ghcr.io/hotio/requestrr`, which has a built-in WireGuard VPN |
 
-The settings in `.env.app.requestrr` are grouped by the image they apply to; the
-other image ignores them.
+The settings in `.env.app.requestrr` are grouped by the image they apply to.
+Those under "Used with any image", such as `REQUESTRR_BASE_URL`, apply to both;
+the others only to their own image.
 
 To send the app's traffic through WireGuard with hotio's image, put your
 WireGuard config at `~/.config/appdata/requestrr/wireguard/wg0.conf` (in your
