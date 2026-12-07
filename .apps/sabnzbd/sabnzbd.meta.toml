@@ -1,15 +1,15 @@
 [app]
 description = "NZB Newsgrabber / Downloader"
-helptext = "{{|App|}}SABnzbd{{[-]}} is an NZB newsgrabber and downloader. The default image is linuxserver's; the hotio image adds a built-in WireGuard VPN."
+helptext = "{{|App|}}SABnzbd{{[-]}} is an NZB newsgrabber and downloader. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
 website = "https://sabnzbd.org/"
 
 ["SABNZBD<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank or lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Switching on an existing install starts with a fresh config."
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Switching on an existing install starts with a fresh config."
 
 [["SABNZBD<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
-label = "Default (lsio)"
-help = "Follow the template's default image, currently linuxserver's."
+label = "Default"
+help = "Follow the template's default image."
 
 [["SABNZBD<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "'lsio'"
