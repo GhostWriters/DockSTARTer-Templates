@@ -47,7 +47,7 @@ When attempting to use private trackers the address which requested the .torrent
 To solve this issue, either run Jackett with hotio's image and its built-in VPN
 (see [Choosing an Image](#choosing-an-image)), or:
 
-- Enable PrivoxyVPN.
+- Enable Gluetun, and set `HTTPPROXY='on'` in `.env.app.gluetun`.
 - Inside the Jackett webui, set proxy type to `HTTP`
-- Set Proxy URL to `servicename` example: `privoxyvpn`
-- Set Proxy port to `8118`
+- Set Proxy URL to Gluetun's service name: `gluetun`
+- Set Proxy port to `8888`

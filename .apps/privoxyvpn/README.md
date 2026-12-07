@@ -1,4 +1,13 @@
+---
+status: deprecated
+---
 # PrivoxyVPN
+
+## DEPRECATED
+
+DEPRECATION NOTICE: This image is deprecated as of 2026-12-07. binhex has
+[archived it](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md), and it will be removed from the registry on
+2027-03-01. Use [Gluetun](gluetun.md): its HTTP proxy (`HTTPPROXY='on'`, port 8888) and Shadowsocks replace Privoxy and microsocks.
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/binhex/arch-privoxyvpn?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/binhex/arch-privoxyvpn)
 [![GitHub Stars](https://img.shields.io/github/stars/binhex/arch-privoxyvpn?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/binhex/arch-privoxyvpn)
