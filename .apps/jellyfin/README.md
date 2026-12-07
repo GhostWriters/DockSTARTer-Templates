@@ -30,9 +30,10 @@ you need assistance setting up this application please visit our
 | blank or `default` | the template's default image |
 | `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-jellyfin/) `lscr.io/linuxserver/jellyfin`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
 | `hotio` | [hotio's](https://hotio.dev/containers/jellyfin/) `ghcr.io/hotio/jellyfin`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`jellyfin/jellyfin`](https://jellyfin.org/docs/general/installation/container/) |
 
 The settings in `.env.app.jellyfin` are grouped by the image they apply to; the
-other image ignores them.
+other images ignore them.
 
 To send the app's traffic through hotio's VPN, see
 [hotio's images](https://dockstarter.com/images/hotio/).
@@ -40,3 +41,17 @@ To send the app's traffic through hotio's VPN, see
 Each image may keep the app's own settings in a different place inside the
 config folder, so back up the folder before switching an app that's already set
 up, and check its settings afterwards.
+
+The official image runs as your user (`PUID`/`PGID`) and keeps its cache,
+including transcodes, in the `cache` folder inside the config folder, as
+linuxserver's does. It doesn't use `JELLYFIN__VOLUME_TRANSCODEDIR`. For hardware acceleration with the
+`JELLYFIN__DEVICES` setting, also give it the devices' group in an
+[override](https://dockstarter.com/overrides/introduction/), e.g. the `render`
+group's ID from `getent group render`:
+
+```yaml
+services:
+  jellyfin:
+    group_add:
+      - "105"
+```

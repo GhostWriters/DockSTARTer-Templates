@@ -28,9 +28,10 @@ you need assistance setting up this application please visit our
 | blank or `default` | the template's default image |
 | `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-plex/) `lscr.io/linuxserver/plex`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
 | `hotio` | [hotio's](https://hotio.dev/containers/plex/) `ghcr.io/hotio/plex`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`plexinc/pms-docker`](https://github.com/plexinc/pms-docker) |
 
 The settings in `.env.app.plex` are grouped by the image they apply to; the
-other image ignores them.
+other images ignore them.
 
 To send the app's traffic through hotio's VPN, see
 [hotio's images](https://dockstarter.com/images/hotio/).
@@ -39,12 +40,14 @@ Each image may keep the app's own settings in a different place inside the
 config folder, so back up the folder before switching an app that's already set
 up, and check its settings afterwards.
 
-The two images name some settings differently:
+The images name some settings differently:
 
-| Purpose | linuxserver | hotio |
-| --- | --- | --- |
-| Claim the server | `PLEX_CLAIM` | `PLEX_CLAIM_TOKEN` |
-| Updates | `VERSION` (`docker`, `latest`, `public`, `plexpass`) | `PLEX_BETA_INSTALL` (`false`, `true` for the Plex Pass beta, or a URL to a Plex `.deb`) |
+| Purpose | linuxserver | hotio | official |
+| --- | --- | --- | --- |
+| Claim the server | `PLEX_CLAIM` | `PLEX_CLAIM_TOKEN` | `PLEX_CLAIM` |
+| Updates | `VERSION` (`docker`, `latest`, `public`, `plexpass`) | `PLEX_BETA_INSTALL` (`false`, `true` for the Plex Pass beta, or a URL to a Plex `.deb`) | `PLEX__TAG`: `public` or `plexpass` install that release at start |
+| Advertised URLs | none | `PLEX_ADVERTISE_URL` (every start) | `ADVERTISE_IP` (first start only) |
+| Networks without sign-in | none | `PLEX_NO_AUTH_NETWORKS` (every start) | `ALLOWED_NETWORKS` (first start only) |
 
 ### Common Issue: Playback fails for certain media
 

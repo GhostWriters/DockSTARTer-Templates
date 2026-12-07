@@ -26,9 +26,10 @@ you need assistance setting up this application please visit our
 | blank or `default` | the template's default image |
 | `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-qbittorrent/) `lscr.io/linuxserver/qbittorrent`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
 | `hotio` | [hotio's](https://hotio.dev/containers/qbittorrent/) `ghcr.io/hotio/qbittorrent`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`qbittorrentofficial/qbittorrent-nox`](https://github.com/qbittorrent/docker-qbittorrent-nox) |
 
 The settings in `.env.app.qbittorrent` are grouped by the image they apply to; the
-other image ignores them.
+other images ignore them.
 
 To send the app's traffic through hotio's VPN, see
 [hotio's images](https://dockstarter.com/images/hotio/).
@@ -38,3 +39,15 @@ config folder, so back up the folder before switching an app that's already set
 up, and check its settings afterwards.
 
 hotio's image picks its libtorrent version with `LIBTORRENT` (`v1` or `v2`).
+
+The official image shows qBittorrent's legal notice in its log at every start
+until you confirm it by setting `QBT_LEGAL_NOTICE='confirm'` in
+`.env.app.qbittorrent`:
+
+> qBittorrent is a file sharing program. When you run a torrent, its data will
+> be made available to others by means of upload. Any content you share is your
+> sole responsibility.
+
+On its first start, the official image prints a temporary web UI password to
+its log (`docker logs qbittorrent`). Its stop time is 30 minutes, as
+qBittorrent's docs recommend, so it has time to save its data.
