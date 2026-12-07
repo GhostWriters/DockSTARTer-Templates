@@ -7,13 +7,13 @@ variant support only read the untagged files, so those must always be one
 complete variant: the default. The rules:
 
 1. A varied file other than an arch file has a copy for every variant the app
-   has. An empty copy means that variant doesn't use the file.
+    has. An empty copy means that variant doesn't use the file.
 2. The untagged file is byte-identical to the default variant's copy, or is
-   absent when the default's copy is empty.
+    absent when the default's copy is empty.
 3. Every varied file of an app has the same default.
 4. An arch file (<app>.<arch>.yml) may be missing for a variant: that variant
-   isn't available on that arch. Rule 2 applies to each arch the untagged
-   files cover.
+    isn't available on that arch. Rule 2 applies to each arch the untagged
+    files cover.
 
 Also: 'default' is not a valid variant name (it means the same as blank),
 variant names are lowercase letters and digits, and an app with variants has
