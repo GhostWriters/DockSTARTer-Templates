@@ -19,11 +19,33 @@ This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
 
+### Choosing an Image
+
+`JACKETT__IMAGE_SOURCE` in `.env` picks which image runs (for an instance,
+`JACKETT__<INSTANCE>__IMAGE_SOURCE`):
+
+| Value | Image |
+| --- | --- |
+| blank or `default` | the template's default image |
+| `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-jackett/) `lscr.io/linuxserver/jackett`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
+| `hotio` | [hotio's](https://hotio.dev/containers/jackett/) `ghcr.io/hotio/jackett`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+
+The settings in `.env.app.jackett` are grouped by the image they apply to; the
+other image ignores them.
+
+To send the app's traffic through hotio's VPN, see
+[hotio's images](https://dockstarter.com/images/hotio/).
+
+Each image may keep the app's own settings in a different place inside the
+config folder, so back up the folder before switching an app that's already set
+up, and check its settings afterwards.
+
 ## Configuring VPN tunnel
 
 When attempting to use private trackers the address which requested the .torrent file must also be the address that initiates the download. Often this is an issue if you have your torrent downloader behind a VPN while the Jackett instance is not behind it.
 
-To solve this issue:
+To solve this issue, either run Jackett with hotio's image and its built-in VPN
+(see [Choosing an Image](#choosing-an-image)), or:
 
 - Enable PrivoxyVPN.
 - Inside the Jackett webui, set proxy type to `HTTP`
