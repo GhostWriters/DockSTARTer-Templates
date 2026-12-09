@@ -18,14 +18,7 @@ New templates are drafted and tested as [user templates](https://dockstarter.com
 
 So you want to add a new app to DockSTARTer2? It's pretty easy if you have a working docker compose.
 
-1. Start a user template for your app. This creates `~/.config/compose/user/apps/<appname>` from the `.TEMPLATE` starter files:
-
-   ```bash
-   ds2 --app-template-new <appname>
-   ```
-
-   To change an existing app instead, copy its template with `ds2 --app-template-extract <appname>`.
-
+1. Start a user template for your app with `ds2 --app-template-new <appname>`. This creates `~/.config/compose/user/apps/<appname>` from the `.TEMPLATE` starter files. To change an existing app instead, copy its template with `ds2 --app-template-extract <appname>`.
 1. Fill in the .yml files. Read through the [YAML files](#yaml-files) section to understand which files to create and how to split your container's configuration across them.
 1. Test your template as suggested in the [Testing](#testing) section.
 1. Write app specific documentation in the template's `README.md`.
