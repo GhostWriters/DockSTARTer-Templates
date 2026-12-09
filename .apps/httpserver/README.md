@@ -22,5 +22,5 @@ Whenever you select a color combination, you will get a link at the bottom of th
 What you care about is the bit that says `indigo-red` or `indigo-pink`. That's the color you will set in variable and run the following command to apply any changes:
 
 ```bash
-ds -c up httpserver
+ds2 -c up httpserver
 ```

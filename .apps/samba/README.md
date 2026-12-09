@@ -61,7 +61,7 @@ services:
       - /path/to/your/share:/AnotherShare
 ```
 
-Run `ds -c up samba` to recreate the container with the new share.
+Run `ds2 -c up samba` to recreate the container with the new share.
 
 ### Upgrading From dperson/samba
 
