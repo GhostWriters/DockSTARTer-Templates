@@ -107,7 +107,7 @@ sudo nano ~/.config/compose/.env.app.plex
 ```
 
 ```bash
-ds -c up plex
+ds2 -c up plex
 ```
 
 Then try again to claim the server by visiting
@@ -116,7 +116,7 @@ Then try again to claim the server by visiting
 #### 2. Host Network Mode
 
 If the first method does not work, edit your `.env` and set
-`PLEX__NETWORK_MODE=host`. Run `ds -c` and then attempt to claim your server.
+`PLEX__NETWORK_MODE=host`. Run `ds2 -c` and then attempt to claim your server.
 After claiming your server set `PLEX__NETWORK_MODE=` (back to blank).
 
 #### 3. Claim helper script
@@ -171,7 +171,7 @@ Pass beta.
 Then run:
 
 ```bash
-ds -c up plex
+ds2 -c up plex
 ```
 
 ### Rebuilding From Scratch

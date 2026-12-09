@@ -34,7 +34,7 @@ case you have multiple Netdata servers):
       hostname: newnetdataname
   ```
 
-- Once this is done, run `ds -c netdata`
+- Once this is done, run `ds2 -c netdata`
 
 ### Notifications
 

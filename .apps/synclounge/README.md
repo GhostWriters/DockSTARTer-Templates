@@ -18,7 +18,7 @@ The below steps assume that you already have the [SWAG](https://dockstarter.com/
 - Enable `SyncLounge` by running:
 
 ```bash
-ds -a synclounge
+ds2 -a synclounge
 ```
 
 - Complete the DockSTARTer configuration.
@@ -29,7 +29,7 @@ ds -a synclounge
 - Recreate the container so settings get applied:
 
 ```bash
-ds -c up synclounge
+ds2 -c up synclounge
 ```
 
 - Find the file called `synclounge.subdomain.conf.sample` in your [SWAG](https://dockstarter.com/apps/swag/) `proxy-confs` folder and rename it to `synclounge.subdomain.conf` (By default, this has HTTP and HTTPS enabled).
@@ -68,5 +68,5 @@ If you want to override the Servers List you'll need to create an [override](htt
 - Recreate your container:
 
 ```bash
-ds -c up synclounge
+ds2 -c up synclounge
 ```

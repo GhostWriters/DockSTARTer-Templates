@@ -36,7 +36,7 @@ services:
       - ${TRANSMISSION__PORT_9091?}:9091
 ```
 
-Then run `ds -c`. Only the web UI port needs publishing: peers reach the app
+Then run `ds2 -c`. Only the web UI port needs publishing: peers reach the app
 through the VPN, so an incoming peer port needs your VPN provider's port
 forwarding (see the [wiki](https://github.com/qdm12/gluetun-wiki)), not a host
 port. Other containers reach the app through Gluetun's name, e.g.

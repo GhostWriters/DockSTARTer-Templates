@@ -10,34 +10,34 @@ Try not to [code like a cowboy](https://en.wikipedia.org/wiki/Cowboy_coding).
 
 ## Setting up your Dev Environment
 
-1. Fork this repository and clone it onto your system. In later steps we'll refer to the location of your local repository as `/path/to/your/ds-repo`
-1. Run `bash /path/to/your/ds-repo/main.sh`
-1. The `ds` symlink should be created but let's verify. We'll run `whereis` to see where `ds` is and then run `ls -l` on this path to ensure the symlink points to `/path/to/your/ds-repo/main.sh`. E.g:
+You need [DockSTARTer2](https://dockstarter.com) installed, and a fork of this repository cloned onto your system. In later steps we'll refer to the location of your clone as `/path/to/your/templates-repo`.
 
-```shell
-dev0@dev0:~/gitsource/DockSTARTer$ whereis ds
-ds: /usr/bin/ds /usr/local/bin/ds
-dev0@dev0:~/gitsource/DockSTARTer$ ls -l /usr/bin/ds
-lrwxrwxrwx 1 root root 40 Jun 30 12:36 /usr/bin/ds -> /path/to/your/ds-repo/main.sh
-```
-
-Now you are free to develop and test as usual. All changes in your git repo can be tested in the ds GUI and with `ds` in the CLI.
+New templates are drafted and tested as [user templates](https://dockstarter.com/advanced/user-templates/) in `~/.config/compose/user/apps`, which DockSTARTer2 uses just like the built-in ones. Once your template works, you copy it into your fork and open a pull request.
 
 ## Adding an App
 
-So you want to add a new app to DockSTARTer? It's pretty easy if you have a working docker compose.
+So you want to add a new app to DockSTARTer2? It's pretty easy if you have a working docker compose.
 
-1. (Suggested) Develop a functional docker container for your new app in docker-compose.override.yml. Running `ds -c` should successfully launch your new docker container and you'll be able to test this container to determine what properties should be specified in your docker compose file.
-1. Add a new folder in `/path/to/your/ds-repo/.apps` for your new app. `.apps/.TEMPLATE` has a starter set of files to copy from.
-1. Populate the newly created folder above with .yml files. Read through the [YAML files](#yaml-files) section to understand which files to create and how to decompose the container you defined in step 1 above into the various .yml files needed.
-1. Test your app .yml files as suggested in the [Testing](#testing) section. _Note: if you created the docker container (as suggested by step 1) in docker-compose.override.yml you should comment out or delete those lines before testing_
-1. Write app specific documentation in `/path/to/your/ds-repo/.apps/<appname>/README.md`
+1. Start a user template for your app. This creates `~/.config/compose/user/apps/<appname>` from the `.TEMPLATE` starter files:
+
+   ```bash
+   ds2 --app-template-new <appname>
+   ```
+
+   To change an existing app instead, copy its template with `ds2 --app-template-extract <appname>`.
+
+1. Fill in the .yml files. Read through the [YAML files](#yaml-files) section to understand which files to create and how to split your container's configuration across them.
+1. Test your template as suggested in the [Testing](#testing) section.
+1. Write app specific documentation in the template's `README.md`.
+1. Copy the finished folder into `/path/to/your/templates-repo/.apps/<appname>`, then commit it and open a pull request.
+
+Once your pull request is merged, remove your user template, or hide it by starting its folder name with a dot, so DockSTARTer2 uses the built-in template.
 
 ### Testing
 
-- Try adding and removing using the CLI. `ds -a <appname>` and `ds -r <appname>`
-- `ds -c` should succesfully start your new app container. Test the DockSTARTer created container for app specific functionality
-- Try adding and removing from the GUI. (`ds` to launch the GUI)
+- Try adding and removing using the CLI. `ds2 -a <appname>` and `ds2 -r <appname>`
+- `ds2 -c` should successfully start your new app container. Test the DockSTARTer2 created container for app specific functionality
+- Try adding and removing from the GUI. (`ds2` to launch the GUI.) User templates are shown underlined.
 
 ## Shell scripts
 
