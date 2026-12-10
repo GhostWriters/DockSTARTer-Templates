@@ -1,0 +1,3 @@
+services:
+  browserbox<__instance>:
+    hostname: ${BROWSERBOX<__INSTANCE>__HOSTNAME?}
