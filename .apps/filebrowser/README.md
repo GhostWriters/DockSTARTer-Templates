@@ -1,8 +1,9 @@
 # File Browser
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/filebrowser/filebrowser?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/filebrowser/filebrowser)
-[![GitHub Stars](https://img.shields.io/github/stars/filebrowser/filebrowser?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/filebrowser/filebrowser)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/filebrowser)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/filebrowser/filebrowser?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/filebrowser/filebrowser) [![GitHub Stars](https://img.shields.io/github/stars/filebrowser/filebrowser?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/filebrowser/filebrowser) |
+| ---: | --- |
 
 ## Description
 

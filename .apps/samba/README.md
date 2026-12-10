@@ -1,8 +1,9 @@
 # Samba
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/adrianmusante/samba?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/adrianmusante/samba)
-[![GitHub Stars](https://img.shields.io/github/stars/adrianmusante/docker-samba?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/adrianmusante/docker-samba)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/samba)
+
+| **adrianmusante** | [![Docker Pulls](https://img.shields.io/docker/pulls/adrianmusante/samba?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/adrianmusante/samba) [![GitHub Stars](https://img.shields.io/github/stars/adrianmusante/docker-samba?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/adrianmusante/docker-samba) |
+| ---: | --- |
 
 ## Description
 
@@ -60,7 +61,7 @@ services:
       - /path/to/your/share:/AnotherShare
 ```
 
-Run `ds -c up samba` to recreate the container with the new share.
+Run `ds2 -c up samba` to recreate the container with the new share.
 
 ### Upgrading From dperson/samba
 

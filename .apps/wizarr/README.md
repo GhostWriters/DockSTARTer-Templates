@@ -1,8 +1,9 @@
 # Wizarr
 
-[![Image Size](https://ghcr-badge.egpl.dev/wizarrrr/wizarr/size?color=%2344cc11&tag=latest&label=image+size&trim=)](https://github.com/wizarrrr/wizarr/pkgs/container/wizarr)
-[![GitHub Stars](https://img.shields.io/github/stars/wizarrrr/wizarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/wizarrrr/wizarr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/wizarr)
+
+| **official** | [![Image Size](https://ghcr-badge.egpl.dev/wizarrrr/wizarr/size?color=%2344cc11&tag=latest&label=image+size&trim=)](https://github.com/wizarrrr/wizarr/pkgs/container/wizarr) [![GitHub Stars](https://img.shields.io/github/stars/wizarrrr/wizarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/wizarrrr/wizarr) |
+| ---: | --- |
 
 ## Description
 

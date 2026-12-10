@@ -1,0 +1,3 @@
+services:
+  bazarr<__instance>:
+    image: ghcr.io/hotio/bazarr:${BAZARR<__INSTANCE>__TAG?}

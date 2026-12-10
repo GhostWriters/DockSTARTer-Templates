@@ -1,8 +1,11 @@
 # Plex
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/plex?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/plex)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-plex)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/plex)
+
+| **lsio** (default) | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/plex?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/plex) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-plex) |
+| ---: | --- |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fplex-607D8B?style=flat-square&logo=github)](https://github.com/hotio/plex/pkgs/container/plex) [![GitHub Stars](https://img.shields.io/github/stars/hotio/plex?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/plex) |
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/plexinc/pms-docker?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/plexinc/pms-docker) [![GitHub Stars](https://img.shields.io/github/stars/plexinc/pms-docker?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/plexinc/pms-docker) |
 
 ## Description
 
@@ -17,6 +20,37 @@ faster.
 This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
+
+### Choosing an Image
+
+`PLEX__IMAGE_SOURCE` in `.env` picks which image runs (for an instance,
+`PLEX__<INSTANCE>__IMAGE_SOURCE`):
+
+| Value | Image |
+| --- | --- |
+| blank or `default` | the template's default image |
+| `lsio` | [linuxserver's](https://docs.linuxserver.io/images/docker-plex/) `lscr.io/linuxserver/plex`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
+| `hotio` | [hotio's](https://hotio.dev/containers/plex/) `ghcr.io/hotio/plex`, which has a [built-in WireGuard VPN](https://dockstarter.com/images/hotio/) |
+| `official` | the developer's own [`plexinc/pms-docker`](https://github.com/plexinc/pms-docker) |
+
+The settings in `.env.app.plex` are grouped by the image they apply to; the
+other images ignore them.
+
+To send the app's traffic through hotio's VPN, see
+[hotio's images](https://dockstarter.com/images/hotio/).
+
+Each image may keep the app's own settings in a different place inside the
+config folder, so back up the folder before switching an app that's already set
+up, and check its settings afterwards.
+
+The images name some settings differently:
+
+| Purpose | linuxserver | hotio | official |
+| --- | --- | --- | --- |
+| Claim the server | `PLEX_CLAIM` | `PLEX_CLAIM_TOKEN` | `PLEX_CLAIM` |
+| Updates | `VERSION` (`docker`, `latest`, `public`, `plexpass`) | `PLEX_BETA_INSTALL` (`false`, `true` for the Plex Pass beta, or a URL to a Plex `.deb`) | `PLEX__TAG`: `public` or `plexpass` install that release at start |
+| Advertised URLs | none | `PLEX_ADVERTISE_URL` (every start) | `ADVERTISE_IP` (first start only) |
+| Networks without sign-in | none | `PLEX_NO_AUTH_NETWORKS` (every start) | `ALLOWED_NETWORKS` (first start only) |
 
 ### Common Issue: Playback fails for certain media
 
@@ -50,6 +84,9 @@ server to set it up there are 3 methods you can try to resolve the issue:
 
 #### 1. Set the PLEX_CLAIM variable
 
+With hotio's image the variable is `PLEX_CLAIM_TOKEN` instead (see
+[Choosing an Image](#choosing-an-image)).
+
 ```bash
 docker stop plex
 docker rm plex
@@ -70,7 +107,7 @@ sudo nano ~/.config/compose/.env.app.plex
 ```
 
 ```bash
-ds -c up plex
+ds2 -c up plex
 ```
 
 Then try again to claim the server by visiting
@@ -79,7 +116,7 @@ Then try again to claim the server by visiting
 #### 2. Host Network Mode
 
 If the first method does not work, edit your `.env` and set
-`PLEX__NETWORK_MODE=host`. Run `ds -c` and then attempt to claim your server.
+`PLEX__NETWORK_MODE=host`. Run `ds2 -c` and then attempt to claim your server.
 After claiming your server set `PLEX__NETWORK_MODE=` (back to blank).
 
 #### 3. Claim helper script
@@ -128,10 +165,13 @@ Edit `~/.config/compose/.env.app.plex` and set:
 VERSION=plexpass
 ```
 
+With hotio's image, set `PLEX_BETA_INSTALL='true'` instead to install the Plex
+Pass beta.
+
 Then run:
 
 ```bash
-ds -c up plex
+ds2 -c up plex
 ```
 
 ### Rebuilding From Scratch
