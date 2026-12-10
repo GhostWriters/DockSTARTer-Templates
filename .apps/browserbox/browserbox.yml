@@ -1,0 +1,15 @@
+services:
+  browserbox<__instance>:
+    cap_add:
+      - SYS_NICE
+    container_name: ${BROWSERBOX<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.browserbox<__instance>
+    environment:
+      - PORT=${BROWSERBOX<__INSTANCE>__PORT_8080?}
+      - TZ=${TZ?}
+    restart: ${BROWSERBOX<__INSTANCE>__RESTART?}
+    shm_size: 1gb
+    stop_grace_period: 5m
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/browserbox<__instance>:/home/bbuser

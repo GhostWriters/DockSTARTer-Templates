@@ -1,0 +1,6 @@
+services:
+  browserbox<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Self-hosted remote browser isolation (commercial BYOL)"
+      com.dockstarter.appinfo.nicename: "BrowserBox<__Instance>"

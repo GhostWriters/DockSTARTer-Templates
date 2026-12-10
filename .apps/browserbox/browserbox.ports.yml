@@ -1,0 +1,4 @@
+services:
+  browserbox<__instance>:
+    ports:
+      - 127.0.0.1:${BROWSERBOX<__INSTANCE>__PORT_8080?}:${BROWSERBOX<__INSTANCE>__PORT_8080?}
