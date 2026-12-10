@@ -9,11 +9,8 @@ helpline = "Your BrowserBox commercial or evaluation license key (required)."
 ["browserbox<__instance>:BBX_TEST_AGREEMENT"]
 helpline = "Set to 'true' after reading DOSAYGO Terms (https://dosaygo.com/terms.txt) and BrowserBox License (https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md). Container exits with code 2 while 'false'."
 
-["browserbox<__instance>:PORT"]
-helpline = "Internal HTTP listener port behind your reverse proxy (default 8080)."
-
 ["browserbox<__instance>:BBX_TLS_MODE"]
-helpline = "TLS termination mode ('external' when a reverse proxy terminates HTTPS on port 8080)."
+helpline = "TLS termination mode ('external' when a reverse proxy terminates HTTPS in front of BrowserBox)."
 
 ["browserbox<__instance>:BBX_SUDOLESS"]
 helpline = "Set to 'true' to skip sudo/host-mutation attempts cleanly in unprivileged containers."
