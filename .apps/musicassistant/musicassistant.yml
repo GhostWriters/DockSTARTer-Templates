@@ -1,5 +1,6 @@
 services:
   musicassistant<__instance>:
+    image: ghcr.io/music-assistant/server:${MUSICASSISTANT<__INSTANCE>__TAG?}
     container_name: ${MUSICASSISTANT<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.musicassistant<__instance>
     environment:
