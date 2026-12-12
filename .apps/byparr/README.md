@@ -15,7 +15,10 @@ Access the service locally or configure indexers using:
 http://127.0.0.1:8191
 ```
 
-For Prowlarr or Jackett running on the same host or within the Docker bridge network, configure Byparr as a FlareSolverr indexer proxy targeting `http://byparr:8191/v1` (internal container networking) or `http://127.0.0.1:8191/v1` (from the local host).
+Configure Byparr as a FlareSolverr indexer proxy:
+
+- **Prowlarr** (appends `/v1` automatically): `http://byparr:8191` (Docker bridge) or `http://127.0.0.1:8191` (local host).
+- **Jackett** (requires `/v1` in the URL): `http://byparr:8191/v1` (Docker bridge) or `http://127.0.0.1:8191/v1` (local host).
 
 ## Security
 
