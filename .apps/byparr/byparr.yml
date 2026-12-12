@@ -1,5 +1,6 @@
 services:
   byparr<__instance>:
+    image: ghcr.io/thephaseless/byparr:${BYPARR<__INSTANCE>__TAG?}
     container_name: ${BYPARR<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.byparr<__instance>
     environment:
