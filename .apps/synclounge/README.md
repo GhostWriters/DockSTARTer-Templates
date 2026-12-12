@@ -1,8 +1,9 @@
 # SyncLounge
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/synclounge?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/synclounge)
-[![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-synclounge?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-synclounge)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/synclounge)
+
+| **lsio** | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/synclounge?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/synclounge) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-synclounge?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-synclounge) |
+| ---: | --- |
 
 ## Description
 
@@ -17,7 +18,7 @@ The below steps assume that you already have the [SWAG](https://dockstarter.com/
 - Enable `SyncLounge` by running:
 
 ```bash
-ds -a synclounge
+ds2 -a synclounge
 ```
 
 - Complete the DockSTARTer configuration.
@@ -28,7 +29,7 @@ ds -a synclounge
 - Recreate the container so settings get applied:
 
 ```bash
-ds -c up synclounge
+ds2 -c up synclounge
 ```
 
 - Find the file called `synclounge.subdomain.conf.sample` in your [SWAG](https://dockstarter.com/apps/swag/) `proxy-confs` folder and rename it to `synclounge.subdomain.conf` (By default, this has HTTP and HTTPS enabled).
@@ -67,5 +68,5 @@ If you want to override the Servers List you'll need to create an [override](htt
 - Recreate your container:
 
 ```bash
-ds -c up synclounge
+ds2 -c up synclounge
 ```

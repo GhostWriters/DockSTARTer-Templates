@@ -1,8 +1,9 @@
 # xTeVe
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/dnsforge/xteve?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/dnsforge/xteve)
-[![GitHub Stars](https://img.shields.io/github/stars/xteve-project/xTeVe?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/xteve-project/xTeVe)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/xteve)
+
+| **dnsforge** | [![Docker Pulls](https://img.shields.io/docker/pulls/dnsforge/xteve?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/dnsforge/xteve) [![GitHub Stars](https://img.shields.io/github/stars/xteve-project/xTeVe?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/xteve-project/xTeVe) |
+| ---: | --- |
 
 ## Description
 
