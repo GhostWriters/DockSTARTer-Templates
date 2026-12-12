@@ -25,6 +25,7 @@ services:
   octo<__instance>-ytdlpshim:
     image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>___YTDLPSHIM__TAG?}
     container_name: ${OCTO<__INSTANCE>___YTDLPSHIM__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
     environment:
       - TZ=${TZ?}
     restart: ${OCTO<__INSTANCE>___YTDLPSHIM__RESTART?}
@@ -66,6 +67,7 @@ services:
   octo<__instance>-slskd:
     image: slskd/slskd:${OCTO<__INSTANCE>___SLSKD__TAG?}
     container_name: ${OCTO<__INSTANCE>___SLSKD__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
     environment:
       - TZ=${TZ?}
       - SLSKD_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
