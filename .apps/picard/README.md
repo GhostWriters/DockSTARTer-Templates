@@ -1,8 +1,9 @@
 # MusicBrainz Picard
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/mikenye/picard?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/mikenye/picard)
-[![GitHub Stars](https://img.shields.io/github/stars/mikenye/docker-picard?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/mikenye/docker-picard)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/picard)
+
+| **mikenye** | [![Docker Pulls](https://img.shields.io/docker/pulls/mikenye/picard?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/mikenye/picard) [![GitHub Stars](https://img.shields.io/github/stars/mikenye/docker-picard?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/mikenye/docker-picard) |
+| ---: | --- |
 
 ## Description
 

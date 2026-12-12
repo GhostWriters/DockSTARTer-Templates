@@ -6,6 +6,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
     restart: ${NZBHYDRA2<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro

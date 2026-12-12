@@ -1,8 +1,9 @@
 # FileFlows
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/revenz/fileflows?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/revenz/fileflows/)
-[![GitHub Stars](https://img.shields.io/github/stars/fileflows/community-repository?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/fileflows/community-repository)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/fileflows)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/revenz/fileflows?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/revenz/fileflows/) [![GitHub Stars](https://img.shields.io/github/stars/fileflows/community-repository?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/fileflows/community-repository) |
+| ---: | --- |
 
 ## Description
 

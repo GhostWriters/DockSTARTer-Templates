@@ -1,0 +1,16 @@
+services:
+  bazarr<__instance>:
+    cap_add:
+      - NET_ADMIN
+    container_name: ${BAZARR<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.bazarr<__instance>
+    environment:
+      - PGID=${PGID?}
+      - PUID=${PUID?}
+      - TZ=${TZ?}
+      - UMASK=${UMASK?}
+      - WEBUI_PORTS=6767/tcp
+    restart: ${BAZARR<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/bazarr<__instance>:/config

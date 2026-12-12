@@ -1,15 +1,41 @@
 [app]
 description = "Organizes all of your video, music and photo collections"
-helptext = "{{|App|}}Plex{{[-]}} organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. This container is packaged as a standalone {{|App|}}Plex Media Server{{[-]}}. has always been a top priority. Straightforward design and bulk actions mean getting things done faster."
+helptext = "{{|App|}}Plex{{[-]}} organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. It can run linuxserver's image, hotio's, which adds a built-in WireGuard VPN, or the developer's own."
 website = "https://plex.tv/"
 
+["PLEX<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN), official for the developer's own (plexinc/pms-docker). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
+
+[["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Always use linuxserver's image (lscr.io/linuxserver/plex), even if the default changes."
+
+[["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/plex), with its built-in WireGuard VPN."
+
+[["PLEX<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Use the developer's own image (plexinc/pms-docker)."
+
+["plex<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
+
 ["plex<__instance>:PLEX_CLAIM"]
-helpline = "Claim token from plex.tv/claim (expires in 4 minutes)."
+helpline = "linuxserver and official images: claim token from plex.tv/claim (expires in 4 minutes)."
 helptext = """Get a claim token at https://plex.tv/claim to link this server to your Plex account. \
 Tokens expire within 4 minutes of generation, so set this value immediately after obtaining the token."""
 
 ["plex<__instance>:VERSION"]
-helpline = "How Plex updates are applied inside the container."
+helpline = "linuxserver image only: how Plex updates are applied inside the container."
 
 [["plex<__instance>:VERSION".options]]
 value = "'docker'"
@@ -30,3 +56,81 @@ help = "Always install the latest PlexPass release (requires PlexPass subscripti
 value = "'public'"
 label = "Public"
 help = "Always install the latest public release on container start."
+
+["plex<__instance>:PLEX_CLAIM_TOKEN"]
+helpline = "hotio image only: claim token from plex.tv/claim, used only while the server isn't linked yet (expires in 4 minutes)."
+
+["plex<__instance>:PLEX_ADVERTISE_URL"]
+helpline = "hotio image only: URLs to advertise to clients. Set on every start; blank leaves Plex's own setting."
+
+["plex<__instance>:PLEX_NO_AUTH_NETWORKS"]
+helpline = "hotio image only: networks allowed without signing in. Set on every start; blank leaves Plex's own setting."
+
+["plex<__instance>:PLEX_BETA_INSTALL"]
+helpline = "hotio image only: false updates only with a new image, true installs the Plex Pass beta at start, or a URL to a Plex .deb."
+
+["plex<__instance>:PLEX_PURGE_CODECS"]
+helpline = "hotio image only: true clears Plex's codec folder at start."
+
+["plex<__instance>:VPN_ENABLED"]
+helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
+
+["plex<__instance>:VPN_CONF"]
+helpline = "hotio image only: the WireGuard config's name in /config/wireguard, without .conf."
+
+["plex<__instance>:VPN_PROVIDER"]
+helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
+
+["plex<__instance>:VPN_LAN_NETWORK"]
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks. Defaults to GLOBAL_LAN_NETWORK."
+
+["plex<__instance>:VPN_LAN_LEAK_ENABLED"]
+helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
+
+["plex<__instance>:VPN_EXPOSE_PORTS_ON_LAN"]
+helpline = "hotio image only: extra ports to open to the LAN, e.g. 8118/tcp for Privoxy."
+
+["plex<__instance>:VPN_AUTO_PORT_FORWARD"]
+helpline = "hotio image only: 'true' gets a forwarded port from proton or pia."
+
+["plex<__instance>:VPN_PORT_REDIRECTS"]
+helpline = "hotio image only: static port redirects, e.g. 3000@3001/tcp."
+
+["plex<__instance>:VPN_HEALTHCHECK_ENABLED"]
+helpline = "hotio image only: 'true' stops the container when the VPN connectivity check fails."
+
+["plex<__instance>:VPN_NAMESERVERS"]
+helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["plex<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
+
+["plex<__instance>:VPN_PIA_USER"]
+helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
+
+["plex<__instance>:VPN_PIA_PASS"]
+helpline = "hotio image only: PIA password, used with VPN_PROVIDER pia."
+
+["plex<__instance>:VPN_PIA_PREFERRED_REGION"]
+helpline = "hotio image only: PIA region. Blank picks a random server."
+
+["plex<__instance>:VPN_PIA_DIP_TOKEN"]
+helpline = "hotio image only: PIA dedicated IP token, if you have one."
+
+["plex<__instance>:VPN_PIA_PORT_FORWARD_PERSIST"]
+helpline = "hotio image only: PIA port forward persistence, used with VPN_PROVIDER pia (see hotio's docs)."
+
+["plex<__instance>:PRIVOXY_ENABLED"]
+helpline = "hotio image only: 'true' runs the Privoxy proxy on port 8118."
+
+["plex<__instance>:UNBOUND_ENABLED"]
+helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN is off."
+
+["plex<__instance>:UNBOUND_NAMESERVERS"]
+helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
+
+["plex<__instance>:ADVERTISE_IP"]
+helpline = "official image only: URLs to advertise to clients, e.g. http://192.168.1.10:32400/. Set on the first start only."
+
+["plex<__instance>:ALLOWED_NETWORKS"]
+helpline = "official image only: networks allowed without signing in, e.g. 192.168.1.0/24. Set on the first start only."

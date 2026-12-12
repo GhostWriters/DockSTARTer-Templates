@@ -1,0 +1,82 @@
+[app]
+description = "Automatically download movies via Usenet and BitTorrent"
+helptext = "{{|App|}}Radarr{{[-]}} is a movie PVR for Usenet and BitTorrent. It can run linuxserver's image or hotio's, which adds a built-in WireGuard VPN."
+website = "https://github.com/Radarr/Radarr"
+
+["RADARR<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). Settings may not carry over between images, so back up the config folder before switching an app that's already set up."
+
+[["RADARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["RADARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Always use linuxserver's image (lscr.io/linuxserver/radarr), even if the default changes."
+
+[["RADARR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/radarr), with its built-in WireGuard VPN."
+
+["radarr<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
+
+["radarr<__instance>:VPN_ENABLED"]
+helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
+
+["radarr<__instance>:VPN_CONF"]
+helpline = "hotio image only: the WireGuard config's name in /config/wireguard, without .conf."
+
+["radarr<__instance>:VPN_PROVIDER"]
+helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
+
+["radarr<__instance>:VPN_LAN_NETWORK"]
+helpline = "hotio image only: LAN subnets allowed to reach the web UI, e.g. 192.168.1.0/24. Never Docker networks. Defaults to GLOBAL_LAN_NETWORK."
+
+["radarr<__instance>:VPN_LAN_LEAK_ENABLED"]
+helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
+
+["radarr<__instance>:VPN_EXPOSE_PORTS_ON_LAN"]
+helpline = "hotio image only: extra ports to open to the LAN, e.g. 8118/tcp for Privoxy."
+
+["radarr<__instance>:VPN_AUTO_PORT_FORWARD"]
+helpline = "hotio image only: 'true' gets a forwarded port from proton or pia."
+
+["radarr<__instance>:VPN_PORT_REDIRECTS"]
+helpline = "hotio image only: static port redirects, e.g. 3000@3001/tcp."
+
+["radarr<__instance>:VPN_HEALTHCHECK_ENABLED"]
+helpline = "hotio image only: 'true' stops the container when the VPN connectivity check fails."
+
+["radarr<__instance>:VPN_NAMESERVERS"]
+helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["radarr<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
+
+["radarr<__instance>:VPN_PIA_USER"]
+helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
+
+["radarr<__instance>:VPN_PIA_PASS"]
+helpline = "hotio image only: PIA password, used with VPN_PROVIDER pia."
+
+["radarr<__instance>:VPN_PIA_PREFERRED_REGION"]
+helpline = "hotio image only: PIA region. Blank picks a random server."
+
+["radarr<__instance>:VPN_PIA_DIP_TOKEN"]
+helpline = "hotio image only: PIA dedicated IP token, if you have one."
+
+["radarr<__instance>:VPN_PIA_PORT_FORWARD_PERSIST"]
+helpline = "hotio image only: PIA port forward persistence, used with VPN_PROVIDER pia (see hotio's docs)."
+
+["radarr<__instance>:PRIVOXY_ENABLED"]
+helpline = "hotio image only: 'true' runs the Privoxy proxy on port 8118."
+
+["radarr<__instance>:UNBOUND_ENABLED"]
+helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN is off."
+
+["radarr<__instance>:UNBOUND_NAMESERVERS"]
+helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."
