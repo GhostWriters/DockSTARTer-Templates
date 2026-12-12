@@ -1,0 +1,3 @@
+services:
+  requestrr<__instance>:
+    image: thomst08/requestrr:${REQUESTRR<__INSTANCE>__TAG?}

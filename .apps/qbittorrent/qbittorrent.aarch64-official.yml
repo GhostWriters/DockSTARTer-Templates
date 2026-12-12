@@ -1,0 +1,3 @@
+services:
+  qbittorrent<__instance>:
+    image: qbittorrentofficial/qbittorrent-nox:${QBITTORRENT<__INSTANCE>__TAG?}

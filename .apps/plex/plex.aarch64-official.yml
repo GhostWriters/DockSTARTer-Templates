@@ -1,0 +1,3 @@
+services:
+  plex<__instance>:
+    image: plexinc/pms-docker:${PLEX<__INSTANCE>__TAG?}
