@@ -1,0 +1,82 @@
+services:
+  octo<__instance>:
+    image: ghcr.io/winters27/octo:${OCTO<__INSTANCE>__TAG?}
+    container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - TZ=${TZ?}
+      - Library__DownloadPath=/music
+      - Soulseek__Username=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
+      - Soulseek__Password=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
+    restart: ${OCTO<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>/config:/app/config
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+    depends_on:
+      octo<__instance>-ytdlpshim:
+        condition: service_started
+      octo<__instance>-slskd:
+        condition: service_started
+      octo<__instance>-sonic:
+        condition: service_healthy
+
+  octo<__instance>-ytdlpshim:
+    image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>___YTDLPSHIM__TAG?}
+    container_name: ${OCTO<__INSTANCE>___YTDLPSHIM__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${OCTO<__INSTANCE>___YTDLPSHIM__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytdlp-cache:/root/.cache/yt-dlp
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytshim-cache:/var/lib/ytshim
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-ytdlp-bin:/opt/ytdlp
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+
+  octo<__instance>-sonic:
+    image: ghcr.io/winters27/octo-sonic:${OCTO<__INSTANCE>___SONIC__TAG?}
+    container_name: ${OCTO<__INSTANCE>___SONIC__CONTAINER_NAME?}
+    environment:
+      - TZ=${TZ?}
+      - MUSIC_ROOT=/music
+      - ANALYSE_CONCURRENCY=1
+      - SONIC_ENABLED=true
+    restart: ${OCTO<__INSTANCE>___SONIC__RESTART?}
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "65534:65534"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music:ro
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  octo<__instance>-slskd:
+    image: slskd/slskd:${OCTO<__INSTANCE>___SLSKD__TAG?}
+    container_name: ${OCTO<__INSTANCE>___SLSKD__CONTAINER_NAME?}
+    env_file: .env.app.octo<__instance>
+    environment:
+      - TZ=${TZ?}
+      - SLSKD_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
+      - SLSKD_PASSWORD=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
+      - SLSKD_SLSK_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
+      - SLSKD_SLSK_PASSWORD=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
+    restart: ${OCTO<__INSTANCE>___SLSKD__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/octo<__instance>-slskd:/app
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
+      - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/share:ro
