@@ -1,0 +1,6 @@
+services:
+  searxng<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Privacy-respecting, hackable metasearch engine"
+      com.dockstarter.appinfo.nicename: "SearXNG<__Instance>"
