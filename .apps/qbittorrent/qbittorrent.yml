@@ -6,6 +6,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - WEBUI_PORT=${QBITTORRENT<__INSTANCE>__PORT_8080?}
     restart: ${QBITTORRENT<__INSTANCE>__RESTART?}
     volumes:

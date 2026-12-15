@@ -1,5 +1,5 @@
 [app]
-description = "{{|App|}}SABnzbd{{[-]}} with {{|App|}}PrivoxyVPN{{[-]}}"
+description = "(DEPRECATED) Use {{|App|}}SABnzbd{{[-]}}'s hotio image or {{|App|}}Gluetun{{[-]}}"
 helptext = "{{|App|}}SABnzbd{{[-]}} is a Docker build script for Arch Linux base with {{|App|}}SABnzbd{{[-]}}, {{|App|}}Privoxy{{[-]}} and {{|App|}}OpenVPN{{[-]}} all included in one image. The support forum for {{|App|}}SABnzbdVPN{{[-]}} is located here."
 website = "http://sabnzbd.org/"
 

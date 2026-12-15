@@ -6,11 +6,13 @@ on:
       - '.apps/**'
       - 'docs/**'
       - '.github/workflows/validate.yml'
+      - '.github/scripts/check_image_variants.py'
   pull_request:
     paths:
       - '.apps/**'
       - 'docs/**'
       - '.github/workflows/validate.yml'
+      - '.github/scripts/check_image_variants.py'
 
 jobs:
   validate-docs:
@@ -31,6 +33,14 @@ jobs:
                   exit 1
               fi
           done
+
+  validate-image-variants:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate Image Variants
+        run: python3 .github/scripts/check_image_variants.py .apps
 
   # validate-images:
   #   runs-on: ubuntu-latest

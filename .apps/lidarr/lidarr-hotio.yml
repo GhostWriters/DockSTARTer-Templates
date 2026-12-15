@@ -1,0 +1,16 @@
+services:
+  lidarr<__instance>:
+    cap_add:
+      - NET_ADMIN
+    container_name: ${LIDARR<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.lidarr<__instance>
+    environment:
+      - PGID=${PGID?}
+      - PUID=${PUID?}
+      - TZ=${TZ?}
+      - UMASK=${UMASK?}
+      - WEBUI_PORTS=8686/tcp
+    restart: ${LIDARR<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/lidarr<__instance>:/config

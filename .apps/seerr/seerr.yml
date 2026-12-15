@@ -1,5 +1,7 @@
 services:
   seerr<__instance>:
+    cap_add:
+      - NET_ADMIN
     container_name: ${SEERR<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.seerr<__instance>
     environment:

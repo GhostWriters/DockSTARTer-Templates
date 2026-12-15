@@ -1,8 +1,9 @@
 # Sportarr
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/sportarr/sportarr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/sportarr/sportarr)
-[![GitHub Stars](https://img.shields.io/github/stars/Sportarr/Sportarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/Sportarr/Sportarr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/sportarr)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/sportarr/sportarr?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/sportarr/sportarr) [![GitHub Stars](https://img.shields.io/github/stars/Sportarr/Sportarr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/Sportarr/Sportarr) |
+| ---: | --- |
 
 ## Description
 

@@ -1,0 +1,2 @@
+${DOCKER_VOLUME_CONFIG}/searxng<__instance>
+${DOCKER_VOLUME_CONFIG}/searxng<__instance>/cache

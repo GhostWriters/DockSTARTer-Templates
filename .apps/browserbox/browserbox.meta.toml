@@ -1,0 +1,22 @@
+[app]
+description = "Self-hosted remote browser isolation (commercial BYOL)"
+helptext = "{{|App|}}BrowserBox{{[-]}} is commercial self-hosted remote browser isolation software (bring your own license). Chromium runs inside the container and streams pixels, audio, documents, and DevTools to your browser."
+website = "https://browserbox.io/"
+
+["browserbox<__instance>:LICENSE_KEY"]
+helpline = "Your BrowserBox commercial or evaluation license key (required)."
+
+["browserbox<__instance>:BBX_TEST_AGREEMENT"]
+helpline = "Set to 'true' after reading DOSAYGO Terms (https://dosaygo.com/terms.txt) and BrowserBox License (https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md). Container exits with code 2 while 'false'."
+
+["browserbox<__instance>:BBX_TLS_MODE"]
+helpline = "TLS termination mode ('external' when a reverse proxy terminates HTTPS in front of BrowserBox)."
+
+["browserbox<__instance>:BBX_SUDOLESS"]
+helpline = "Set to 'true' to skip sudo/host-mutation attempts cleanly in unprivileged containers."
+
+["browserbox<__instance>:BBX_SERVICE_HOSTS"]
+helpline = "JSON object with four distinct HTTPS hostnames for main, audio, docs, and devtools."
+
+["browserbox<__instance>:LOGIN_TOKEN"]
+helpline = "Optional 32-128 hex character token. Leave blank to auto-generate one on first boot."

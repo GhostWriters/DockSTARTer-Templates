@@ -1,6 +1,6 @@
 services:
   qbittorrentvpn<__instance>:
     labels:
-      com.dockstarter.appinfo.deprecated: "false"
-      com.dockstarter.appinfo.description: "qBittorrent PrivoxyVPN"
+      com.dockstarter.appinfo.deprecated: "true"
+      com.dockstarter.appinfo.description: "(DEPRECATED) Use qBittorrent's hotio image or Gluetun"
       com.dockstarter.appinfo.nicename: "qBittorrentVPN<__Instance>"

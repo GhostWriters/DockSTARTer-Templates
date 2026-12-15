@@ -1,8 +1,9 @@
 # Minecraft Server
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/itzg/minecraft-server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/itzg/minecraft-server)
-[![GitHub Stars](https://img.shields.io/github/stars/itzg/docker-minecraft-server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/itzg/docker-minecraft-server)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/minecraftserver)
+
+| **itzg** | [![Docker Pulls](https://img.shields.io/docker/pulls/itzg/minecraft-server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/itzg/minecraft-server) [![GitHub Stars](https://img.shields.io/github/stars/itzg/docker-minecraft-server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/itzg/docker-minecraft-server) |
+| ---: | --- |
 
 ## Description
 

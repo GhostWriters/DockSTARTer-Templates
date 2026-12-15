@@ -1,0 +1,3 @@
+services:
+  vane<__instance>:
+    image: itzcrazykns1337/vane:${VANE<__INSTANCE>__TAG?}

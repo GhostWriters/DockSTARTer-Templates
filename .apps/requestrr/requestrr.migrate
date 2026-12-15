@@ -14,3 +14,4 @@ REQUESTRR<__INSTANCE>__TAG             REQUESTRR<__INSTANCE>_TAG
 ###
 ### REQUESTRR<__INSTANCE> - .env.app.requestrr<__instance>:
 ###
+requestrr<__instance>:REQUESTRR_BASE_URL  requestrr<__instance>:REQUESTRR_BASEURL

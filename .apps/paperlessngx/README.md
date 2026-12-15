@@ -1,8 +1,9 @@
 # Paperless-ngx
 
-[![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-paperless--ngx-607D8B?style=flat-square&logo=github)](https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx)
-[![GitHub Stars](https://img.shields.io/github/stars/paperless-ngx/paperless-ngx?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/paperless-ngx/paperless-ngx)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/paperlessngx)
+
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-paperless--ngx-607D8B?style=flat-square&logo=github)](https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx) [![GitHub Stars](https://img.shields.io/github/stars/paperless-ngx/paperless-ngx?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/paperless-ngx/paperless-ngx) |
+| ---: | --- |
 
 ## Description
 

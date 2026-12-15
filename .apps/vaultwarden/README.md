@@ -1,8 +1,9 @@
 # Vaultwarden
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/vaultwarden/server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/vaultwarden/server)
-[![GitHub Stars](https://img.shields.io/github/stars/dani-garcia/vaultwarden?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/dani-garcia/vaultwarden)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/bitwarden)
+
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/vaultwarden/server?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/vaultwarden/server) [![GitHub Stars](https://img.shields.io/github/stars/dani-garcia/vaultwarden?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/dani-garcia/vaultwarden) |
+| ---: | --- |
 
 ## Description
 

@@ -1,8 +1,9 @@
 # Immich
 
-[![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-immich--server-607D8B?style=flat-square&logo=github)](https://github.com/immich-app/immich/pkgs/container/immich-server)
-[![GitHub Stars](https://img.shields.io/github/stars/immich-app/immich?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/immich-app/immich)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/immich)
+
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-immich--server-607D8B?style=flat-square&logo=github)](https://github.com/immich-app/immich/pkgs/container/immich-server) [![GitHub Stars](https://img.shields.io/github/stars/immich-app/immich?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/immich-app/immich) |
+| ---: | --- |
 
 ## Description
 

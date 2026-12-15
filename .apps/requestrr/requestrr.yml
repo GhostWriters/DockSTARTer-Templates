@@ -6,6 +6,7 @@ services:
       - PGID=${PGID?}
       - PUID=${PUID?}
       - TZ=${TZ?}
+      - UMASK=${UMASK?}
       - REQUESTRR_PORT=4545
     restart: ${REQUESTRR<__INSTANCE>__RESTART?}
     volumes:

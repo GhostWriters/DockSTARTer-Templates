@@ -1,0 +1,3 @@
+services:
+  plex<__instance>:
+    image: ghcr.io/hotio/plex:${PLEX<__INSTANCE>__TAG?}
