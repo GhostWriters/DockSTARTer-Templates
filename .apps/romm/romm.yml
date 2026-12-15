@@ -1,5 +1,6 @@
 services:
   romm<__instance>:
+    image: rommapp/romm:${ROMM<__INSTANCE>__TAG?}
     container_name: ${ROMM<__INSTANCE>__CONTAINER_NAME?}
     depends_on:
       romm<__instance>-mariadb:
@@ -19,6 +20,7 @@ services:
       - ${ROMM<__INSTANCE>__VOLUME_LIBRARY?}:/romm/library
 
   romm<__instance>-mariadb:
+    image: docker.io/library/mariadb:${ROMM<__INSTANCE>___MARIADB__TAG?}
     container_name: ${ROMM<__INSTANCE>___MARIADB__CONTAINER_NAME?}
     env_file:
       - .env.app.romm<__instance>-database
