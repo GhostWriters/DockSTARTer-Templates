@@ -1,0 +1,3 @@
+services:
+  browserbox<__instance>:
+    network_mode: ${BROWSERBOX<__INSTANCE>__NETWORK_MODE?}
