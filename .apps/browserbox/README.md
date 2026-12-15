@@ -19,12 +19,12 @@ The container will not start without a valid license key (`LICENSE_KEY`) and exp
 ## Install/Setup
 
 1. Read both license documents before deploying:
-   - DOSAYGO Terms: `https://dosaygo.com/terms.txt`
-   - BrowserBox License: `https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md`
+    - DOSAYGO Terms: `https://dosaygo.com/terms.txt`
+    - BrowserBox License: `https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md`
 2. Edit `.env.app.browserbox` (or `.env.app.browserbox<__instance>`):
-   - Set `LICENSE_KEY` to your commercial or evaluation key.
-   - Set `BBX_TEST_AGREEMENT='true'` after accepting the terms above (the container exits with code 2 while `'false'`).
-   - Set `BBX_SERVICE_HOSTS` to a JSON object containing four distinct HTTPS hostnames you control (`main`, `audio`, `docs`, `devtools`).
+    - Set `LICENSE_KEY` to your commercial or evaluation key.
+    - Set `BBX_TEST_AGREEMENT='true'` after accepting the terms above (the container exits with code 2 while `'false'`).
+    - Set `BBX_SERVICE_HOSTS` to a JSON object containing four distinct HTTPS hostnames you control (`main`, `audio`, `docs`, `devtools`).
 3. Configure your TLS reverse proxy (Caddy, Nginx, or Traefik) to terminate HTTPS for all four hostnames and forward HTTP and WebSocket traffic to BrowserBox. The template sets the container listener port from `BROWSERBOX<__INSTANCE>__PORT_8080` (default `8080`) and publishes it on `127.0.0.1:${BROWSERBOX<__INSTANCE>__PORT_8080}` so unencrypted HTTP is not exposed on external interfaces. Forward a host-local reverse proxy to `127.0.0.1:<port>`, or a reverse proxy on the same Docker network to `http://<container_name>:<port>`. Do not expose the unencrypted HTTP port directly to untrusted clients (if your reverse proxy runs on a separate trusted host, override `ports` in `docker-compose.override.yml` and restrict access with firewall rules). Requests whose `Host` header is not in `BBX_SERVICE_HOSTS` receive HTTP `421`.
 4. Allocate at least 4 GB RAM on the host for Chromium workloads.
 5. If `LOGIN_TOKEN` is left blank, BrowserBox generates a random token on first boot and writes the login URL inside the persistent `/home/bbuser` mount. Replace `<container_name>` with your instance's `BROWSERBOX<__INSTANCE>__CONTAINER_NAME` value (default `browserbox`, or e.g. `browserbox__<instance>` for named instances):
