@@ -1,0 +1,3 @@
+services:
+  searxng<__instance>:
+    image: searxng/searxng:${SEARXNG<__INSTANCE>__TAG?}

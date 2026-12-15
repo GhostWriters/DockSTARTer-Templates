@@ -1,0 +1,3 @@
+services:
+  searxng<__instance>:
+    network_mode: ${SEARXNG<__INSTANCE>__NETWORK_MODE?}

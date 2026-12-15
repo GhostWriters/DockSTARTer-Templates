@@ -1,0 +1,3 @@
+services:
+  searxng<__instance>:
+    hostname: ${SEARXNG<__INSTANCE>__HOSTNAME?}

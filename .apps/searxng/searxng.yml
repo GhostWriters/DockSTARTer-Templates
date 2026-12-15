@@ -1,0 +1,12 @@
+services:
+  searxng<__instance>:
+    image: searxng/searxng:${SEARXNG<__INSTANCE>__TAG?}
+    container_name: ${SEARXNG<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.searxng<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${SEARXNG<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/searxng<__instance>:/etc/searxng:rw
+      - ${DOCKER_VOLUME_CONFIG?}/searxng<__instance>/cache:/var/cache/searxng:rw
