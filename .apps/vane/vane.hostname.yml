@@ -1,0 +1,3 @@
+services:
+  vane<__instance>:
+    hostname: ${VANE<__INSTANCE>__HOSTNAME?}

@@ -1,0 +1,6 @@
+services:
+  vane<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Privacy-focused AI answering engine"
+      com.dockstarter.appinfo.nicename: "Vane<__Instance>"
