@@ -13,7 +13,7 @@
 Vane requires a SearXNG instance with JSON output enabled:
 
 1. Enable `searxng` in DockSTARTer (or point `SEARXNG_API_URL` in `.env.app.vane` to your existing SearXNG URL, default `http://searxng:8080`).
-2. Ensure `json` is enabled under `search.formats` in SearXNG's `settings.yml`:
+1. Ensure `json` is enabled under `search.formats` in SearXNG's `settings.yml`:
 
 ```yaml
 search:
@@ -22,4 +22,4 @@ search:
     - json
 ```
 
-3. Open Vane at `http://localhost:3000` (or your configured port) and configure your LLM provider (Ollama, OpenAI, Anthropic, Groq, etc.) in the web UI.
+1. Open Vane at `http://localhost:3000` (or your configured port) and configure your LLM provider (Ollama, OpenAI, Anthropic, Groq, etc.) in the web UI.
