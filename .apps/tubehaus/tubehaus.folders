@@ -1,0 +1,2 @@
+${DOCKER_VOLUME_CONFIG?}/tubehaus<__instance>/data
+${DOCKER_VOLUME_CONFIG?}/tubehaus<__instance>/warp
