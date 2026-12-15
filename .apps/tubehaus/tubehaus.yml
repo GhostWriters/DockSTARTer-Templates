@@ -1,0 +1,37 @@
+services:
+  tubehaus<__instance>:
+    container_name: ${TUBEHAUS<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.tubehaus<__instance>
+    environment:
+      - TZ=${TZ?}
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    init: true
+    restart: ${TUBEHAUS<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/tubehaus<__instance>/data:/data
+      - ${DOCKER_VOLUME_CONFIG?}/tubehaus<__instance>/warp:/var/lib/cloudflare-warp
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3010/api/p/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  tubehaus<__instance>-web:
+    container_name: ${TUBEHAUS<__INSTANCE>___WEB__CONTAINER_NAME?}
+    env_file: .env.app.tubehaus<__instance>___web
+    environment:
+      - TUBEHAUS_SERVER=tubehaus<__instance>:3010
+    restart: ${TUBEHAUS<__INSTANCE>___WEB__RESTART?}
+    depends_on:
+      tubehaus<__instance>:
+        condition: service_healthy
+
+  tubehaus<__instance>-bgutil:
+    container_name: ${TUBEHAUS<__INSTANCE>___BGUTIL__CONTAINER_NAME?}
+    restart: ${TUBEHAUS<__INSTANCE>___BGUTIL__RESTART?}
+    network_mode: service:tubehaus<__instance>

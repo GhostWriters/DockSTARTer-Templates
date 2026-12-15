@@ -1,0 +1,6 @@
+services:
+  tubehaus<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "A private YouTube client: self-hosted web version (one docker compose) and native apps for Android, Windows, macOS, Linux and iPad/iPhone. No Google account, no tracking."
+      com.dockstarter.appinfo.nicename: "TubeHaus<__Instance>"
