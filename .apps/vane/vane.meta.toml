@@ -1,0 +1,7 @@
+[app]
+description = "Privacy-focused AI answering engine"
+helptext = "{{|App|}}Vane{{[-]}} (formerly Perplexica) is a privacy-focused AI answering engine and open-source alternative to Perplexity that uses SearXNG and LLMs to deliver cited answers."
+website = "https://github.com/ItzCrazyKns/Vane"
+
+["vane<__instance>:SEARXNG_API_URL"]
+helpline = "URL of your SearXNG instance (e.g. http://searxng:8080 on the shared Compose network)."
