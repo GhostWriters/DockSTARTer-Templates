@@ -16,7 +16,7 @@ RomM includes a bundled `romm-mariadb` database service, so no separate MariaDB 
 1. In `.env.app.romm___mariadb`, set `MARIADB_ROOT_PASSWORD` to a strong root password.
 1. In `.env.app.romm`, set `ROMM_AUTH_SECRET_KEY` to the output of `openssl rand -hex 32`.
 1. Add metadata provider credentials (IGDB, ScreenScraper and others) in `.env.app.romm` as described in the [RomM documentation](https://docs.romm.app/latest/Getting-Started/Metadata-Providers/).
-   Hasheous (ROM identification by file hash) is off by default, as it is upstream. Enabling it sends ROM hashes to the external Hasheous service.
+  Hasheous (ROM identification by file hash) is off by default, as it is upstream. Enabling it sends ROM hashes to the external Hasheous service.
 
 Volumes:
 
