@@ -1,0 +1,38 @@
+services:
+  romm<__instance>:
+    container_name: ${ROMM<__INSTANCE>__CONTAINER_NAME?}
+    depends_on:
+      romm<__instance>-mariadb:
+        condition: service_healthy
+    env_file:
+      - .env.app.romm<__instance>-database
+      - .env.app.romm<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${ROMM<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/romm<__instance>/assets:/romm/assets
+      - ${DOCKER_VOLUME_CONFIG?}/romm<__instance>/config:/romm/config
+      - ${DOCKER_VOLUME_CONFIG?}/romm<__instance>/redis-data:/redis-data
+      - ${DOCKER_VOLUME_CONFIG?}/romm<__instance>/resources:/romm/resources
+      - ${ROMM<__INSTANCE>__VOLUME_LIBRARY?}:/romm/library
+
+  romm<__instance>-mariadb:
+    container_name: ${ROMM<__INSTANCE>___MARIADB__CONTAINER_NAME?}
+    env_file:
+      - .env.app.romm<__instance>-database
+      - .env.app.romm<__instance>___mariadb
+    environment:
+      - TZ=${TZ?}
+    restart: ${ROMM<__INSTANCE>___MARIADB__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/romm<__instance>-mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      start_interval: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,5 @@
+services:
+  romm<__instance>:
+    hostname: ${ROMM<__INSTANCE>__HOSTNAME?}
+  romm<__instance>-mariadb:
+    hostname: ${ROMM<__INSTANCE>___MARIADB__HOSTNAME?}

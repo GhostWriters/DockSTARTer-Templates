@@ -1,0 +1,5 @@
+services:
+  romm<__instance>:
+    image: rommapp/romm:${ROMM<__INSTANCE>__TAG?}
+  romm<__instance>-mariadb:
+    image: docker.io/library/mariadb:${ROMM<__INSTANCE>___MARIADB__TAG?}
