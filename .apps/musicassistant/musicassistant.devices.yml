@@ -1,6 +1,3 @@
-# Optional -- only for apps that need direct hardware access (e.g. GPU
-# transcoding). Omit this file, MUSICASSISTANT<__INSTANCE>__DEVICES, and the
-# DEVICE_DEV* vars entirely if not needed.
 services:
   musicassistant<__instance>:
     devices:
