@@ -1,0 +1,33 @@
+[app]
+description = "Privacy-respecting, hackable metasearch engine"
+helptext = "{{|App|}}SearXNG{{[-]}} is a free internet metasearch engine which aggregates results from more than 70 search services. Users are neither tracked nor profiled."
+website = "https://docs.searxng.org/"
+
+["searxng<__instance>:SEARXNG_BASE_URL"]
+helpline = "Public-facing base URL for SearXNG (e.g. https://search.example.com/)."
+
+["searxng<__instance>:SEARXNG_PUBLIC_INSTANCE"]
+helpline = "Set to true if exposing SearXNG as a public instance."
+
+[["searxng<__instance>:SEARXNG_PUBLIC_INSTANCE".options]]
+value = "'false'"
+label = "Private (Default)"
+help = "Standard private/self-hosted instance."
+
+[["searxng<__instance>:SEARXNG_PUBLIC_INSTANCE".options]]
+value = "'true'"
+label = "Public"
+help = "Enables public instance behaviors."
+
+["searxng<__instance>:SEARXNG_IMAGE_PROXY"]
+helpline = "Proxy image results through SearXNG instead of loading them directly from source sites."
+
+[["searxng<__instance>:SEARXNG_IMAGE_PROXY".options]]
+value = "'false'"
+label = "Disabled (Default)"
+help = "Load images directly."
+
+[["searxng<__instance>:SEARXNG_IMAGE_PROXY".options]]
+value = "'true'"
+label = "Enabled"
+help = "Proxy external images through SearXNG for additional privacy."
