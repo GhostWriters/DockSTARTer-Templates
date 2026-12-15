@@ -1,0 +1,7 @@
+services:
+  musicassistant<__instance>:
+    devices:
+      - ${MUSICASSISTANT<__INSTANCE>__DEVICE_DEV1}
+      - ${MUSICASSISTANT<__INSTANCE>__DEVICE_DEV2}
+      - ${MUSICASSISTANT<__INSTANCE>__DEVICE_DEV3}
+      - ${MUSICASSISTANT<__INSTANCE>__DEVICE_DEV4}

@@ -1,0 +1,11 @@
+services:
+  musicassistant<__instance>:
+    image: ghcr.io/music-assistant/server:${MUSICASSISTANT<__INSTANCE>__TAG?}
+    container_name: ${MUSICASSISTANT<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.musicassistant<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${MUSICASSISTANT<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/musicassistant<__instance>:/data
