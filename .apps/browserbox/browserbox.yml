@@ -8,6 +8,8 @@ services:
       - PORT=${BROWSERBOX<__INSTANCE>__PORT_8080?}
       - TZ=${TZ?}
     restart: ${BROWSERBOX<__INSTANCE>__RESTART?}
+    security_opt:
+      - seccomp=unconfined
     shm_size: 1gb
     stop_grace_period: 5m
     volumes:
