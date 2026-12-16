@@ -1,0 +1,6 @@
+services:
+  octo<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Turn Navidrome into a self-hosted music service - search beyond your library, stream anything instantly, and keep what you love."
+      com.dockstarter.appinfo.nicename: "Octo<__Instance>"

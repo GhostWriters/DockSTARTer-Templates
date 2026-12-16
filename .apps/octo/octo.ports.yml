@@ -1,0 +1,8 @@
+services:
+  octo<__instance>:
+    ports:
+      - ${OCTO<__INSTANCE>__PORT_8080?}:8080
+  octo<__instance>-slskd:
+    ports:
+      - 127.0.0.1:${OCTO<__INSTANCE>___SLSKD__PORT_5030?}:5030
+      - ${OCTO<__INSTANCE>___SLSKD__PORT_50300?}:50300
