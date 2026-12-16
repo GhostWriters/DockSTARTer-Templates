@@ -1,7 +1,9 @@
 # musicassistant
 
-[![GitHub Stars](https://img.shields.io/github/stars/music-assistant/server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/music-assistant/server)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/musicassistant)
+
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-music--assistant%2Fserver-607D8B?style=flat-square&logo=github)](https://github.com/music-assistant/server/pkgs/container/server) [![GitHub Stars](https://img.shields.io/github/stars/music-assistant/server?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/music-assistant/server) |
+| ---: | --- |
 
 ## Description
 
