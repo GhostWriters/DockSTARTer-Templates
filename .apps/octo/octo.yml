@@ -8,8 +8,6 @@ services:
       - ASPNETCORE_ENVIRONMENT=Production
       - TZ=${TZ?}
       - Library__DownloadPath=/music
-      - Soulseek__Username=${SLSKD_SLSK_USERNAME?}
-      - Soulseek__Password=${SLSKD_SLSK_PASSWORD?}
     restart: ${OCTO<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
