@@ -9,10 +9,14 @@
 
 ## Install/Setup
 
-Point your Subsonic client (or Octo Web UI) to:
+Point your Subsonic client (or Octo Web UI) to the port configured by `OCTO__PORT_8080` (default `5274`):
 
 ```text
 http://<host-ip>:5274
 ```
 
-Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network), and set `OCTO__SLSKD__USERNAME` / `OCTO__SLSKD__PASSWORD` (i.e. `OCTO___SLSKD__USERNAME` and `OCTO___SLSKD__PASSWORD`) in `.env` (both must be non-empty for `slskd` to start). `slskd` binds its Web UI to `127.0.0.1:5030` by default.
+1. Ensure the music directory configured in `OCTO__VOLUME_MUSIC` exists on the host before starting.
+1. Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network).
+1. Set `SLSKD_SLSK_USERNAME` and `SLSKD_SLSK_PASSWORD` in `.env.app.octo-shared` for your Soulseek network account, and set `SLSKD_USERNAME` and `SLSKD_PASSWORD` in `.env.app.octo___slskd` for the `slskd` Web UI (required for `slskd` to start).
+
+`slskd` binds its Web UI to `127.0.0.1:5030` by default and shares your music folder with Soulseek peers on port `50300`.

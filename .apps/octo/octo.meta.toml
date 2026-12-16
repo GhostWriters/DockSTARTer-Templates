@@ -20,3 +20,15 @@ helpline = "Optional Last.fm API key for radio and discovery."
 
 ["octo<__instance>:LastFm__ApiSecret"]
 helpline = "Optional Last.fm API shared secret for authenticated/signed requests."
+
+["octo<__instance>-shared:SLSKD_SLSK_USERNAME"]
+helpline = "Soulseek network account username (used by both Octo and slskd)."
+
+["octo<__instance>-shared:SLSKD_SLSK_PASSWORD"]
+helpline = "Soulseek network account password (used by both Octo and slskd)."
+
+["octo<__instance>___slskd:SLSKD_USERNAME"]
+helpline = "Web UI login username for slskd."
+
+["octo<__instance>___slskd:SLSKD_PASSWORD"]
+helpline = "Web UI login password for slskd."

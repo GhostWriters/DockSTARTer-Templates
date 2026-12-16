@@ -1,3 +1,5 @@
-${DOCKER_VOLUME_CONFIG?}/octo<__instance>/config
-${DOCKER_VOLUME_CONFIG?}/octo<__instance>-slskd
-${OCTO<__INSTANCE>__VOLUME_MUSIC?}
+${DOCKER_VOLUME_CONFIG}/octo<__instance>/config
+${DOCKER_VOLUME_CONFIG}/octo<__instance>-slskd
+${DOCKER_VOLUME_CONFIG}/octo<__instance>-ytdlp-cache
+${DOCKER_VOLUME_CONFIG}/octo<__instance>-ytshim-cache
+${DOCKER_VOLUME_CONFIG}/octo<__instance>-ytdlp-bin

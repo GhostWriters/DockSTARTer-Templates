@@ -1,14 +1,15 @@
 services:
   octo<__instance>:
-    image: ghcr.io/winters27/octo:${OCTO<__INSTANCE>__TAG?}
     container_name: ${OCTO<__INSTANCE>__CONTAINER_NAME?}
-    env_file: .env.app.octo<__instance>
+    env_file:
+      - .env.app.octo<__instance>-shared
+      - .env.app.octo<__instance>
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - TZ=${TZ?}
       - Library__DownloadPath=/music
-      - Soulseek__Username=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
-      - Soulseek__Password=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
+      - Soulseek__Username=${SLSKD_SLSK_USERNAME?}
+      - Soulseek__Password=${SLSKD_SLSK_PASSWORD?}
     restart: ${OCTO<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -23,9 +24,8 @@ services:
         condition: service_healthy
 
   octo<__instance>-ytdlpshim:
-    image: ghcr.io/winters27/octo-yt-dlp-shim:${OCTO<__INSTANCE>___YTDLPSHIM__TAG?}
     container_name: ${OCTO<__INSTANCE>___YTDLPSHIM__CONTAINER_NAME?}
-    env_file: .env.app.octo<__instance>
+    env_file: .env.app.octo<__instance>___ytdlpshim
     environment:
       - TZ=${TZ?}
     restart: ${OCTO<__INSTANCE>___YTDLPSHIM__RESTART?}
@@ -37,7 +37,6 @@ services:
       - ${OCTO<__INSTANCE>__VOLUME_MUSIC?}:/music
 
   octo<__instance>-sonic:
-    image: ghcr.io/winters27/octo-sonic:${OCTO<__INSTANCE>___SONIC__TAG?}
     container_name: ${OCTO<__INSTANCE>___SONIC__CONTAINER_NAME?}
     environment:
       - TZ=${TZ?}
@@ -65,15 +64,12 @@ services:
       start_period: 10s
 
   octo<__instance>-slskd:
-    image: slskd/slskd:${OCTO<__INSTANCE>___SLSKD__TAG?}
     container_name: ${OCTO<__INSTANCE>___SLSKD__CONTAINER_NAME?}
-    env_file: .env.app.octo<__instance>
+    env_file:
+      - .env.app.octo<__instance>-shared
+      - .env.app.octo<__instance>___slskd
     environment:
       - TZ=${TZ?}
-      - SLSKD_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
-      - SLSKD_PASSWORD=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
-      - SLSKD_SLSK_USERNAME=${OCTO<__INSTANCE>___SLSKD__USERNAME?}
-      - SLSKD_SLSK_PASSWORD=${OCTO<__INSTANCE>___SLSKD__PASSWORD?}
     restart: ${OCTO<__INSTANCE>___SLSKD__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
