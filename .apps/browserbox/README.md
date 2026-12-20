@@ -13,8 +13,8 @@ The container will not start without a valid license key (`LICENSE_KEY`) and exp
 
 - 14-day instant evaluation for eligible company domains: US$5 total for 2 concurrent sessions (includes a single-use US$5 discount code for a commercial license, valid 90 days)
 - 14-day free evaluation for validated organizations (companies and universities): US$0, up to 2 concurrent sessions
-- 7-day paid evaluation (any email address): US$20 per seat (1-10 seats), refunded after a commercial license payment succeeds
-- Commercial licenses start at US$119 per seat per year (1 seat = 1 concurrent session); Non-Commercial is US$49 per seat per year with a 25-seat minimum (US$1,225/year)
+- 7-day paid evaluation (any email address): US$29 per seat (1-10 seats), refunded after a commercial license payment clears
+- Commercial licenses start at US$149 per seat per year (1 seat = 1 concurrent session); Non-Commercial is US$49 per seat per year with a 25-seat minimum (US$1,225/year)
 
 ## Install/Setup
 
