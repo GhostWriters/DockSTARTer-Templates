@@ -7,7 +7,7 @@
 
 ## Description
 
-[XBackBone](<(https://sergix44.github.io/XBackBone/)>) is a simple and
+[XBackBone](https://sergix44.github.io/XBackBone/) is a simple and
 lightweight PHP file manager that supports the instant sharing tool ShareX and
 \*NIX systems. It supports uploading and displaying images, GIFs, video, code,
 formatted text, pdf, and file downloading and uploading. Also has a web UI with

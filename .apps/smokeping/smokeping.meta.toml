@@ -7,6 +7,11 @@ website = "https://oss.oetiker.ch/smokeping/"
 helpline = "Primary DNS server used by SmokePing for latency probing."
 
 [["SMOKEPING<__INSTANCE>__ENVIRONMENT_DNS1".options]]
+value = '"${GLOBAL_NS1?}"'
+label = "GLOBAL_NS1"
+help = "Follow the global DNS server setting."
+
+[["SMOKEPING<__INSTANCE>__ENVIRONMENT_DNS1".options]]
 value = "'1.1.1.1'"
 label = "Cloudflare"
 
@@ -20,6 +25,11 @@ label = "Quad9"
 
 ["SMOKEPING<__INSTANCE>__ENVIRONMENT_DNS2"]
 helpline = "Secondary DNS server used by SmokePing for latency probing."
+
+[["SMOKEPING<__INSTANCE>__ENVIRONMENT_DNS2".options]]
+value = '"${GLOBAL_NS2?}"'
+label = "GLOBAL_NS2"
+help = "Follow the global DNS server setting."
 
 [["SMOKEPING<__INSTANCE>__ENVIRONMENT_DNS2".options]]
 value = "'1.0.0.1'"

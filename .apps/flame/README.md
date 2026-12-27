@@ -7,9 +7,9 @@
 
 ## Description
 
-[Flame](https://github.com/pawelmalak/flame) is self-hosted startpage for
+[Flame](https://github.com/pawelmalak/flame) is a self-hosted startpage for
 your server. Its design is inspired (heavily) by SUI. Flame is very easy
-to setup and use. With built-in editors, it allows you to setup your very
+to set up and use. With built-in editors, it allows you to set up your very
 own application hub in no time - no file editing necessary.
 
 ## Install/Setup

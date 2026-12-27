@@ -1,6 +1,6 @@
 [app]
 description = "(DEPRECATED) Use {{|App|}}Gluetun{{[-]}}"
-helptext = "{{|App|}}PrivoxyVPN{{[-]}} is an Arch Linux based Docker Image with {{|App|}}Privoxy{{[-]}}, MicroSocks, {{|App|}}OpenVPN{{[-]}} and {{|App|}}WireGuard{{[-]}}. The support forum for {{|App|}}PrivoxyVPN{{[-]}} is located here."
+helptext = "{{|App|}}PrivoxyVPN{{[-]}} is an Arch Linux based Docker Image with {{|App|}}Privoxy{{[-]}}, MicroSocks, {{|App|}}OpenVPN{{[-]}} and {{|App|}}WireGuard{{[-]}}."
 website = "http://privoxy.org/"
 
 ["privoxyvpn<__instance>:VPN_ENABLED"]

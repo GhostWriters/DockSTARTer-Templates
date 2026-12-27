@@ -17,7 +17,7 @@ updated version of the Samba Docker image, originally developed by
 [dperson/samba](https://github.com/dperson/samba).
 
 By default, Samba will share all media directories and
-[Docker config directory](https://dockstarter.com/basics/env-var-info/#DOCKER_VOLUME_CONFIG)
+[Docker config directory](https://dockstarter.com/basics/env-var-info/#docker_volume_config)
 over SMB on the host. All of these directories will be placed inside whatever
 share name is specified for `SAMBA__ENVIRONMENT_SHARENAME` in your `.env` file.
 These shares are protected with username `ds` and password `ds` by default, but

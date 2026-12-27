@@ -1,6 +1,6 @@
 # TSDProxy
 
-[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/TSDProxy)
+[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/tsdproxy)
 
 | **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/almeidapaulopt/tsdproxy?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/almeidapaulopt/tsdproxy) [![GitHub Stars](https://img.shields.io/github/stars/almeidapaulopt/tsdproxy?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/almeidapaulopt/tsdproxy) |
 | ---: | --- |
@@ -15,4 +15,4 @@ Ensure [Tailscale](https://tailscale.com) is installed and configured on your ho
 
 If you need further assistance setting up this application, please visit the official
 [GitHub repository](https://github.com/almeidapaulopt/tsdproxy) or our
-[support page](https://dockstarter.com/basics/support).
+[support page](https://dockstarter.com/basics/support/).

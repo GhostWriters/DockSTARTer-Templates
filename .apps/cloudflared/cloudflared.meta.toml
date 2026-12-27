@@ -1,5 +1,7 @@
 [app]
 description = "{{|App|}}Cloudflare{{[-]}} Tunnel client for exposing private services"
+helptext = "{{|App|}}Cloudflared{{[-]}} is the Cloudflare Tunnel client. It creates an outbound-only connection to Cloudflare's network so you can expose private services to the internet without opening ports on your firewall."
+website = "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
 
 ["cloudflared<__instance>:TUNNEL_TOKEN"]
 helpline = "Cloudflare Tunnel token from the Cloudflare Zero Trust dashboard."

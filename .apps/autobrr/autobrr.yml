@@ -3,7 +3,7 @@ services:
     container_name: ${AUTOBRR<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.autobrr<__instance>
     environment:
-      - TZ=${TZ}
+      - TZ=${TZ?}
     restart: ${AUTOBRR<__INSTANCE>__RESTART?}
     user: ${PUID?}:${PGID?}
     volumes:

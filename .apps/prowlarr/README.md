@@ -8,7 +8,7 @@
 
 ## Description
 
-[Prowlarr](https://github.com/Prowlarr/Prowlarr) is a indexer manager/proxy
+[Prowlarr](https://github.com/Prowlarr/Prowlarr) is an indexer manager/proxy
 built on the popular arr .net/reactjs base stack to integrate with your various
 PVR apps. Prowlarr supports both Torrent Trackers and Usenet Indexers. It
 integrates seamlessly with Sonarr, Radarr, Lidarr, and Readarr offering complete

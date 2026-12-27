@@ -3,4 +3,4 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: pgAdmin 4 is a web based administration tool for the PostgreSQL database.
-      com.dockstarter.appinfo.nicename: pgAdmin
+      com.dockstarter.appinfo.nicename: "pgAdmin<__Instance>"

@@ -13,6 +13,11 @@ helpline = "IP address of the server running Pi-hole. Use 0.0.0.0 to bind all in
 helpline = "Primary upstream DNS server."
 
 [["pihole<__instance>:DNS1".options]]
+value = '"${GLOBAL_NS1?}"'
+label = "GLOBAL_NS1"
+help = "Follow the global DNS server setting."
+
+[["pihole<__instance>:DNS1".options]]
 value = "'1.1.1.1'"
 label = "Cloudflare"
 
@@ -30,6 +35,11 @@ label = "OpenDNS"
 
 ["pihole<__instance>:DNS2"]
 helpline = "Secondary upstream DNS server."
+
+[["pihole<__instance>:DNS2".options]]
+value = '"${GLOBAL_NS2?}"'
+label = "GLOBAL_NS2"
+help = "Follow the global DNS server setting."
 
 [["pihole<__instance>:DNS2".options]]
 value = "'1.0.0.1'"

@@ -25,18 +25,20 @@ You may want to create an
 [override](https://dockstarter.com/overrides/introduction/) for `homeassistant`
 with the following if you are receiving a warning every 10 seconds for:
 
-> device tracking of self-signed Unifi Controller SSL certificated.
+> device tracking of self-signed UniFi Controller SSL certificates.
 
 ```yml
-environment:
-  - PYTHONWARNINGS="ignore:Unverified HTTPS request"
+services:
+  homeassistant:
+    environment:
+      - "PYTHONWARNINGS=ignore:Unverified HTTPS request"
 ```
 
 Reference:
 [Endless InsecureRequestWarning errors with UniFi](https://community.home-assistant.io/t/endless-insecurerequestwarning-errors-with-unifi/31831/12)
 
-To make sure your Home Assistant instance can see your local network devices you might want to set your network mode to `host` on your `.config/compose/.env` file.
+To make sure your Home Assistant instance can see your local network devices you might want to set your network mode to `host` in your `~/.config/compose/.env` file.
 
 ```env
-HOMEASSISTANT__NETWORK_MODE=host
+HOMEASSISTANT__NETWORK_MODE='host'
 ```

@@ -7,7 +7,7 @@
 
 ## Description
 
-[Homepage](https://github.com/gethomepage/Homepage) is a modern, fully static, fast, secure fully proxied, highly customizable application dashboard with integrations for over 100 services and translations into multiple languages. Easily configured via YAML files or through docker label discovery. .
+[Homepage](https://github.com/gethomepage/Homepage) is a modern, fully static, fast, secure fully proxied, highly customizable application dashboard with integrations for over 100 services and translations into multiple languages. Easily configured via YAML files or through docker label discovery.
 
 ## Install/Setup
 
@@ -16,7 +16,7 @@ Refer to the following pages for detailed instructions:
 - [Homepage Docker Installation](https://gethomepage.dev/latest/installation/docker/)
 - [Homepage Configs](https://gethomepage.dev/latest/configs/)
 
-Docker integration is enabled in the setting label by default, you can disable by remove the `HOMEPAGE_DOCKER_INTERGRATE` environment variable.
+The container mounts the Docker socket, so Homepage's Docker integration only needs to be set up in its config files.
 
 ### Using Environment Secrets
 
@@ -24,6 +24,6 @@ Docker integration is enabled in the setting label by default, you can disable b
 
 Note:
 
-- Environment variables must start with HOMEPAGE*VAR* or HOMEPAGE*FILE*
-- The value of env var HOMEPAGE_VAR_XXX will replace {{HOMEPAGE_VAR_XXX}} in any config
-- The value of env var HOMEPAGE_FILE_XXX must be a file path, the contents of which will be used to replace {{HOMEPAGE_FILE_XXX}} in any config
+- Environment variables must start with `HOMEPAGE_VAR_` or `HOMEPAGE_FILE_`
+- The value of env var `HOMEPAGE_VAR_XXX` will replace `{{HOMEPAGE_VAR_XXX}}` in any config
+- The value of env var `HOMEPAGE_FILE_XXX` must be a file path, the contents of which will be used to replace `{{HOMEPAGE_FILE_XXX}}` in any config

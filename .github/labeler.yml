@@ -1,28 +1,16 @@
 apps:
   - changed-files:
-      - any-glob-to-any-file: [".apps/*", ".apps/**/*"]
+      - any-glob-to-any-file: [".apps/**"]
 
 ci:
   - changed-files:
       - any-glob-to-any-file: [".github/workflows/*"]
 
-core:
-  - changed-files:
-      - any-glob-to-any-file:
-          ["./*.sh", "./**/*.sh", ".scripts/*", ".scripts/**/*"]
 docs:
   - changed-files:
-      - any-glob-to-any-file:
-          ["./*.md", "./**/*.md", "docs/*", "docs/**/*"]
+      - any-glob-to-any-file: ["**/*.md", "docs/**"]
 
 repo:
   - changed-files:
       - any-glob-to-any-file:
-          [
-            "./*",
-            ".github/*",
-            ".github/**/*",
-            '"!./*.md"',
-            '"!./*.sh"',
-            '"!.github/workflows/*"',
-          ]
+          ["*", ".github/*", ".github/ISSUE_TEMPLATE/**", ".github/scripts/**"]

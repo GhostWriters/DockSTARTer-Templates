@@ -34,14 +34,14 @@ case you have multiple Netdata servers):
       hostname: newnetdataname
   ```
 
-- Once this is done, run `ds2 -c netdata`
+- Once this is done, run `ds2 -c up netdata`
 
 ### Notifications
 
 Add
 [this file](https://github.com/netdata/netdata/blob/master/health/notifications/health_alarm_notify.conf)
 to your Netdata config directory. Populate the notification service(s) you want
-with login, tokens, or whichever is appropriate. Instructions can be found in
+with login, tokens, or whichever is appropriate. Instructions can be found
 [here](https://github.com/netdata/netdata/blob/master/health/notifications/health_alarm_notify.conf).
 
 Create `health.d` directory in the Netdata config directory. Add `.conf` files

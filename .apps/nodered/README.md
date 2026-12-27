@@ -56,5 +56,5 @@ npm ERR! This is probably not a problem with npm. There is likely additional log
 This can be resolved by fixing the permissions on the appdata folder, just run:
 
 ```bash
-sudo chown $USER:$GROUP -R ~/.config/appdata/nodered
+sudo chown $USER:$USER -R ~/.config/appdata/nodered
 ```

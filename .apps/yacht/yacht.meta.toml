@@ -1,6 +1,7 @@
 [app]
 description = "{{|App|}}Yacht{{[-]}} is a container management UI with a focus on templates and 1-click deployments."
 helptext = "{{|App|}}Yacht{{[-]}} is a container management UI with a focus on templates and 1-click deployments."
+website = "https://yacht.sh/"
 
 ["yacht<__instance>:ADMIN_EMAIL"]
 helpline = "Admin account email address."

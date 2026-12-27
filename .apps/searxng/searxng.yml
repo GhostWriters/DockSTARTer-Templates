@@ -1,6 +1,5 @@
 services:
   searxng<__instance>:
-    image: searxng/searxng:${SEARXNG<__INSTANCE>__TAG?}
     container_name: ${SEARXNG<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.searxng<__instance>
     environment:

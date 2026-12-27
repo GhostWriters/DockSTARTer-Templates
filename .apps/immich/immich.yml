@@ -43,5 +43,3 @@ services:
     restart: ${IMMICH<__INSTANCE>___REDIS__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
-volumes:
-  immich<__instance>-model-cache:

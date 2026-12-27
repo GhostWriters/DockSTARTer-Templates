@@ -23,7 +23,7 @@ ds2 -a synclounge
 
 - Complete the DockSTARTer configuration.
 
-  - Make sure to set the `EXTERNAL_URL` in `.env.app.synclounge` setting to the appropriate domain. E.g. - `synclouge.yourdomain.tld`
+  - Make sure to set the `EXTERNAL_URL` setting in `.env.app.synclounge` to the appropriate domain. E.g. - `synclounge.yourdomain.tld`
     Otherwise, keep the default settings until you make sure everything is working okay
 
 - Recreate the container so settings get applied:
@@ -40,7 +40,7 @@ ds2 -c up synclounge
 docker restart swag
 ```
 
-You should now be able to go to `synclouge.yourdomain.tld` and use SyncLounge!
+You should now be able to go to `synclounge.yourdomain.tld` and use SyncLounge!
 
 Once you verify that everything is working, you can then start tinkering with settings.
 
@@ -50,7 +50,7 @@ If you would rather have SyncLounge running under a different domain as a subfol
 
 #### Override Servers List
 
-If you want to override the Servers List you'll need to create an [override](https://dockstarter.com/overrides/introduction) to mount your servers file.
+If you want to override the Servers List you'll need to create an [override](https://dockstarter.com/overrides/introduction/) to mount your servers file.
 
 - Create a file called `servers.json` in your SyncLounge folder (`~/.config/appdata/synclounge/`) and populate it with servers by following [this guide](http://docs.synclounge.tv/self-hosted/settings/#customize-the-entire-list).
 

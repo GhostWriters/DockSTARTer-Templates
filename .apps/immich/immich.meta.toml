@@ -15,5 +15,8 @@ helpline = "PostgreSQL database name."
 ["immich<__instance>:DB_HOSTNAME"]
 helpline = "PostgreSQL hostname (set automatically to the companion postgres container)."
 
+["immich<__instance>:IMMICH_CONFIG_MACHINE_LEARNING_URLS"]
+helpline = "URL of the machine learning container (set automatically to the companion ml container). Replaces the URLs in Immich's own settings; blank uses those."
+
 ["immich<__instance>:REDIS_HOSTNAME"]
 helpline = "Redis hostname (set automatically to the companion redis container)."

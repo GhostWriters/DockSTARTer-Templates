@@ -6,3 +6,5 @@ services:
     environment:
       - TZ=${TZ?}
     restart: ${CLOUDFLARED<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro

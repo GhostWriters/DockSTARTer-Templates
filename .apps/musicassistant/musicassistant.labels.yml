@@ -3,4 +3,4 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Music library manager for streaming to players and Home Assistant"
-      com.dockstarter.appinfo.nicename: "Music Assistant<__Instance>"
+      com.dockstarter.appinfo.nicename: "MusicAssistant<__Instance>"
