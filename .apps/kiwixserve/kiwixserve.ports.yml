@@ -1,4 +1,4 @@
 services:
   kiwixserve<__instance>:
     ports:
-      - ${KIWIXSERVE<__INSTANCE>__PORT_80?}:80
+      - ${KIWIXSERVE<__INSTANCE>__PORT_8080?}:8080

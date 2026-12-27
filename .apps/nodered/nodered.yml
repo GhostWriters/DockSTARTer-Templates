@@ -5,6 +5,7 @@ services:
     environment:
       - TZ=${TZ?}
     restart: ${NODERED<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DOCKER_VOLUME_CONFIG?}/nodered<__instance>:/data

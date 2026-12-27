@@ -7,4 +7,3 @@ services:
     restart: ${PHPMYADMIN<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_VOLUME_CONFIG?}/phpmyadmin<__instance>:/sessions
