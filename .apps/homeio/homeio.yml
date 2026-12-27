@@ -1,0 +1,38 @@
+services:
+  homeio<__instance>:
+    container_name: ${HOMEIO<__INSTANCE>__CONTAINER_NAME?}
+    depends_on:
+      homeio<__instance>-postgres:
+        condition: service_healthy
+    env_file:
+      - .env.app.homeio<__instance>-database
+      - .env.app.homeio<__instance>
+    environment:
+      - DOCKER_SOCKET_PATH=/var/run/docker.sock
+      - FILES_ROOT=${HOMEIO<__INSTANCE>__DATA_ROOT?}
+      - STORE_APP_DATA_ROOT=${HOMEIO<__INSTANCE>__DATA_ROOT?}/AppData
+      - STORE_STACKS_ROOT=/stacks
+      - TZ=${TZ?}
+    mem_limit: 1g
+    restart: ${HOMEIO<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DOCKER_VOLUME_CONFIG?}/homeio<__instance>:/stacks
+      - ${HOMEIO<__INSTANCE>__DATA_ROOT?}:${HOMEIO<__INSTANCE>__DATA_ROOT?}
+  homeio<__instance>-postgres:
+    container_name: ${HOMEIO<__INSTANCE>___POSTGRES__CONTAINER_NAME?}
+    env_file:
+      - .env.app.homeio<__instance>-database
+      - .env.app.homeio<__instance>___postgres
+    environment:
+      - TZ=${TZ?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homeio -d homeio"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: ${HOMEIO<__INSTANCE>___POSTGRES__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/homeio<__instance>-postgres:/var/lib/postgresql/data

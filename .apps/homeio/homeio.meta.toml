@@ -1,0 +1,13 @@
+[app]
+description = "Web desktop for a self-hosted home server"
+helptext = "{{|App|}}Homeio{{[-]}} manages Docker apps, files and backups through a browser."
+website = "https://homeio.app/"
+
+["homeio<__instance>-database:DB_PASSWORD"]
+helpline = "Set a unique hexadecimal password before starting (openssl rand -hex 32)."
+
+["homeio<__instance>:HOMEIO_TELEMETRY"]
+helpline = "Allow anonymous usage telemetry; disabled by default in this template."
+
+["HOMEIO<__INSTANCE>__DATA_ROOT"]
+helpline = "Absolute host path for files and app data. Mounted at the same path inside Homeio."

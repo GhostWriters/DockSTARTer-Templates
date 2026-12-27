@@ -1,0 +1,3 @@
+${DOCKER_VOLUME_CONFIG}/homeio<__instance>
+${DOCKER_VOLUME_CONFIG}/homeio<__instance>-postgres
+${HOMEIO<__INSTANCE>__DATA_ROOT}

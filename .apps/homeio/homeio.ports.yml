@@ -1,0 +1,4 @@
+services:
+  homeio<__instance>:
+    ports:
+      - ${HOMEIO<__INSTANCE>__PORT_3000?}:3000
