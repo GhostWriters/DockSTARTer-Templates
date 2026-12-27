@@ -3,8 +3,12 @@ services:
     container_name: ${PGADMIN<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.pgadmin<__instance>
     environment:
+      - PGID=${PGID?}
+      - PUID=${PUID?}
       - TZ=${TZ?}
     restart: ${PGADMIN<__INSTANCE>__RESTART?}
+    # The image only uses PUID and PGID if it starts as root.
+    user: root
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DOCKER_VOLUME_CONFIG?}/pgadmin<__instance>:/var/lib/pgadmin

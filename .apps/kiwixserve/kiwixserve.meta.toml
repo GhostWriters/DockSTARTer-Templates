@@ -4,5 +4,5 @@ helptext = "{{|App|}}Kiwix{{[-]}} lets you access free knowledge – even offlin
 website = "https://www.kiwix.org/en/"
 
 ["kiwixserve<__instance>:DOWNLOAD"]
-helpline = "URL of a .zim file to download on startup. Leave blank if providing files manually."
-helptext = "Browse available ZIM files at https://library.kiwix.org. The download URL is used only on first run if no .zim files are present in the data volume."
+helpline = "URL of a .zim file to download at every start. Leave blank to only use the files in the app's folder."
+helptext = "Browse available ZIM files at https://library.kiwix.org. Clear the URL once the file is in the app's folder, or the container downloads it again each time it starts."

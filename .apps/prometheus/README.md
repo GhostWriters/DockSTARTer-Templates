@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/prometheus)
 
-| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/prom/prometheus?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/prom/prometheus/) [![GitHub Stars](https://img.shields.io/github/stars/prometheus/prometheus?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/https://github.com/prometheus/prometheus) |
+| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/prom/prometheus?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/prom/prometheus/) [![GitHub Stars](https://img.shields.io/github/stars/prometheus/prometheus?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/prometheus/prometheus) |
 | ---: | --- |
 
 ## Description
@@ -14,6 +14,21 @@ observed to be true.
 
 ## Install/Setup
 
-This application does not have any specific setup instructions documented. If
-you need assistance setting up this application please visit our
-[support page](https://dockstarter.com/basics/support/).
+Prometheus doesn't start until it has a configuration file, `~/.config/appdata/prometheus/etc/prometheus.yml`. This example makes it monitor itself:
+
+```yaml
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+```
+
+See the [Prometheus documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) for everything that it can have.
+
+## Common Issues
+
+The container runs as `PUID` and `PGID`, so its folders have to belong to them. If the log says `permission denied`, run:
+
+```bash
+sudo chown -R $USER:$USER ~/.config/appdata/prometheus
+```
