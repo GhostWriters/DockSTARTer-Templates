@@ -1,0 +1,6 @@
+services:
+  organizrrust<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "HTPC/Homelab Services Organizer in Rust"
+      com.dockstarter.appinfo.nicename: "OrganizrRust<__Instance>"

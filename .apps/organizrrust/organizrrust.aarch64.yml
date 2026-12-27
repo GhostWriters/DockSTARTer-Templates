@@ -1,0 +1,3 @@
+services:
+  organizrrust<__instance>:
+    image: ghcr.io/tronyx/organizr-rust:${ORGANIZRRUST<__INSTANCE>__TAG?}

@@ -1,0 +1,98 @@
+[app]
+description = "HTPC/Homelab Services Organizer in Rust"
+helptext = "{{|App|}}OrganizrRust{{[-]}} is one start page for your home server. It shows your applications as tabs, and your login decides which ones you see. It's a rewrite of PHP {{|App|}}Organizr{{[-]}} in Rust that keeps its API, and it's still beta software."
+website = "https://github.com/tronyx/organizr-rust"
+
+["organizrrust<__instance>:ORGANIZR_ALLOWED_HOSTS"]
+helpline = "Host names you reach Organizr at, separated by commas. Leave blank to use the setting in Organizr."
+helptext = "For example organizr.example.com,192.168.1.10:8080. Service addresses that are only a path, such as /sonarr, then work on these hosts. Only list names that lead to your own Organizr. The setting in Organizr is Allowed Hosts in Settings → System Settings → Login & Security."
+
+["organizrrust<__instance>:ORGANIZR_CUSTOM_JS"]
+helpline = "Run the JavaScript that an Admin saved in Organizr."
+helptext = "Applies to Custom Javascript and Theme Javascript in Organizr's settings. The script runs for everyone who opens Organizr, guests on the login page too, so it can read what they see."
+
+[["organizrrust<__instance>:ORGANIZR_CUSTOM_JS".options]]
+value = "'false'"
+label = "Disabled"
+help = "The saved scripts have no effect (recommended)."
+
+[["organizrrust<__instance>:ORGANIZR_CUSTOM_JS".options]]
+value = "'true'"
+label = "Enabled"
+
+["organizrrust<__instance>:ORGANIZR_DATABASE_PASSWORD_FILE"]
+helpline = "File with only the password for the PostgreSQL database."
+helptext = "Organizr adds the password to ORGANIZR_DATABASE_URL, which has to name a user and no password, such as postgres://organizr@postgres:5432/organizr. The file has to be in the container, such as /config/database_password in the app's folder. Organizr doesn't start if this is blank, and versions up to 0.2.9 don't use it."
+
+["organizrrust<__instance>:ORGANIZR_DATABASE_URL"]
+helpline = "Database to use: sqlite:<file> or postgres://<user>:<password>@<host>:<port>/<database>."
+helptext = "If this is set, the set-up wizard doesn't let you choose the database. Anyone who can run docker inspect can read the password in it. Organizr doesn't start if this is blank."
+
+["organizrrust<__instance>:ORGANIZR_DATABASE_URL_FILE"]
+helpline = "File with the value for ORGANIZR_DATABASE_URL, used if that one isn't set."
+helptext = "The file has to be in the container, such as /config/database_url in the app's folder. Organizr doesn't start if this is blank, and versions up to 0.2.9 don't use it."
+
+["organizrrust<__instance>:ORGANIZR_DATA_DIR"]
+helpline = "Data folder in the container. Keep it in /config."
+helptext = "The app's folder is mounted at /config. Data outside it is lost when the container is updated."
+
+["organizrrust<__instance>:ORGANIZR_EXTENSION_MARKETPLACE"]
+helpline = "Address of the list of extensions that Admins can install. Leave blank to switch the marketplace off."
+helptext = "The list is a JSON file. Only use one that you trust. Without a marketplace, extensions can still be installed by hand."
+
+["organizrrust<__instance>:ORGANIZR_LISTEN"]
+helpline = "Address and port in the container."
+helptext = "Only change the port if the network mode is host. Otherwise, set the port on your system with ORGANIZRRUST<__INSTANCE>__PORT_8080."
+
+["organizrrust<__instance>:ORGANIZR_LOG"]
+helpline = "Level of the container's log."
+helptext = "Doesn't change Organizr's log file, which follows the Logs settings in Organizr."
+
+[["organizrrust<__instance>:ORGANIZR_LOG".options]]
+value = "'info'"
+label = "Info"
+help = "Normal log (recommended)."
+
+[["organizrrust<__instance>:ORGANIZR_LOG".options]]
+value = "'debug'"
+label = "Debug"
+help = "Verbose output for troubleshooting."
+
+[["organizrrust<__instance>:ORGANIZR_LOG".options]]
+value = "'trace'"
+label = "Trace"
+
+[["organizrrust<__instance>:ORGANIZR_LOG".options]]
+value = "'warn'"
+label = "Warn"
+
+[["organizrrust<__instance>:ORGANIZR_LOG".options]]
+value = "'error'"
+label = "Error"
+help = "Hides the set-up code of a new install."
+
+["organizrrust<__instance>:ORGANIZR_SECRET_KEY"]
+helpline = "Key for the stored secrets, 64 hex digits, used instead of the one in ORGANIZR_SECRET_KEY_FILE."
+helptext = "Anyone who can run docker inspect can read it, so the key file is the better choice. For an existing install, this has to be the key from its key file, or the stored secrets can't be read. Organizr doesn't start if this is blank."
+
+["organizrrust<__instance>:ORGANIZR_SECRET_KEY_FILE"]
+helpline = "File with the key for the secrets that Organizr stores, such as passwords and API keys."
+helptext = "Organizr makes the file at its first start. The stored secrets can't be read without it, and Organizr's own backups don't include it, so keep a copy somewhere else."
+
+["organizrrust<__instance>:ORGANIZR_SESSION_COOKIE_HOST_ONLY"]
+helpline = "Hide the login cookie from the other hosts of your domain."
+helptext = "Other apps on your domain can't read the login cookie then, but forward auth for apps on other hosts, such as sonarr.example.com, doesn't work."
+
+[["organizrrust<__instance>:ORGANIZR_SESSION_COOKIE_HOST_ONLY".options]]
+value = "'false'"
+label = "Disabled"
+help = "The cookie is for the whole domain, as forward auth needs it."
+
+[["organizrrust<__instance>:ORGANIZR_SESSION_COOKIE_HOST_ONLY".options]]
+value = "'true'"
+label = "Enabled"
+help = "The cookie is only for Organizr's own host."
+
+["organizrrust<__instance>:ORGANIZR_TRUSTED_PROXIES"]
+helpline = "Addresses of your reverse proxies, separated by commas. Leave blank to use the setting in Organizr."
+helptext = "IP addresses or networks, not host names, for example 172.30.0.10. Only list the proxy itself, because a trusted address can claim to be any client. Organizr doesn't start with a wrong entry. The setting in Organizr is Trusted Proxies in Settings → System Settings → Login & Security."
