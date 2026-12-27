@@ -11,6 +11,16 @@
 
 ## Install/Setup
 
-This application does not have any specific setup instructions documented. If
-you need assistance setting up this application please visit our
-[support page](https://dockstarter.com/basics/support/).
+Change `APP_KEY` in `.env.app.fireflyiii` to a random string of exactly 32 characters before the first start, because Firefly III doesn't start with the example value. This command makes one:
+
+```bash
+head -c 32 /dev/urandom | base64 | head -c 32
+```
+
+## Common Issues
+
+The container always runs as the user and group `33`, so its folders have to belong to them. If Firefly III can't save attachments or exports, run:
+
+```bash
+sudo chown -R 33:33 ~/.config/appdata/fireflyiii/{export,upload}
+```

@@ -89,7 +89,15 @@ An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` 
 
 ## Other files
 
-- `<appname>.folders` lists directories (e.g. under `${DOCKER_VOLUME_CONFIG}`) to create before the app starts, one on each line
+- `<appname>.folders` lists directories (e.g. under `${DOCKER_VOLUME_CONFIG}`) to create before the app starts, one on each line and nothing else. They can use the variables in `.env`, not those in `.env.app.<appname>`, and belong to `PUID` and `PGID`
+- `<appname>.folders.toml` is a last resort, for an image that can't run as `PUID` and `PGID`: neither through its variables, for which some have to start with `user: root`, nor with `user: ${PUID?}:${PGID?}`. One that runs as `root` doesn't need it, as `root` can write to any directory. It names the directories that must belong to another `user`, written as `UID:GID`, or only `UID` for the group `PGID`. Keep them in `<appname>.folders` too, and put the `chown` command in the app's `README.md`: DockSTARTer and older versions of DockSTARTer2 don't read this file. Run `python3 .github/scripts/check_folders.py .apps` to check both files
+
+  ```toml
+  [[folders]]
+  user = "33:33" # the user that the image runs as
+  paths = ["${DOCKER_VOLUME_CONFIG}/<appname><__instance>/upload"]
+  ```
+
 - `<appname>.meta.toml` holds the help texts and the lists of values that DockSTARTer2 shows for the app and its variables. Run `python3 .github/scripts/check_meta_toml.py .apps` to check it
 - `<appname>.migrate` renames variables from earlier versions of a template. Each line has the new name followed by the old names, separated by `|`. When you rename a variable, add a line for it here
 
