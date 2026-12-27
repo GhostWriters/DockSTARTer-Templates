@@ -1,0 +1,11 @@
+services:
+  organizrrust<__instance>:
+    container_name: ${ORGANIZRRUST<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.organizrrust<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${ORGANIZRRUST<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/organizrrust<__instance>:/config

@@ -1,0 +1,4 @@
+services:
+  organizrrust<__instance>:
+    ports:
+      - ${ORGANIZRRUST<__INSTANCE>__PORT_8080?}:8080

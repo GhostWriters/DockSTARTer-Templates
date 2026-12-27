@@ -1,0 +1,3 @@
+services:
+  organizrrust<__instance>:
+    hostname: ${ORGANIZRRUST<__INSTANCE>__HOSTNAME?}
