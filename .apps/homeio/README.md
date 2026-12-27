@@ -7,10 +7,25 @@ home server. It includes a Docker app store, file manager and backup tools.
 
 Set a unique hexadecimal `DB_PASSWORD` in
 `.env.app.homeio-database` before starting (generate one with
-`openssl rand -hex 32`). Open Homeio at port 12026 and create the admin account.
+`openssl rand -hex 32`). The web interface binds to `127.0.0.1:12026` by
+default. Use [Docker Engine 28 or newer](https://docs.docker.com/engine/network/port-publishing/)
+for loopback-only publishing; earlier versions may expose localhost-published
+ports to peers on the same local network.
+
+For a headless server, open an SSH tunnel from your computer:
+
+```sh
+ssh -L 12026:127.0.0.1:12026 user@server
+```
+
+Visit <http://127.0.0.1:12026> and create the admin account. After setup,
+you can set `HOMEIO__BIND_ADDRESS` to the server's trusted LAN IPv4 address
+in DockSTARTer and recreate the containers. Do not expose it directly to the
+internet; prefer the SSH tunnel, VPN or a trusted HTTPS connection.
 
 The Docker socket gives Homeio administrative access to the Docker host. Keep
-the interface on a trusted network. Homeio protects its own Compose project,
+the interface on a trusted network and run only trusted containers on this host.
+Homeio protects its own Compose project,
 including other DockSTARTer-managed apps in that project. Use DockSTARTer to
 control those apps and Homeio for apps installed through its own store.
 
