@@ -49,3 +49,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate Help Texts
         run: python3 .github/scripts/check_meta_toml.py .apps
+
+  validate-folders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate Folders
+        run: python3 .github/scripts/check_folders.py .apps

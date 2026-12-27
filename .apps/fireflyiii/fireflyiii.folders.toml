@@ -1,0 +1,6 @@
+[[folders]]
+user = "33:33" # the user that the image runs as
+paths = [
+  "${DOCKER_VOLUME_CONFIG}/fireflyiii<__instance>/export",
+  "${DOCKER_VOLUME_CONFIG}/fireflyiii<__instance>/upload",
+]
