@@ -12,6 +12,5 @@ Simplify the management of your server with Homarr - a sleek, modern dashboard t
 
 ## Install/Setup
 
-This application does not have any specific setup instructions documented. If
-you need assistance setting up this application please visit our
-[support page](https://dockstarter.com/basics/support/).
+Homarr needs a secret key to start. Generate one with `openssl rand -hex 32`
+and set it as `SECRET_ENCRYPTION_KEY` in `.env.app.homarr`.

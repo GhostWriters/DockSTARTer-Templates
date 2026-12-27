@@ -15,7 +15,7 @@ Please read the [Application Setup](https://github.com/linuxserver/docker-fail2b
 
 This container runs with special permissions `NET_ADMIN` and `NET_RAW` and runs in `host` network mode by default. These configurations allow Fail2ban to perform bans at the host level, rather than only banning from inside the docker container.
 
-This container requires an [override](../overrides/) to add additional log paths for other applications.
+This container requires an [override](https://dockstarter.com/overrides/introduction/) to add additional log paths for other applications.
 
 Example:
 

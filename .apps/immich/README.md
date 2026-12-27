@@ -14,6 +14,6 @@ videos with ease, without sacrificing your privacy.
 ## Install/Setup
 
 This app includes all required services (server, machine learning, PostgreSQL
-with pgvecto.rs, and Valkey/Redis). Make sure to set a strong password for both
-`DB_PASSWORD` and `POSTGRES_PASSWORD` in the app environment, and ensure they
-match.
+with VectorChord, and Valkey/Redis). Set a strong `DB_PASSWORD` in
+`.env.app.immich-database` before starting it; Immich and its database both use
+that setting.

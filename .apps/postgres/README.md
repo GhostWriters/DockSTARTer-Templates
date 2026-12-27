@@ -1,4 +1,4 @@
-# PostgresSQL
+# PostgreSQL
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/postgres)
 
@@ -34,7 +34,9 @@ CREATE USER newadmin WITH PASSWORD 'password123';
 ALTER USER newadmin WITH SUPERUSER;
 ```
 
-### Create a database and owner to the new user
+### Create a database owned by the new user
 
+```sql
 CREATE DATABASE newdatabase;
 ALTER DATABASE newdatabase OWNER TO newuser;
+```

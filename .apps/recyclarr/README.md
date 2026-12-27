@@ -7,13 +7,13 @@
 
 ## Description
 
-[Recyclarr](https://recyclarr.dev) Recyclarr is a command-line application that will automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances. It was formerly named "Trash Updater".
+[Recyclarr](https://recyclarr.dev) is a command-line application that will automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances. It was formerly named "Trash Updater".
 
 ## Install/Setup
 
 When installing the Recyclarr container, the installer will install under
 `appdata` directory as the root user, however once it is installed you can
-change the owner/group of it to whatever is required
+change the owner/group of it to whatever is required.
 
 Run the below command from a terminal to change the permissions if required:
 

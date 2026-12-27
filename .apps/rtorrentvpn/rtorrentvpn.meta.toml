@@ -1,6 +1,6 @@
 [app]
 description = "(DEPRECATED) Use {{|App|}}Deluge{{[-]}}, {{|App|}}qBittorrent{{[-]}} or {{|App|}}Transmission{{[-]}} with {{|App|}}Gluetun{{[-]}}"
-helptext = "{{|App|}}rTorrentVPN{{[-]}} is a Docker build script for Arch Linux base with {{|App|}}rtorrent-ps{{[-]}}, {{|App|}}ruTorrent{{[-]}}, autodl-irssi, {{|App|}}Privoxy{{[-]}} and {{|App|}}OpenVPN{{[-]}} all included in one image. The support forum for {{|App|}}rTorrentVPN{{[-]}} is located here."
+helptext = "{{|App|}}rTorrentVPN{{[-]}} is a Docker build script for Arch Linux base with {{|App|}}rtorrent-ps{{[-]}}, {{|App|}}ruTorrent{{[-]}}, autodl-irssi, {{|App|}}Privoxy{{[-]}} and {{|App|}}OpenVPN{{[-]}} all included in one image."
 website = "https://github.com/pyroscope/rtorrent-ps"
 
 ["rtorrentvpn<__instance>:VPN_ENABLED"]

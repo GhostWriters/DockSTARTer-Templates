@@ -11,9 +11,7 @@
 
 [Plex](https://plex.tv/) organizes video, music and photos from personal media
 libraries and streams them to smart TVs, streaming boxes and mobile devices.
-This container is packaged as a standalone Plex Media Server. has always been a
-top priority. Straightforward design and bulk actions mean getting things done
-faster.
+This container is packaged as a standalone Plex Media Server.
 
 ## Install/Setup
 
@@ -57,7 +55,7 @@ The images name some settings differently:
 One possible resolution to this issue is to remove the codecs folder:
 
 ```bash
-find "~/.config/appdata/plex/Library/Application Support/Plex Media Server/Codecs"* -type d -exec rm -rv {} +
+find ~/".config/appdata/plex/Library/Application Support/Plex Media Server/Codecs/"* -type d -exec rm -rv {} +
 ```
 
 Or place a custom init script in your config (ex:
@@ -94,15 +92,15 @@ docker rm plex
 
 ```bash
 # removes the config folder for plex
-# !WARNING! do NOT do this if you have already setup your plex server and are having issues connecting to it, skip to option 3 instead
+# !WARNING! do NOT do this if you have already set up your plex server and are having issues connecting to it, skip to option 3 instead
 rm -rf ~/.config/appdata/plex
 ```
 
 ```bash
 sudo nano ~/.config/compose/.env.app.plex
 # with the nano file editor open locate the PLEX_CLAIM variable
-# go to https://www.plex.tv/claim/ in your browser and get the claim token set your PLEX_CLAIM variable
-# the token expires in 5 minutes, so we'll want to get the rest done quickly
+# go to https://www.plex.tv/claim/ in your browser and get the claim token, and set your PLEX_CLAIM variable
+# the token expires in 4 minutes, so we'll want to get the rest done quickly
 # ctrl+x to save and exit nano
 ```
 
@@ -116,8 +114,8 @@ Then try again to claim the server by visiting
 #### 2. Host Network Mode
 
 If the first method does not work, edit your `.env` and set
-`PLEX__NETWORK_MODE=host`. Run `ds2 -c` and then attempt to claim your server.
-After claiming your server set `PLEX__NETWORK_MODE=` (back to blank).
+`PLEX__NETWORK_MODE='host'`. Run `ds2 -c` and then attempt to claim your server.
+After claiming your server set `PLEX__NETWORK_MODE=''` (back to blank).
 
 #### 3. Claim helper script
 
@@ -139,7 +137,7 @@ chmod +x plex-claim-server.sh
 ```
 
 ```bash
-# go to https://www.plex.tv/claim/ in your browser and get the claim token and replace PLEX_CLAIM with this token in the next command, please use use the double quotes around your claim token
+# go to https://www.plex.tv/claim/ in your browser and get the claim token and replace PLEX_CLAIM with this token in the next command, please use the double quotes around your claim token
 ./plex-claim-server.sh "PLEX_CLAIM"
 ```
 
@@ -157,12 +155,12 @@ exit
 docker restart plex
 ```
 
-### How To Run Plex Different Pass Versions
+### How To Run Plex Pass Versions
 
 Edit `~/.config/compose/.env.app.plex` and set:
 
 ```bash
-VERSION=plexpass
+VERSION='plexpass'
 ```
 
 With hotio's image, set `PLEX_BETA_INSTALL='true'` instead to install the Plex
@@ -177,7 +175,7 @@ ds2 -c up plex
 ### Rebuilding From Scratch
 
 Thankfully, some of this information is well documented (but not easily found)
-over on Plex's website here!
+over on Plex's website:
 
 - Moving an installation to another system:
   [https://support.plex.tv/articles/201370363-move-an-install-to-another-system/](https://support.plex.tv/articles/201370363-move-an-install-to-another-system/)
@@ -191,9 +189,10 @@ host, you can do this using an
 [override](https://dockstarter.com/overrides/introduction/) like so:
 
 ```yaml
-plex:
-  devices:
-    - /dev/dri:/dev/dri
+services:
+  plex:
+    devices:
+      - /dev/dri:/dev/dri
 ```
 
 Refer to this forum post for details:
@@ -208,13 +207,14 @@ this using an [override](https://dockstarter.com/overrides/introduction/) like
 so:
 
 ```yaml
-plex:
-  volumes:
-    - "/mnt/fastDisk/cache:/config/Library/Application Support/Plex Media Server/Cache"
-    - "/mnt/bigDisk/logs:/config/Library/Application Support/Plex Media Server/Logs"
-    - "/mnt/bigDisk/media:/config/Library/Application Support/Plex Media Server/Media"
-    - "/mnt/bigDisk/metadata:/config/Library/Application Support/Plex Media Server/Metadata"
-    - "/mnt/fastDisk/transcode:/config/Library/Application Support/Plex Media Server/Cache/Transcode/Sessions"
+services:
+  plex:
+    volumes:
+      - "/mnt/fastDisk/cache:/config/Library/Application Support/Plex Media Server/Cache"
+      - "/mnt/bigDisk/logs:/config/Library/Application Support/Plex Media Server/Logs"
+      - "/mnt/bigDisk/media:/config/Library/Application Support/Plex Media Server/Media"
+      - "/mnt/bigDisk/metadata:/config/Library/Application Support/Plex Media Server/Metadata"
+      - "/mnt/fastDisk/transcode:/config/Library/Application Support/Plex Media Server/Cache/Transcode/Sessions"
 ```
 
 These volumes are all optional. If your config folder runs on an SSD with enough

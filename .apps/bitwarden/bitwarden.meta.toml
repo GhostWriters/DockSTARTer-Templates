@@ -1,6 +1,6 @@
 [app]
 description = "(DEPRECATED) Use {{|App|}}Vaultwarden{{[-]}}"
-helptext = "{{|App|}}Bitwarden{{[-]}} is a free and open-source password management service that stores sensitive information such as website credentials in an encrypted vault. {{|App|}}Vaultwarden{{[-]}} is an alternative implementation of the {{|App|}}Bitwarden{{[-]}} server API written in Rust and compatible with upstream upstream {{|App|}}Bitwarden{{[-]}} clients, perfect for self-hosted deployment where running the official resource-heavy service might not be ideal. DockSTARTer uses the {{|App|}}Vaultwarden{{[-]}} image to create a {{|App|}}Bitwarden{{[-]}} container."
+helptext = "{{|App|}}Bitwarden{{[-]}} is a free and open-source password management service that stores sensitive information such as website credentials in an encrypted vault. {{|App|}}Vaultwarden{{[-]}} is an alternative implementation of the {{|App|}}Bitwarden{{[-]}} server API written in Rust and compatible with upstream {{|App|}}Bitwarden{{[-]}} clients, perfect for self-hosted deployment where running the official resource-heavy service might not be ideal. DockSTARTer uses the {{|App|}}Vaultwarden{{[-]}} image to create a {{|App|}}Bitwarden{{[-]}} container."
 website = "https://bitwarden.com/"
 
 ["bitwarden<__instance>:ADMIN_TOKEN"]
@@ -88,14 +88,14 @@ label = "Not required"
 value = "'true'"
 label = "Required"
 
-["bitwarden<__instance>:WEBSOCKET_ENABLE"]
+["bitwarden<__instance>:ENABLE_WEBSOCKET"]
 helpline = "Enable WebSocket notifications for real-time vault sync."
 
-[["bitwarden<__instance>:WEBSOCKET_ENABLE".options]]
+[["bitwarden<__instance>:ENABLE_WEBSOCKET".options]]
 value = "'true'"
 label = "Enabled"
 help = "Recommended for live sync across clients."
 
-[["bitwarden<__instance>:WEBSOCKET_ENABLE".options]]
+[["bitwarden<__instance>:ENABLE_WEBSOCKET".options]]
 value = "'false'"
 label = "Disabled"

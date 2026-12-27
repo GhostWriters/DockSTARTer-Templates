@@ -9,7 +9,7 @@ helpline = "Application environment mode."
 [["azuracast<__instance>:APPLICATION_ENV".options]]
 value = "'production'"
 label = "Production"
-help = "Optimised for live use (recommended)."
+help = "Optimized for live use (recommended)."
 
 [["azuracast<__instance>:APPLICATION_ENV".options]]
 value = "'development'"

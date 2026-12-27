@@ -32,7 +32,7 @@ echo -n 'base64:'; openssl rand -base64 32;
 
 ### APP URL
 
-The IP:port or URL your application will be accessed on (ie. http://192.168.1.1:6875 or https://speedtest.mydomain.com). Update your `APP_URL` value in `.env.app.speedtest`.
+The IP:port or URL your application will be accessed on (e.g. `http://192.168.1.1:6875` or `https://speedtest.mydomain.com`). Update your `APP_URL` value in `.env.app.speedtest`.
 
 ### Speedtest Servers
 
@@ -43,5 +43,5 @@ docker run -it --rm --entrypoint /bin/bash lscr.io/linuxserver/speedtest-tracker
 ```
 
 If you need further assistance setting up this application, please visit the official
-[GitHub repository](https://github.com/alexjustesen/speedtest-tracker), [Hub Docker](https://hub.docker.com/r/linuxserver/speedtest-tracker)  or our
-[support page](https://dockstarter.com/basics/support).
+[GitHub repository](https://github.com/alexjustesen/speedtest-tracker), [Hub Docker](https://hub.docker.com/r/linuxserver/speedtest-tracker) or our
+[support page](https://dockstarter.com/basics/support/).

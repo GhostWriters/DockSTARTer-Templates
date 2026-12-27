@@ -1,5 +1,5 @@
 [app]
-description = "{{|App|}}MeTube{{[-]}} is a self-hosted web UI for `yt-dlp`, for downloading media from YouTube and dozens of other sites."
+description = "{{|App|}}MeTube{{[-]}} is a self-hosted web UI for yt-dlp to download YouTube videos"
 helptext = "{{|App|}}MeTube{{[-]}} is a self-hosted web UI for `yt-dlp`, letting you download videos, audio, captions, and thumbnails from YouTube and dozens of other sites, including full playlists and channel subscriptions, straight from your browser."
 website = "https://github.com/alexta69/metube"
 

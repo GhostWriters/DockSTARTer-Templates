@@ -8,5 +8,6 @@ services:
       - TZ=${TZ?}
     restart: ${FILEFLOWS<__INSTANCE>__RESTART?}
     volumes:
+      - /etc/localtime:/etc/localtime:ro
       - ${FILEFLOWS<__INSTANCE>__VOLUME_DOCKER_SOCKET?}:/var/run/docker.sock:ro
       - ${DOCKER_VOLUME_CONFIG?}/fileflows<__instance>:/app/Data

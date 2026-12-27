@@ -9,14 +9,14 @@
 
 [SWAG (Secure Web-server And Gateway)](https://github.com/linuxserver/docker-swag)
 sets up an NGINX webserver and reverse proxy with PHP support and a built-in
-swag client that automates free SSL server certificate generation and renewal
+Let's Encrypt client that automates free SSL server certificate generation and renewal
 processes. It also contains fail2ban for intrusion prevention.
 
 ## Install/Setup
 
 [Official Guide](https://docs.linuxserver.io/general/swag)
 
-If this is your first time learning about NGINX, proxies, or and Let's Encrypt,
+If this is your first time learning about NGINX, proxies, or Let's Encrypt,
 we highly recommend you read over the official guide for the container.
 
 ### General Setup
@@ -31,15 +31,15 @@ domain.com/portainer) or subdomains (ie. portainer.domain.com). Subdomains will
 take more configuration, as DNS entries and certificate subject alternate names
 are required.
 
-The first thing to setup is your domain and email settings in
-`.config/compose/.env.app.swag`. Set the `EMAIL` and `URL`. If
-using subdomains ensure to add each subdomain to `SUBDOMAINS` as each
-subdomain prefix (e.g. `SUBDOMAINS=portainer,deluge,pihole`.
+The first thing to set up is your domain and email settings in
+`~/.config/compose/.env.app.swag`. Set the `EMAIL` and `URL`. If
+using subdomains add each subdomain's prefix to `SUBDOMAINS` (e.g.
+`SUBDOMAINS='portainer,deluge,pihole'`).
 
 There are a number of sample proxy configuration files found in
 `~/.config/appdata/swag/nginx/proxy-confs/` and in most cases will just need the
-.sample removed from the filename. Currently not every applicable app has an
-example configuration and are still being tested.
+.sample removed from the filename. Not every app has an example
+configuration.
 
 Subfolder Example:
 

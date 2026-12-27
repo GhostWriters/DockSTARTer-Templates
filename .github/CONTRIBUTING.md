@@ -2,9 +2,9 @@
 
 All code in this repository should be neat and tidy.
 
-More important than being beautiful is being functional. This repository is primarily shell scripts and YAML files.
+More important than being beautiful is being functional. This repository is primarily YAML and environment files.
 
-We use [GitHub Actions](https://github.com/GhostWriters/DockSTARTer/actions) to run [checks](https://github.com/GhostWriters/DockSTARTer/tree/main/.github/workflows) on the code in the repository. Code must pass checks run by GitHub Actions in order to merge to the `main` branch of the repository.
+We use [GitHub Actions](https://github.com/GhostWriters/DockSTARTer-Templates/actions) to run [checks](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.github/workflows) on the code in the repository. Code must pass checks run by GitHub Actions in order to merge to the `main` branch of the repository.
 
 Try not to [code like a cowboy](https://en.wikipedia.org/wiki/Cowboy_coding).
 
@@ -20,6 +20,7 @@ So you want to add a new app to DockSTARTer2? It's pretty easy if you have a wor
 
 1. Start a user template for your app with `ds2 --app-template-new <appname>`. This creates `~/.config/compose/user/apps/<appname>` from the `.TEMPLATE` starter files. To change an existing app instead, copy its template with `ds2 --app-template-extract <appname>`.
 1. Fill in the .yml files. Read through the [YAML files](#yaml-files) section to understand which files to create and how to split your container's configuration across them.
+1. Fill in the variables and the other files the app needs. See [Variable files](#variable-files) and [Other files](#other-files).
 1. Test your template as suggested in the [Testing](#testing) section.
 1. Write app specific documentation in the template's `README.md`.
 1. Copy the finished folder into `/path/to/your/templates-repo/.apps/<appname>`, then commit it and open a pull request.
@@ -32,55 +33,66 @@ Once your pull request is merged, remove your user template, or hide it by start
 - `ds2 -c` should successfully start your new app container. Test the DockSTARTer2 created container for app specific functionality
 - Try adding and removing from the GUI. (`ds2` to launch the GUI.) User templates are shown underlined.
 
-## Shell scripts
-
-- Remember [Shell Scripts Matter](https://dev.to/thiht/shell-scripts-matter)
-- [Use the Unofficial Bash Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/)
-- Follow the [Shell Style Guide](https://google.github.io/styleguide/shell.xml)
-- Use [Defensive BASH Programming](https://web.archive.org/web/20180917174959/http://www.kfirlavi.com/blog/2012/11/14/defensive-bash-programming/)
-- Should be validated using the following tools (recommended to be installed locally):
-  - [shellcheck](https://github.com/koalaman/shellcheck)
-  - [shfmt](https://github.com/mvdan/sh)
-
 ## YAML files
 
 - Should be formatted with [https://prettier.io/](https://prettier.io/)
 - Should be sorted alphabetically
 - Are separated into multiple files:
   - `<appname>.yml` is the main YAML template for an app and should have elements in the following order:
-    - `container_name` should match `<appname>`
+    - `container_name` uses the `<APPNAME>__CONTAINER_NAME` variable, which should be `<appname><__instance>`
     - `env_file` should point at `.env.app.<appname>`
     - `environment` should contain the environment variables used by the app
       - `- TZ=${TZ}` is always included even if not needed unless some other form of timezone variable is used
-    - `restart` should be `unless-stopped` or should include a comment about why another option is used
+    - `restart` uses the `<APPNAME>__RESTART` variable, which should be `unless-stopped`
     - `volumes` should contain the volumes used by the app
       - `- /etc/localtime:/etc/localtime:ro` is always included
       - `- ${DOCKER_VOLUME_CONFIG}/<appname>:<container_config>` should be used to define the primary config directory for the app
   - `<appname>.labels.yml` sets the labels used by the app menu:
     - `com.dockstarter.appinfo.deprecated: "<true|false>"` indicates if an app is deprecated
     - `com.dockstarter.appinfo.description: "<Description>"` will show the description in the menus
-    - `com.dockstarter.appinfo.nicename: "<AppName>"` must match `<appname>` exactly but can have mixed case. Ex: Portainer vs PORTAINER
-  - `<appname>.hostname.yml` sets the hostname to use the `${DOCKER_HOSTNAME}` variable
+    - `com.dockstarter.appinfo.nicename: "<AppName>"` must match `<appname><__Instance>` exactly but can have mixed case and no spaces. Ex: `Portainer<__Instance>`
+  - `<appname>.hostname.yml` sets the hostname from the `<APPNAME>__HOSTNAME` variable
   - `<appname>.storage.yml`, `<appname>.storage2.yml`, `<appname>.storage3.yml`, `<appname>.storage4.yml` mount `${DOCKER_VOLUME_STORAGE}`, `${DOCKER_VOLUME_STORAGE2}`, etc. Omit any that aren't needed
-  - `<appname>.folders` lists directories (e.g. under `${DOCKER_VOLUME_CONFIG}`) to create before the app starts
-  - `<appname>.devices.yml` mounts host devices (e.g. `/dev/dri` for GPU transcoding). Only needed if the app requires direct hardware access; gated by `<APPNAME>_DEVICES`, same pattern as `<APPNAME>_STORAGE_ON`
-  - `<appname>.netmode.yml` contains the `<APPNAME>_NETWORK_MODE` variable
+  - `<appname>.devices.yml` mounts host devices (e.g. `/dev/dri` for GPU transcoding). Only needed if the app requires direct hardware access; used when `<APPNAME>__DEVICES` is on
+  - `<appname>.netmode.yml` uses the `<APPNAME>__NETWORK_MODE` variable. It replaces the hostname and ports files when that variable is set
   - `<appname>.ports.yml` contains the ports used by the app. This file can be excluded if the app does not require ports
   - At least one of the following files must be included:
     - `<appname>.aarch64.yml` defines the aarch64 or arm64 image, should include an image tag (default is `latest`)
     - `<appname>.x86_64.yml` defines the x86_64 image, should include an image tag (default is `latest`)
 
-## .env.example file
+### Placeholders
 
-- Contains environment variables to be used in the YAML templates
-- All variables should be UPPERCASE
-- Variables are split into sections with a comment to indicate the section name.
-- Sections should be in the following order
-  - `# Global Settings`
-  - `# VPN Settings`
-  - `# END OF DEFAULT SETTINGS` should be the last non-blank line in the file and followed by a blank line. Variables for apps enabled by DS will be placed alphabetically beneath this like. Users may also define their own variables after this point in their .env file
+An app can be added more than once, for example as `radarr` and `radarr__4k`, so every name in a template carries a placeholder for the instance. Keep them as they are; DockSTARTer2 fills them in.
+
+| Placeholder | Used in | `radarr` | `radarr__4k` |
+| --- | --- | --- | --- |
+| `<__instance>` | Service names, folders, `.env.app` files | nothing | `__4k` |
+| `<__INSTANCE>` | Variable names | nothing | `__4K` |
+| `<__Instance>` | `nicename` and hostnames | nothing | `__4k`, first letter capitalized |
+
+### Image variants
+
+An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` variable:
+
+- Each file that differs has one copy per image, named `<file>-<variant>.yml`, such as `radarr.x86_64-hotio.yml`. An empty copy means the image doesn't need that file.
+- The file without a variant in its name must be identical to the default image's copy.
+- Run `python3 .github/scripts/check_image_variants.py .apps` to check the rules.
+
+## Variable files
+
+- `.env` holds the variables that DockSTARTer2 and the `.yml` files use, named `<APPNAME><__INSTANCE>__<NAME>` in uppercase. `<APPNAME><__INSTANCE>__ENABLED='false'` comes first, the rest is sorted alphabetically
+- `.env.app.<appname>` holds the variables passed to the container, under the names the image expects
+- An app with several containers can also have `.env.app.<appname>-<name>` for variables that containers share, and `.env.app.<appname>___<service>` for those of one container
+- Port variables are named after the port inside the container (`<APPNAME><__INSTANCE>__PORT_8080`) and default to that same port
+- Put values in single quotes. Use double quotes when a value refers to another variable, such as `"${GLOBAL_LAN_NETWORK?}"`
+- Give a variable whose use isn't obvious a one-line comment above it
+
+## Other files
+
+- `<appname>.folders` lists directories (e.g. under `${DOCKER_VOLUME_CONFIG}`) to create before the app starts, one on each line
+- `<appname>.meta.toml` holds the help texts and the lists of values that DockSTARTer2 shows for the app and its variables. Run `python3 .github/scripts/check_meta_toml.py .apps` to check it
+- `<appname>.migrate` renames variables from earlier versions of a template. Each line has the new name followed by the old names, separated by `|`. When you rename a variable, add a line for it here
 
 ## Markdown files
 
-- Should be checked with [markdownlint](https://github.com/markdownlint/markdownlint)
-  - [Rules](https://github.com/markdownlint/markdownlint/blob/master/docs/RULES.md#rules) MD013, MD033, and MD034 are exempted from linting. E.g. running from the CLI `mdl -r ~MD013,~MD033,~MD034 <.md file path>`
+- Should be checked with [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), which reads the settings in `.markdownlint.yml`: `markdownlint-cli2 "**/*.md"`

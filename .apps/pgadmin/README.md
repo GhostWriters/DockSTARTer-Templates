@@ -7,11 +7,11 @@
 
 ## Description
 
-[pgAdmin](https://www.pgadmin.org/): pgAdmin is the most popular and feature rich Open Source administration and development platform for PostgreSQL, the most advanced Open Source database in the world.
+[pgAdmin](https://www.pgadmin.org/) is the most popular and feature rich Open Source administration and development platform for PostgreSQL, the most advanced Open Source database in the world.
 
 ## Install/Setup
 
-An email address (login) and password are the only required inputs for a fullly functional instance of pgAdmin.
+An email address (login) and password are the only required inputs for a fully functional instance of pgAdmin.
 
 Full variable documentation is available in the pgadmin [documentation](https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html#environment-variables).
 

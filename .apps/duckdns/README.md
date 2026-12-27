@@ -11,4 +11,4 @@
 
 ## Install/Setup
 
-When installing the DuckDNS container, the you will be prompted for your subdomain and token as part of the variables setup. To get that token, you need to go to the [DuckDNS website](https://www.duckdns.org/), register your subdomain(s) and retrieve your token. When the container creates and updates with your subdomain and token, it will then update your IP with the DuckDNS service every 5 minutes.
+When installing the DuckDNS container, you will be prompted for your subdomain and token as part of the variables setup. To get that token, you need to go to the [DuckDNS website](https://www.duckdns.org/), register your subdomain(s) and retrieve your token. When the container creates and updates with your subdomain and token, it will then update your IP with the DuckDNS service every 5 minutes.

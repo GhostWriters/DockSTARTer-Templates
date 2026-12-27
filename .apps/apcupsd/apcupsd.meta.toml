@@ -3,8 +3,8 @@ description = "Dockerized Python script that will send data from {{|App|}}apcups
 helptext = "{{|App|}}Apcupsd{{[-]}} is a dockerized Python script that will send data from apcupsd to influxdb. You can then visualize the influxdb data in {{|App|}}Grafana{{[-]}}/Prometheus."
 website = "http://www.apcupsd.org/"
 
-["apcupsd<__instance>:HOST"]
-helpline = "Hostname or IP of the apcupsd daemon to connect to."
+["apcupsd<__instance>:APCUPSD_HOST"]
+helpline = "Hostname or IP of the machine running the apcupsd daemon. Required."
 
 ["apcupsd<__instance>:INTERVAL"]
 helpline = "Polling interval in seconds between UPS status checks."
@@ -20,17 +20,17 @@ label = "Disabled"
 value = "'true'"
 label = "Enabled"
 
-["apcupsd<__instance>:INFUXDB_HOST"]
+["apcupsd<__instance>:INFLUXDB_HOST"]
 helpline = "InfluxDB hostname (e.g. influxdb)."
 
-["apcupsd<__instance>:INFUXDB_DATABASE"]
+["apcupsd<__instance>:INFLUXDB_DATABASE"]
 helpline = "InfluxDB database name for storing UPS metrics."
 
-["apcupsd<__instance>:INFUXDB_PORT"]
+["apcupsd<__instance>:INFLUXDB_PORT"]
 helpline = "InfluxDB port (default 8086)."
 
-["apcupsd<__instance>:INFUXDB_USER"]
+["apcupsd<__instance>:INFLUXDB_USER"]
 helpline = "InfluxDB username."
 
-["apcupsd<__instance>:INFUXDB_PASSWORD"]
+["apcupsd<__instance>:INFLUXDB_PASSWORD"]
 helpline = "InfluxDB password."

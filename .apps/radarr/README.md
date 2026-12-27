@@ -8,7 +8,7 @@
 
 ## Description
 
-[Radarr](https://github.com/Radarr/Radarr) a fork of Sonarr to work with movies
+[Radarr](https://github.com/Radarr/Radarr) is a fork of Sonarr to work with movies
 à la Couchpotato.
 
 ## Install/Setup

@@ -1,4 +1,4 @@
-# crafty
+# Crafty Controller
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/crafty)
 

@@ -1,6 +1,6 @@
 [app]
 description = "Web client for {{|App|}}Quassel{{[-]}}. A {{|App|}}Quassel-Core{{[-]}} instance is required"
-helptext = "{{|App|}}Quassel-web{{[-]}} is a web client for {{|App|}}Quassel{{[-]}}. Note that a {{|App|}}Quassel{{[-]}}-core instance is required. A container for it can be found here."
+helptext = "{{|App|}}Quassel-web{{[-]}} is a web client for {{|App|}}Quassel{{[-]}}. Note that a {{|App|}}Quassel{{[-]}}-core instance is required. linuxserver's quassel-core is one."
 website = "https://github.com/magne4000/quassel-webserver"
 
 ["quasselweb<__instance>:QUASSEL_CORE"]
@@ -17,7 +17,7 @@ value = "'true'"
 label = "Enabled"
 
 [["quasselweb<__instance>:QUASSEL_HTTPS".options]]
-value = "'''"
+value = "''"
 label = "Disabled"
 help = "Leave blank to use HTTP."
 

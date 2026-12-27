@@ -1,6 +1,5 @@
 services:
   vane<__instance>:
-    image: itzcrazykns1337/vane:${VANE<__INSTANCE>__TAG?}
     container_name: ${VANE<__INSTANCE>__CONTAINER_NAME?}
     env_file: .env.app.vane<__instance>
     environment:

@@ -1,6 +1,6 @@
 # Maintainerr
 
-[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer/tree/main/compose/.apps/maintainerr)
+[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/maintainerr)
 
 | **official** | [![GitHub Stars](https://img.shields.io/github/stars/Maintainerr/Maintainerr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/maintainerr/maintainerr) |
 | ---: | --- |
@@ -18,13 +18,13 @@ When installing the Maintainerr container, it will create its data directory in 
 You will need to change the ownership of the directory to your user account. To do this, run:
 
 ```bash
-sudo chown -R $USER:$USER ~/.config/appdata/Maintainerr
+sudo chown -R $USER:$USER ~/.config/appdata/maintainerr
 ```
 
 Restart your container by running:
 
 ```bash
-docker restart Maintainerr
+docker restart maintainerr
 ```
 
 Setting the correct ownership will let you edit the files as needed and will help ensure the application runs properly, without permission issues.
