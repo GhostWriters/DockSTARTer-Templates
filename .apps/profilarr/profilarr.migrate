@@ -14,6 +14,5 @@ PROFILARR<__INSTANCE>__TAG                    PROFILARR<__INSTANCE>_TAG
 ###
 ### PROFILARR<__INSTANCE> - .env.app.profilarr<__instance>:
 ###
-profilarr<__instance>:UMASK                   PROFILARR<__INSTANCE>_UMASK|PROFILARR<__INSTANCE>_ENVIRONMENT_UMASK
 profilarr<__instance>:AUTH                    PROFILARR<__INSTANCE>_AUTH|PROFILARR<__INSTANCE>_ENVIRONMENT_AUTH
 profilarr<__instance>:ORIGIN                  PROFILARR<__INSTANCE>_ORIGIN|PROFILARR<__INSTANCE>_ENVIRONMENT_ORIGIN

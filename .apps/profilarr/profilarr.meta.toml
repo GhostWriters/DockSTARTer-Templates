@@ -3,9 +3,6 @@ description = "{{|App|}}Profilarr{{[-]}} manages custom formats and quality prof
 helptext = "{{|App|}}Profilarr{{[-]}} automates syncing custom formats and quality profiles to Radarr/Sonarr while maintaining local modifications through version control integration."
 website = "https://github.com/Dictionarry-Hub/profilarr"
 
-["profilarr<__instance>:UMASK"]
-helpline = "File creation mask for files written by Profilarr."
-
 ["profilarr<__instance>:AUTH"]
 helpline = "Require a login for the web UI."
 

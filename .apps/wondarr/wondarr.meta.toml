@@ -1,0 +1,60 @@
+[app]
+description = "Song downloader for Soulseek, YouTube Music, torrents and usenet"
+helptext = "{{|App|}}Wondarr{{[-]}} is the *arr for single songs. It finds each song on Soulseek, YouTube Music, torrents and usenet, checks it's the right recording and files it into your library."
+website = "https://wulfftech.github.io/wondarr/"
+
+["WONDARR<__INSTANCE>__PORT_50300"]
+helpline = "Port for Soulseek. Forward it on your router for better results, and keep it at 50300."
+helptext = "Wondarr tells the Soulseek network that it listens on port 50300, so others can't connect to it on another port."
+
+["wondarr<__instance>:APP__SERVER__AUTH"]
+helpline = "How you log in to Wondarr."
+helptext = "Used instead of the setting in Wondarr's config.yml."
+
+[["wondarr<__instance>:APP__SERVER__AUTH".options]]
+value = "'forms'"
+label = "Login page"
+help = "User name and password, stored by Wondarr (recommended)."
+
+[["wondarr<__instance>:APP__SERVER__AUTH".options]]
+value = "'external'"
+label = "Reverse proxy"
+help = "The reverse proxy in front of Wondarr does the login. Wondarr itself has none."
+
+[["wondarr<__instance>:APP__SERVER__AUTH".options]]
+value = "'none'"
+label = "No login"
+help = "Only use on a network you trust."
+
+["wondarr<__instance>:APP__SERVER__AUTH_REQUIRED"]
+helpline = "Who has to log in to Wondarr."
+helptext = "Used instead of the setting in Wondarr's config.yml. Behind a reverse proxy, everyone logs in."
+
+[["wondarr<__instance>:APP__SERVER__AUTH_REQUIRED".options]]
+value = "'disabledForLocalAddresses'"
+label = "Not on your own network"
+help = "No login is needed on your own network, if you open Wondarr by its IP address or a local name."
+
+[["wondarr<__instance>:APP__SERVER__AUTH_REQUIRED".options]]
+value = "'enabled'"
+label = "Everyone"
+
+["wondarr<__instance>:APP__SERVER__PORT"]
+helpline = "Port of Wondarr's web page in the container."
+helptext = "Only change it if the network mode is host. Otherwise, set the port on your system with WONDARR<__INSTANCE>__PORT_1077."
+
+["wondarr<__instance>:APP__SERVER__URL_BASE"]
+helpline = "Path of Wondarr behind a reverse proxy, such as /wondarr. Leave blank for none."
+helptext = "Used instead of the setting in Wondarr's config.yml, even if it's blank."
+
+["wondarr<__instance>:APP__SOULSEEK__PASSWORD"]
+helpline = "Password of the Soulseek account."
+helptext = "Locks the password on Wondarr's Settings → Soulseek page. Anyone who can run docker inspect can read it here, so that page is the better place for it."
+
+["wondarr<__instance>:APP__SOULSEEK__USERNAME"]
+helpline = "Name of the Soulseek account."
+helptext = "Locks the name on Wondarr's Settings → Soulseek page."
+
+["wondarr<__instance>:WONDARR_MEDIA_ROOT"]
+helpline = "Folder that Wondarr's music and downloads folders are in by default. Keep it in /storage."
+helptext = "The music folder is Wondarr's library. Set this before Wondarr's first start: a library that exists keeps its folder, and so does every folder that you set in Wondarr. If this is blank, Wondarr uses /data, which isn't on your storage."
