@@ -3,6 +3,9 @@ description = "Scraping engine and drop-in FlareSolverr replacement"
 helptext = "{{|App|}}Byparr{{[-]}} is a modern scraping engine and drop-in replacement for FlareSolverr in the *arr stack (such as Prowlarr and Jackett). It uses invisible_playwright and Camoufox to solve JavaScript and anti-bot challenges (including Cloudflare Turnstile)."
 website = "https://github.com/ThePhaseless/Byparr"
 
+["BYPARR<__INSTANCE>__IP_8191"]
+helpline = "IP address that the port is open on. Byparr has no login: keep 127.0.0.1 unless you trust every computer that can reach the address."
+
 ["byparr<__instance>:LOG_LEVEL"]
 helpline = "Logging verbosity level."
 
