@@ -5,6 +5,3 @@ website = "https://github.com/Cleanuparr/Cleanuparr"
 
 ["cleanuparr<__instance>:BASE_PATH"]
 helpline = "URL base path when running behind a reverse proxy in a subfolder, for example /cleanuparr. Leave blank otherwise."
-
-["cleanuparr<__instance>:UMASK"]
-helpline = "File creation mask for files written by Cleanuparr."
