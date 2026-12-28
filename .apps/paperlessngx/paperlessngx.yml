@@ -8,14 +8,17 @@ services:
       - .env.app.paperlessngx<__instance>-database
       - .env.app.paperlessngx<__instance>
     environment:
+      - PAPERLESS_TIME_ZONE=${TZ?}
       - TZ=${TZ?}
+      - USERMAP_GID=${PGID?}
+      - USERMAP_UID=${PUID?}
     restart: ${PAPERLESSNGX<__INSTANCE>__RESTART?}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ${DOCKER_VOLUME_CONFIG?}/paperlessngx<__instance>/data:/usr/src/paperless/data
-      - ${DOCKER_VOLUME_CONFIG?}/paperlessngx<__instance>/media:/usr/src/paperless/media
-      - ${DOCKER_VOLUME_CONFIG?}/paperlessngx<__instance>/export:/usr/src/paperless/export
-      - ${DOCKER_VOLUME_CONFIG?}/paperlessngx<__instance>/consume:/usr/src/paperless/consume
+      - ${PAPERLESSNGX<__INSTANCE>__VOLUME_MEDIA?}:/usr/src/paperless/media
+      - ${PAPERLESSNGX<__INSTANCE>__VOLUME_EXPORT?}:/usr/src/paperless/export
+      - ${PAPERLESSNGX<__INSTANCE>__VOLUME_CONSUME?}:/usr/src/paperless/consume
   paperlessngx<__instance>-postgres:
     container_name: ${PAPERLESSNGX<__INSTANCE>___POSTGRES__CONTAINER_NAME?}
     env_file:

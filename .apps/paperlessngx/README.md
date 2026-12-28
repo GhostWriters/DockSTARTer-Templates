@@ -13,6 +13,42 @@ documents into a searchable online archive so you can keep less paper.
 
 ## Install/Setup
 
-This app includes the required PostgreSQL and Redis services. Make sure to
-set a strong password for `PAPERLESS_DBPASS` in the app environment before
-starting it.
+This app includes the required PostgreSQL and Redis services. Before you start
+it:
+
+1. In `.env.app.paperlessngx-database`, set `PAPERLESS_DBPASS` to a strong password.
+1. In `.env.app.paperlessngx`, set `PAPERLESS_SECRET_KEY` to the output of `openssl rand -hex 32`. Paperless-ngx 3 doesn't start without it.
+
+Then open `http://<host-ip>:8000` and create your account.
+
+[Configuration](https://docs.paperless-ngx.com/configuration/) explains all
+settings. You can add any of them to `.env.app.paperlessngx`.
+
+### Storing Your Documents Somewhere Else
+
+These variables in `.env` set the folders on your system. By default, they are in
+Paperless-ngx's config folder:
+
+| Variable | Folder |
+| --- | --- |
+| `PAPERLESSNGX__VOLUME_MEDIA` | your documents |
+| `PAPERLESSNGX__VOLUME_CONSUME` | where you put new documents to import |
+| `PAPERLESSNGX__VOLUME_EXPORT` | exported documents |
+
+For example, `PAPERLESSNGX__VOLUME_MEDIA="${DOCKER_VOLUME_STORAGE?}/paperlessngx/media"`
+stores your documents in your storage folder. If you already have documents, stop
+Paperless-ngx and move everything in the old folder to the new one first.
+
+If the consume folder is on a network share, set
+`PAPERLESS_CONSUMER_POLLING_INTERVAL` to a number of seconds, such as `60`. The
+system may not report new files there.
+
+The database and the search index stay in the config folder.
+
+### Upgrading from Version 2
+
+Version 3 can only upgrade from 2.20.15. If your version is older, set
+`PAPERLESSNGX__TAG='2.20.15'` in `.env` and start Paperless-ngx once. Then set
+`PAPERLESS_SECRET_KEY`, set the tag back to `latest`, and start it again. The
+[migration guide](https://docs.paperless-ngx.com/migration-v3/) lists what else
+has changed.
