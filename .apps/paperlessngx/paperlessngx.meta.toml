@@ -3,6 +3,24 @@ description = "Community-supported open-source document management system"
 helptext = "{{|App|}}Paperless-ngx{{[-]}} is a community-supported open-source document management system that transforms your physical documents into a searchable online archive so you can keep less paper."
 website = "https://docs.paperless-ngx.com/"
 
+["PAPERLESSNGX<__INSTANCE>__VOLUME_CONSUME"]
+helpline = "Folder on your system that you put new documents in. Paperless-ngx imports them and then deletes them from it."
+helptext = "If it's on a network share, set PAPERLESS_CONSUMER_POLLING_INTERVAL as well."
+
+["PAPERLESSNGX<__INSTANCE>__VOLUME_EXPORT"]
+helpline = "Folder on your system that Paperless-ngx exports your documents to."
+
+["PAPERLESSNGX<__INSTANCE>__VOLUME_MEDIA"]
+helpline = "Folder on your system that Paperless-ngx stores your documents in."
+helptext = "If you already have documents, stop Paperless-ngx and move everything in the old folder to the new one before you change this. Otherwise Paperless-ngx can't find them."
+
+["paperlessngx<__instance>:PAPERLESS_CONSUMER_POLLING_INTERVAL"]
+helpline = "How often to look for new files in the consume folder, in seconds. 0 lets the system report them."
+helptext = "Use a number above 0, such as 60, if the folder is on a network share. The system may not report new files there."
+
+["paperlessngx<__instance>:PAPERLESS_DBENGINE"]
+helpline = "Type of the database (postgresql for the companion postgres container)."
+
 ["paperlessngx<__instance>:PAPERLESS_DBHOST"]
 helpline = "PostgreSQL hostname (set automatically to the companion postgres container)."
 
@@ -12,5 +30,21 @@ helpline = "PostgreSQL username for Paperless-ngx."
 ["paperlessngx<__instance>-database:PAPERLESS_DBPASS"]
 helpline = "PostgreSQL password for Paperless-ngx."
 
+["paperlessngx<__instance>:PAPERLESS_OCR_LANGUAGE"]
+helpline = "Language that most of your documents are in, as a 3-letter code such as eng."
+helptext = "Join several languages with +, such as deu+eng. For a language other than English, German, Italian, Spanish or French, add it to PAPERLESS_OCR_LANGUAGES too."
+
+["paperlessngx<__instance>:PAPERLESS_OCR_LANGUAGES"]
+helpline = "More languages to install for text recognition, separated by spaces, such as tur ces. Leave blank for none."
+helptext = "English, German, Italian, Spanish and French are there already. Set PAPERLESS_OCR_LANGUAGE to use a language."
+
 ["paperlessngx<__instance>:PAPERLESS_REDIS"]
 helpline = "Redis connection URL (set automatically to the companion redis container)."
+
+["paperlessngx<__instance>:PAPERLESS_SECRET_KEY"]
+helpline = "Secret used to sign sessions. Generate one with `openssl rand -hex 32`. Required."
+helptext = "Paperless-ngx 3 and later don't start if this is blank. If you change it, everyone has to log in again."
+
+["paperlessngx<__instance>:PAPERLESS_URL"]
+helpline = "Address of Paperless-ngx behind a reverse proxy, such as https://paperless.example.com. Leave blank for none."
+helptext = "Without a slash at the end."
