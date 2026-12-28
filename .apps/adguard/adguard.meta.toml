@@ -3,5 +3,5 @@ description = "Network-wide ads & trackers blocking DNS server"
 helptext = "{{|App|}}Adguard{{[-]}} is a network-wide ads & trackers blocking DNS server."
 website = "https://www.github.com/AdguardTeam/AdGuardHome"
 
-["ADGUARD<__INSTANCE>__ENVIRONMENT_SERVERIP"]
-helpline = "IP address of the server running AdGuard Home. Use 0.0.0.0 to bind all interfaces."
+["ADGUARD<__INSTANCE>__IP_53"]
+helpline = "IP address that the DNS port is open on. Use this computer's LAN address if another program (such as systemd-resolved) has port 53."

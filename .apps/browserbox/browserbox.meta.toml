@@ -3,6 +3,9 @@ description = "Self-hosted remote browser isolation (commercial BYOL)"
 helptext = "{{|App|}}BrowserBox{{[-]}} is commercial self-hosted remote browser isolation software (bring your own license). Chromium runs inside the container and streams pixels, audio, documents, and DevTools to your browser."
 website = "https://browserbox.io/"
 
+["BROWSERBOX<__INSTANCE>__IP_8080"]
+helpline = "IP address that the unencrypted HTTP port is open on. Keep 127.0.0.1 unless your reverse proxy runs on another computer."
+
 ["browserbox<__instance>:LICENSE_KEY"]
 helpline = "Your BrowserBox commercial or evaluation license key (required)."
 

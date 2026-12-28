@@ -6,8 +6,11 @@ website = "https://pi-hole.net/"
 ["pihole<__instance>:WEBPASSWORD"]
 helpline = "Password for the Pi-hole web admin interface."
 
+["PIHOLE<__INSTANCE>__IP_53"]
+helpline = "IP address that the DNS port is open on. Use this computer's LAN address if another program (such as systemd-resolved) has port 53."
+
 ["pihole<__instance>:ServerIP"]
-helpline = "IP address of the server running Pi-hole. Use 0.0.0.0 to bind all interfaces."
+helpline = "Only read by Pi-hole v5 images. The address that port 53 is open on is in PIHOLE<__INSTANCE>__IP_53."
 
 ["pihole<__instance>:DNS1"]
 helpline = "Primary upstream DNS server."

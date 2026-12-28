@@ -84,6 +84,7 @@ An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` 
 - `.env.app.<appname>` holds the variables passed to the container, under the names the image expects
 - An app with several containers can also have `.env.app.<appname>-<name>` for variables that containers share, and `.env.app.<appname>___<service>` for those of one container
 - Port variables are named after the port inside the container (`<APPNAME><__INSTANCE>__PORT_8080`) and default to that same port
+- Where a port shouldn't be open on every address of the computer by default, or needs a certain one, add a variable with the same number for the address (`<APPNAME><__INSTANCE>__IP_8080='127.0.0.1'`) and use it in `<appname>.ports.yml`: `${<APPNAME><__INSTANCE>__IP_8080?}:${<APPNAME><__INSTANCE>__PORT_8080?}:8080`. Blank means every address. If several ports share an address, let the others refer to the first one's variable. Other ports don't need one
 - Put values in single quotes. Use double quotes when a value refers to another variable, such as `"${GLOBAL_LAN_NETWORK?}"`
 - Give a variable whose use isn't obvious a one-line comment above it
 

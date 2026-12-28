@@ -24,4 +24,4 @@ Configure Byparr as a FlareSolverr indexer proxy:
 
 ## Security
 
-Byparr exposes an unauthenticated API that instructs a headless browser to retrieve arbitrary URLs. To prevent Server-Side Request Forgery (SSRF) and abuse by unauthenticated network callers, the default port mapping binds strictly to loopback (`127.0.0.1`). If you need to access Byparr from outside the local machine, place it behind an authenticating reverse proxy (such as Nginx, Traefik, or Authelia/Authentik) or restrict network access using a firewall (such as UFW) rather than exposing the port to all interfaces.
+Byparr exposes an unauthenticated API that instructs a headless browser to retrieve arbitrary URLs. To prevent Server-Side Request Forgery (SSRF) and abuse by unauthenticated network callers, the default port mapping binds strictly to loopback (`BYPARR__IP_8191='127.0.0.1'`). If you need to access Byparr from outside the local machine, place it behind an authenticating reverse proxy (such as Nginx, Traefik, or Authelia/Authentik) or restrict network access using a firewall (such as UFW) rather than exposing the port to all interfaces.

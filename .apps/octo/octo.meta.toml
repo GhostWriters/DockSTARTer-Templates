@@ -3,6 +3,9 @@ description = "Turn Navidrome into a self-hosted music service - search beyond y
 helptext = "{{|App|}}Octo{{[-]}} sits in front of Navidrome as a Subsonic proxy, adding instant YouTube Music and Soulseek search, streaming, downloading, lyrics, and sonic radio."
 website = "https://github.com/winters27/octo"
 
+["OCTO<__INSTANCE>___SLSKD__IP_5030"]
+helpline = "IP address that slskd's Web UI is open on. Blank opens it to other computers."
+
 ["octo<__instance>:Subsonic__Url"]
 helpline = "Upstream Navidrome/Subsonic URL (e.g. http://navidrome:4533)."
 

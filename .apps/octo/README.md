@@ -19,4 +19,4 @@ http://<host-ip>:5274
 1. Configure `Subsonic__Url` in `.env.app.octo` (for example `http://navidrome:4533` if Navidrome runs on the same Docker network).
 1. Set `SLSKD_SLSK_USERNAME` and `SLSKD_SLSK_PASSWORD` in `.env.app.octo-shared` for your Soulseek network account, and set `SLSKD_USERNAME` and `SLSKD_PASSWORD` in `.env.app.octo___slskd` for the `slskd` Web UI (required for `slskd` to start).
 
-`slskd` binds its Web UI to `127.0.0.1:5030` by default and shares your music folder with Soulseek peers on port `50300`.
+`slskd` binds its Web UI to `127.0.0.1:5030` by default (clear `OCTO___SLSKD__IP_5030` to open it from other computers) and shares your music folder with Soulseek peers on port `50300`.
