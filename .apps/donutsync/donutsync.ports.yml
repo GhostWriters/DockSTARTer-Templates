@@ -1,0 +1,7 @@
+services:
+  donutsync<__instance>:
+    ports:
+      - ${DONUTSYNC<__INSTANCE>__PORT_3929?}:3929
+  donutsync<__instance>-s3:
+    ports:
+      - ${DONUTSYNC<__INSTANCE>___S3__PORT_9000?}:9000

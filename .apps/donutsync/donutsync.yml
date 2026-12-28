@@ -1,0 +1,36 @@
+services:
+  donutsync<__instance>:
+    container_name: ${DONUTSYNC<__INSTANCE>__CONTAINER_NAME?}
+    depends_on:
+      donutsync<__instance>-s3:
+        condition: service_healthy
+    env_file:
+      - .env.app.donutsync<__instance>-storage
+      - .env.app.donutsync<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${DONUTSYNC<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+
+  donutsync<__instance>-s3:
+    command:
+      - exec rclone serve s3 /data --auth-key "$${S3_ACCESS_KEY_ID},$${S3_SECRET_ACCESS_KEY}"
+    container_name: ${DONUTSYNC<__INSTANCE>___S3__CONTAINER_NAME?}
+    entrypoint: ["/bin/sh", "-c"]
+    env_file:
+      - .env.app.donutsync<__instance>-storage
+      - .env.app.donutsync<__instance>___s3
+    environment:
+      - TZ=${TZ?}
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "9000"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    restart: ${DONUTSYNC<__INSTANCE>___S3__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/donutsync<__instance>-s3/cache:/cache
+      - ${DOCKER_VOLUME_CONFIG?}/donutsync<__instance>-s3/data:/data

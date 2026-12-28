@@ -1,0 +1,51 @@
+[app]
+description = "Self-hosted sync server for Donut Browser profiles"
+helptext = "{{|App|}}DonutSync{{[-]}} is the sync server of Donut Browser. It syncs profiles, proxies, groups and extensions between your devices, end-to-end encrypted, and keeps the data in an S3-compatible bucket. This template runs it with a bundled rclone S3 server."
+website = "https://donutbrowser.com/docs/self-hosting"
+
+["donutsync<__instance>:SYNC_TOKEN"]
+helpline = "Secret that Donut Browser sends to the server. Generate one with `openssl rand -hex 32`. Required."
+
+["donutsync<__instance>:PORT"]
+helpline = "Port the server listens on inside the container."
+
+["donutsync<__instance>:S3_ENDPOINT"]
+helpline = "Storage address as the server reaches it. Defaults to the bundled donutsync-s3 service."
+
+["donutsync<__instance>:S3_PUBLIC_ENDPOINT"]
+helpline = "Storage address as Donut Browser on your devices reaches it, such as http://192.168.1.10:9000. Required for other devices."
+
+["donutsync<__instance>:S3_REGION"]
+helpline = "Storage region."
+
+["donutsync<__instance>:S3_BUCKET"]
+helpline = "Bucket name. Created on first start."
+
+["donutsync<__instance>:S3_FORCE_PATH_STYLE"]
+helpline = "Path-style bucket addresses. Keep true for the bundled server."
+
+[["donutsync<__instance>:S3_FORCE_PATH_STYLE".options]]
+value = "'true'"
+label = "Enabled"
+
+[["donutsync<__instance>:S3_FORCE_PATH_STYLE".options]]
+value = "'false'"
+label = "Disabled"
+
+["donutsync<__instance>-storage:S3_ACCESS_KEY_ID"]
+helpline = "Access key of the bundled S3 server. Required."
+
+["donutsync<__instance>-storage:S3_SECRET_ACCESS_KEY"]
+helpline = "Secret key of the bundled S3 server. Required."
+
+["donutsync<__instance>___s3:RCLONE_ADDR"]
+helpline = "Address the bundled S3 server listens on inside the container."
+
+["donutsync<__instance>___s3:RCLONE_CACHE_DIR"]
+helpline = "Cache folder of the bundled S3 server inside the container."
+
+["donutsync<__instance>___s3:RCLONE_FORCE_PATH_STYLE"]
+helpline = "Path-style bucket addresses on the bundled S3 server."
+
+["donutsync<__instance>___s3:RCLONE_VFS_CACHE_MODE"]
+helpline = "How the bundled S3 server caches files. Keep writes."
