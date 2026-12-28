@@ -15,7 +15,7 @@ services:
 
   donutsync<__instance>-s3:
     command:
-      - exec rclone serve s3 /data --auth-key "$${S3_ACCESS_KEY_ID},$${S3_SECRET_ACCESS_KEY}"
+      - exec rclone serve s3 /data --auth-key "`printenv S3_ACCESS_KEY_ID`,`printenv S3_SECRET_ACCESS_KEY`"
     container_name: ${DONUTSYNC<__INSTANCE>___S3__CONTAINER_NAME?}
     entrypoint: ["/bin/sh", "-c"]
     env_file:

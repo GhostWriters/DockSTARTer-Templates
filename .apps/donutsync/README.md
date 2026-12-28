@@ -17,6 +17,10 @@ DonutSync includes a bundled `donutsync-s3` storage service ([rclone](https://rc
 1. In `.env.app.donutsync`, set `S3_PUBLIC_ENDPOINT` to the storage address that your devices can open, such as `http://192.168.1.10:9000`. Donut Browser uploads and downloads files straight from storage, so port `9000` must be reachable from your devices too.
 1. In Donut Browser, open **Account → Self-hosted** while signed out, enter `http://your-server:3929` as the Server URL and the `SYNC_TOKEN` as the Sync Token, then click **Test connection** and save.
 
+Both ports speak plain HTTP, which is fine on your own network. To sync over the internet, put both behind an HTTPS reverse proxy, then use the `https://` addresses for `S3_PUBLIC_ENDPOINT` and the Server URL.
+
+`DONUTSYNC__NETWORK_MODE` applies to both containers. With `host`, or the network of another container, set `S3_ENDPOINT` to `http://localhost:9000`.
+
 Check that the server is up with `curl http://localhost:3929/readyz`, which returns `{"status":"ready","s3":true,...}`.
 
 Volumes:

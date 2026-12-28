@@ -6,11 +6,8 @@ website = "https://donutbrowser.com/docs/self-hosting"
 ["donutsync<__instance>:SYNC_TOKEN"]
 helpline = "Secret that Donut Browser sends to the server. Generate one with `openssl rand -hex 32`. Required."
 
-["donutsync<__instance>:PORT"]
-helpline = "Port the server listens on inside the container."
-
 ["donutsync<__instance>:S3_ENDPOINT"]
-helpline = "Storage address as the server reaches it. Defaults to the bundled donutsync-s3 service."
+helpline = "Storage address as the server reaches it. Defaults to the bundled donutsync-s3 service. With the network mode host, set it to http://localhost:9000."
 
 ["donutsync<__instance>:S3_PUBLIC_ENDPOINT"]
 helpline = "Storage address as Donut Browser on your devices reaches it, such as http://192.168.1.10:9000. Required for other devices."
