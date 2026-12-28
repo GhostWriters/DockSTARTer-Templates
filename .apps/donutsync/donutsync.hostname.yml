@@ -1,0 +1,5 @@
+services:
+  donutsync<__instance>:
+    hostname: ${DONUTSYNC<__INSTANCE>__HOSTNAME?}
+  donutsync<__instance>-s3:
+    hostname: ${DONUTSYNC<__INSTANCE>___S3__HOSTNAME?}

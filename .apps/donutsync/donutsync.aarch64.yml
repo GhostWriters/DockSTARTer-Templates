@@ -1,0 +1,5 @@
+services:
+  donutsync<__instance>:
+    image: donutbrowser/donut-sync:${DONUTSYNC<__INSTANCE>__TAG?}
+  donutsync<__instance>-s3:
+    image: docker.io/rclone/rclone:${DONUTSYNC<__INSTANCE>___S3__TAG?}

@@ -1,0 +1,5 @@
+services:
+  donutsync<__instance>:
+    network_mode: ${DONUTSYNC<__INSTANCE>__NETWORK_MODE?}
+  donutsync<__instance>-s3:
+    network_mode: ${DONUTSYNC<__INSTANCE>__NETWORK_MODE?}

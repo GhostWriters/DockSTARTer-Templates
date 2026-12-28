@@ -1,0 +1,6 @@
+services:
+  donutsync<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Self-hosted sync server for Donut Browser profiles"
+      com.dockstarter.appinfo.nicename: "DonutSync<__Instance>"
