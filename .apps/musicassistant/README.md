@@ -7,7 +7,7 @@
 
 ## Description
 
-[Music Assistant](https://music-assistant.io/) is a music library manager that connects your streaming services and local music files to connected speakers and media players, including Sonos, Google Cast, AirPlay, DLNA, and Home Assistant.
+[Music Assistant](https://music-assistant.io/) is a music library manager that connects your streaming services and local music files to connected speakers and media players, including Sonos, Google Cast, AirPlay, DLNA, and [Home Assistant](../homeassistant/README.md).
 
 ## Install/Setup
 

@@ -6,7 +6,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2023-06-02 and replaced with [Heimdall](heimdall.md) or [Organizr](organizr.md).
+DEPRECATION NOTICE: This image is deprecated as of 2023-06-02 and replaced with [Heimdall](../heimdall/README.md) or [Organizr](../organizr/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/muximux)
 

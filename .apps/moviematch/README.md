@@ -9,6 +9,6 @@
 
 Have you ever spent longer deciding on a movie than it'd take to just watch a
 random movie? This is an app that helps you and your friends pick a movie to
-watch from a Plex server.
+watch from a [Plex](../plex/README.md) server.
 
 ## Install/Setup

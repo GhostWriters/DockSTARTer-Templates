@@ -21,7 +21,7 @@ On linux you can run `tr -dc A-Za-z0-9 </dev/urandom | head -c 32; echo` to gene
 
 ### Running with PostgreSQL
 
-It is highly recommended to use this application with a PostgreSQL database.
+It is highly recommended to use this application with a [PostgreSQL](../postgres/README.md) database.
 To set it up with Postgres, after installing a postgres server (or enabling the DockSTARTer app) create a database and edit `.env.app.tandoor` to use postgres instead of sqlite.
 `DATABASE_URL='postgresql://<postgres_user>:<postgres_password>@<postgres_host>:5432/<tandoor_db>'`
 
@@ -36,7 +36,7 @@ services:
 
 ### Running with SWAG
 
-It is also highly recommended to serve media files with a web server. If you are already using SWAG you can use nginx to accomplish this.
+It is also highly recommended to serve media files with a web server. If you are already using [SWAG](../swag/README.md) you can use nginx to accomplish this.
 Set `GUNICORN_MEDIA` in `.env.app.tandoor` to '0' and edit the docker-compose.override.yml similar to below.
 
 ```yaml

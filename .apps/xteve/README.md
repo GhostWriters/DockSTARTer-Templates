@@ -7,7 +7,7 @@
 
 ## Description
 
-[xTeVe](https://xteve.de/) is an M3U proxy server for Plex, Emby and any client
+[xTeVe](https://xteve.de/) is an M3U proxy server for [Plex](../plex/README.md), [Emby](../emby/README.md) and any client
 and provider which supports the .TS and .M3U8 (HLS) streaming formats. xTeVe
 emulates a SiliconDust HDHomeRun OTA tuner, which allows it to expose IPTV style
 channels to software, which would not normally support it.

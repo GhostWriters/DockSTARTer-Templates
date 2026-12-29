@@ -7,7 +7,7 @@
 
 ## Description
 
-[pgBackup](https://hub.docker.com/r/prodrigestivill/postgres-backup-local): Back up PostgreSQL to the local filesystem with periodic rotating backups
+[pgBackup](https://hub.docker.com/r/prodrigestivill/postgres-backup-local): Back up [PostgreSQL](../postgres/README.md) to the local filesystem with periodic rotating backups
 
 ## Install/Setup
 

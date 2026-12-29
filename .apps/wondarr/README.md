@@ -17,7 +17,7 @@ into your music library.
 `DOCKER_VOLUME_STORAGE` is mounted at `/storage`, as in your other DockSTARTer
 apps, and `WONDARR_MEDIA_ROOT='/storage'` in `.env.app.wondarr` puts Wondarr's
 library (`/storage/music`) and download folders (`/storage/downloads`) under it.
-qBittorrent, SABnzbd and Plex see the same paths, so you need no remote path
+[qBittorrent](../qbittorrent/README.md), [SABnzbd](../sabnzbd/README.md) and [Plex](../plex/README.md) see the same paths, so you need no remote path
 mapping or Plex path mapping, and torrent imports hard-link instead of copying.
 
 To use another folder, change `WONDARR_MEDIA_ROOT` before Wondarr's first start,

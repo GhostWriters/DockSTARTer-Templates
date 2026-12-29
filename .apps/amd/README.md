@@ -8,7 +8,7 @@
 ## Description
 
 [Automatic Music Downloader (AMD)](https://github.com/RandomNinjaAtk/docker-amd)
-is a Lidarr companion script to automatically download music for Lidarr.
+is a [Lidarr](../lidarr/README.md) companion script to automatically download music for Lidarr.
 
 ## Install/Setup
 

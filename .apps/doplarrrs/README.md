@@ -11,4 +11,4 @@
 
 ## Install/Setup
 
-Full [configuration instructions](https://github.com/activexray/doplarr_rs) are available on the DoplarrRS github site. Migration instructions from the deprecated [Doplarr](doplarr.md) app are [available here](https://github.com/activexray/doplarr_rs/blob/main/MIGRATING.md).
+Full [configuration instructions](https://github.com/activexray/doplarr_rs) are available on the DoplarrRS github site. Migration instructions from the deprecated [Doplarr](../doplarr/README.md) app are [available here](https://github.com/activexray/doplarr_rs/blob/main/MIGRATING.md).

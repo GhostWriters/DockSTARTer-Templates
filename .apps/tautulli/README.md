@@ -10,7 +10,7 @@
 ## Description
 
 [Tautulli](http://tautulli.com/) is a python based web application for
-monitoring, analytics and notifications for Plex Media Server.
+monitoring, analytics and notifications for [Plex Media Server](../plex/README.md).
 
 ## Install/Setup
 

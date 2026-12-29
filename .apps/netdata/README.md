@@ -88,7 +88,7 @@ Ombi:
     regex: '.*ombi.*'
 ```
 
-You will now get charts in Netdata for Ombi and NZBHydra. Please add your IP and
+You will now get charts in Netdata for [Ombi](../ombi/README.md) and [NZBHydra](../nzbhydra2/README.md). Please add your IP and
 ports accordingly.
 
 To get alarms add

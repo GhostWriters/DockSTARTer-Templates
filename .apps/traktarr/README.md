@@ -8,7 +8,7 @@
 ## Description
 
 [Traktarr](https://github.com/l3uddz/Traktarr) is a script to add new series &
-movies to Sonarr/Radarr based on Trakt lists.
+movies to [Sonarr](../sonarr/README.md)/[Radarr](../radarr/README.md) based on Trakt lists.
 
 ## Install/Setup
 

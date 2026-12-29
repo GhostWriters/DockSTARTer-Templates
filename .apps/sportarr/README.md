@@ -10,7 +10,7 @@
 [Sportarr](https://sportarr.net/) is a PVR for sports events. It works like
 the other *arr apps, but for sports. It monitors the leagues and events you
 follow, grabs releases from your indexers via Usenet and BitTorrent, and
-sorts and renames them into a library that Plex, Emby, Jellyfin, and Kodi
+sorts and renames them into a library that [Plex](../plex/README.md), [Emby](../emby/README.md), [Jellyfin](../jellyfin/README.md), and Kodi
 understand as seasons and episodes.
 
 ## Install/Setup
@@ -20,13 +20,13 @@ setup wizard, then add your leagues and point your library folders at paths
 under `/storage`.
 
 Sportarr uses its own SQLite database inside `/config` by default, so no
-database setup is needed. To use PostgreSQL instead, set
+database setup is needed. To use [PostgreSQL](../postgres/README.md) instead, set
 `Sportarr__Database__Provider` to `postgres` in the app environment and fill
 in the `Sportarr__Database__*` connection settings (the DockSTARTer `postgres`
 app works for this). Any other value, including blank, uses SQLite and the
 remaining database settings are ignored. PostgreSQL is supported for fresh
 installs only; there is no migration path from an existing SQLite database.
 
-For indexers, connect Sportarr to Prowlarr using Prowlarr's standard *arr
+For indexers, connect Sportarr to [Prowlarr](../prowlarr/README.md) using Prowlarr's standard *arr
 application sync. Further documentation is available on the
 [Sportarr wiki](https://wiki.sportarr.net/).

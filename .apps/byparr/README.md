@@ -7,7 +7,7 @@
 
 ## Description
 
-[Byparr](https://github.com/ThePhaseless/Byparr) is a self-hosted scraping engine and FastAPI-based service designed as a modern, drop-in replacement for FlareSolverr in the `*arr` stack (such as Prowlarr and Jackett). It utilizes `invisible_playwright` and Camoufox to bypass modern JavaScript challenges and bot protections (such as Cloudflare Turnstile, reCAPTCHA, and hCaptcha).
+[Byparr](https://github.com/ThePhaseless/Byparr) is a self-hosted scraping engine and FastAPI-based service designed as a modern, drop-in replacement for [FlareSolverr](../flaresolverr/README.md) in the `*arr` stack (such as [Prowlarr](../prowlarr/README.md) and [Jackett](../jackett/README.md)). It utilizes `invisible_playwright` and Camoufox to bypass modern JavaScript challenges and bot protections (such as Cloudflare Turnstile, reCAPTCHA, and hCaptcha).
 
 ## Install/Setup
 
@@ -24,4 +24,4 @@ Configure Byparr as a FlareSolverr indexer proxy:
 
 ## Security
 
-Byparr exposes an unauthenticated API that instructs a headless browser to retrieve arbitrary URLs. To prevent Server-Side Request Forgery (SSRF) and abuse by unauthenticated network callers, the default port mapping binds strictly to loopback (`BYPARR__IP_8191='127.0.0.1'`). If you need to access Byparr from outside the local machine, place it behind an authenticating reverse proxy (such as Nginx, Traefik, or Authelia/Authentik) or restrict network access using a firewall (such as UFW) rather than exposing the port to all interfaces.
+Byparr exposes an unauthenticated API that instructs a headless browser to retrieve arbitrary URLs. To prevent Server-Side Request Forgery (SSRF) and abuse by unauthenticated network callers, the default port mapping binds strictly to loopback (`BYPARR__IP_8191='127.0.0.1'`). If you need to access Byparr from outside the local machine, place it behind an authenticating reverse proxy (such as [Nginx](../nginx/README.md), [Traefik](../traefik/README.md), or Authelia/Authentik) or restrict network access using a firewall (such as UFW) rather than exposing the port to all interfaces.

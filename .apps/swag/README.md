@@ -47,7 +47,7 @@ Subfolder Example:
 cp ~/.config/appdata/swag/nginx/proxy-confs/portainer.subfolder.conf.sample ~/.config/appdata/swag/nginx/proxy-confs/portainer.subfolder.conf
 ```
 
-This will make Portainer available at `domain.com/portainer`
+This will make [Portainer](../portainer/README.md) available at `domain.com/portainer`
 
 Subdomain Example:
 

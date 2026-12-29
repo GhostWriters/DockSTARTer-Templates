@@ -12,7 +12,7 @@ DEPRECATION NOTICE: This image is deprecated as of 2026-02-22.
 
 ## Description
 
-[Overseerr](https://overseerr.dev/) is a request management and media discovery tool built to work with your existing Plex ecosystem.
+[Overseerr](https://overseerr.dev/) is a request management and media discovery tool built to work with your existing [Plex](../plex/README.md) ecosystem.
 
 ## Install/Setup
 

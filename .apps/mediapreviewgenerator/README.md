@@ -8,8 +8,8 @@
 ## Description
 
 [MediaPreviewGenerator](https://mediapreviewgenerator.dev/) makes the preview
-thumbnails and the Skip Intro and Skip Credits markers for Plex, Emby and
-Jellyfin. It starts the moment Sonarr or Radarr imports a file and sends the
+thumbnails and the Skip Intro and Skip Credits markers for [Plex](../plex/README.md), [Emby](../emby/README.md) and
+[Jellyfin](../jellyfin/README.md). It starts the moment [Sonarr](../sonarr/README.md) or [Radarr](../radarr/README.md) imports a file and sends the
 results to every server at once.
 
 ## Install/Setup

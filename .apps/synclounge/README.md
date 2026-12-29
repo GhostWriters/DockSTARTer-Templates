@@ -7,13 +7,13 @@
 
 ## Description
 
-[SyncLounge](https://synclounge.tv/) is a third party tool that allows you to watch Plex in sync with your friends/family, wherever you are.
+[SyncLounge](https://synclounge.tv/) is a third party tool that allows you to watch [Plex](../plex/README.md) in sync with your friends/family, wherever you are.
 
 ## Install/Setup
 
-SyncLounge works best if you have a domain to use and it is recommended that you use this with the [SWAG](https://dockstarter.com/apps/swag/) container supported by DockSTARTer. Also, since some Plex clients can only operate over HTTP, SyncLounge needs to be accessible by HTTP or your users will need to enable mixed content in their browser for ONLY the domain SyncLounge is on.
+SyncLounge works best if you have a domain to use and it is recommended that you use this with the [SWAG](../swag/README.md) container supported by DockSTARTer. Also, since some Plex clients can only operate over HTTP, SyncLounge needs to be accessible by HTTP or your users will need to enable mixed content in their browser for ONLY the domain SyncLounge is on.
 
-The below steps assume that you already have the [SWAG](https://dockstarter.com/apps/swag/) container selected, configured, and running. If not, do that first or along with steps 1 & 2 below.
+The below steps assume that you already have the [SWAG](../swag/README.md) container selected, configured, and running. If not, do that first or along with steps 1 & 2 below.
 
 - Enable `SyncLounge` by running:
 
@@ -32,9 +32,9 @@ ds2 -a synclounge
 ds2 -c up synclounge
 ```
 
-- Find the file called `synclounge.subdomain.conf.sample` in your [SWAG](https://dockstarter.com/apps/swag/) `proxy-confs` folder and rename it to `synclounge.subdomain.conf` (By default, this has HTTP and HTTPS enabled).
+- Find the file called `synclounge.subdomain.conf.sample` in your [SWAG](../swag/README.md) `proxy-confs` folder and rename it to `synclounge.subdomain.conf` (By default, this has HTTP and HTTPS enabled).
 
-- Restart the [SWAG](https://dockstarter.com/apps/swag/) container:
+- Restart the [SWAG](../swag/README.md) container:
 
 ```bash
 docker restart swag

@@ -7,7 +7,7 @@
 
 ## Description
 
-Tdarr Node is a companion module to [Tdarr](https://dockstarter.com/apps/tdarr). Nodes are a cross-platform module which work together with Tdarr to process your files. Can be run on same machine as Tdarr or remotely.
+Tdarr Node is a companion module to [Tdarr](../tdarr/README.md). Nodes are a cross-platform module which work together with Tdarr to process your files. Can be run on same machine as Tdarr or remotely.
 
 ## Install/Setup
 

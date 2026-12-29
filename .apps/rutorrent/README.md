@@ -5,7 +5,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2024-02-18. Use [Deluge](deluge.md), [qBittorrent](qbittorrent.md), or [Transmission](transmission.md).
+DEPRECATION NOTICE: This image is deprecated as of 2024-02-18. Use [Deluge](../deluge/README.md), [qBittorrent](../qbittorrent/README.md), or [Transmission](../transmission/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/rutorrent)
 

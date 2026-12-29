@@ -8,8 +8,8 @@
 ## Description
 
 [Headphones](https://github.com/rembo10/headphones) is an automated music
-downloader for NZB and Torrent, written in Python. It supports SABnzbd, NZBget,
-Transmission, µTorrent and Blackhole.
+downloader for NZB and Torrent, written in Python. It supports [SABnzbd](../sabnzbd/README.md), [NZBget](../nzbget/README.md),
+[Transmission](../transmission/README.md), µTorrent and Blackhole.
 
 ## Install/Setup
 

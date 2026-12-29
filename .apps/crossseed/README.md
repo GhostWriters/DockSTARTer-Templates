@@ -11,9 +11,9 @@
 Currently, the supported clients are
 
 - rTorrent
-- qBittorrent
-- Transmission
-- Deluge
+- [qBittorrent](../qbittorrent/README.md)
+- [Transmission](../transmission/README.md)
+- [Deluge](../deluge/README.md)
 
 If your client isn't supported, `cross-seed` will download a bunch of torrent
 files to a folder you specify. After that, I recommend using

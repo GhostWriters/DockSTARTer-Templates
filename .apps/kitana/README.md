@@ -7,7 +7,7 @@
 
 ## Description
 
-[Kitana](https://github.com/pannal/kitana) is a responsive Plex plugin web frontend.
+[Kitana](https://github.com/pannal/kitana) is a responsive [Plex](../plex/README.md) plugin web frontend.
 
 ## Install/Setup
 

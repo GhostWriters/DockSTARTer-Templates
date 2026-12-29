@@ -8,7 +8,7 @@
 
 ## Description
 
-[Requestrr](https://github.com/thomst08/requestrr/wiki) is a chatbot used to simplify using services like Sonarr/Radarr/Lidarr/Overseerr/Ombi via the use of chat!
+[Requestrr](https://github.com/thomst08/requestrr/wiki) is a chatbot used to simplify using services like [Sonarr](../sonarr/README.md)/[Radarr](../radarr/README.md)/[Lidarr](../lidarr/README.md)/[Overseerr](../overseerr/README.md)/[Ombi](../ombi/README.md) via the use of chat!
 
 ## Install/Setup
 

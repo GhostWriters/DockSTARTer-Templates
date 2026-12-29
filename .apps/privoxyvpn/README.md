@@ -7,7 +7,7 @@ status: deprecated
 
 DEPRECATION NOTICE: This image is deprecated as of 2026-12-07. binhex has
 [archived it](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md), and it will be removed from the registry on
-2027-03-01. Use [Gluetun](gluetun.md):
+2027-03-01. Use [Gluetun](../gluetun/README.md):
 
 - Its HTTP proxy (`HTTPPROXY='on'`, port 8888) replaces Privoxy. Gluetun
   publishes the port on the host, so set `HTTPPROXY_USER` and

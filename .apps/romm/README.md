@@ -11,7 +11,7 @@
 
 ## Install/Setup
 
-RomM includes a bundled `romm-mariadb` database service, so no separate MariaDB app is required:
+RomM includes a bundled `romm-mariadb` database service, so no separate [MariaDB](../mariadb/README.md) app is required:
 
 1. In `.env.app.romm-database`, set `DB_PASSWD` to a strong password.
 1. In `.env.app.romm___mariadb`, set `MARIADB_ROOT_PASSWORD` to a strong root password.

@@ -7,7 +7,7 @@
 
 ## Description
 
-[Maintainerr](https://github.com/maintainerr/maintainerr) is an automated media management tool designed to help users free up storage space on their media servers by identifying and removing unwatched or unwanted content. It integrates with platforms like Plex, Overseerr, Radarr, Sonarr, Jellyseerr, and Tautulli, allowing users to set customizable rules for detecting media that is taking up space but not being used. Maintainerr can automatically create collections of such media, display them on the Plex home screen for a specified period before deletion, and then remove or unmonitor the files from your server. The application aims to simplify server maintenance by automating the cleanup process, making it easy to reclaim disk space without manual intervention.
+[Maintainerr](https://github.com/maintainerr/maintainerr) is an automated media management tool designed to help users free up storage space on their media servers by identifying and removing unwatched or unwanted content. It integrates with platforms like [Plex](../plex/README.md), [Overseerr](../overseerr/README.md), [Radarr](../radarr/README.md), [Sonarr](../sonarr/README.md), [Jellyseerr](../jellyseerr/README.md), and [Tautulli](../tautulli/README.md), allowing users to set customizable rules for detecting media that is taking up space but not being used. Maintainerr can automatically create collections of such media, display them on the Plex home screen for a specified period before deletion, and then remove or unmonitor the files from your server. The application aims to simplify server maintenance by automating the cleanup process, making it easy to reclaim disk space without manual intervention.
 
 ## Install/Setup
 

@@ -7,7 +7,7 @@
 
 ## Description
 
-[Ombi](https://ombi.io/) allows you to host your own Plex Request and user
+[Ombi](https://ombi.io/) allows you to host your own [Plex](../plex/README.md) Request and user
 management system. If you are sharing your Plex server with other users, allow
 them to request new content using an easy to manage interface! Manage all your
 requests for Movies and TV with ease, leave notes for the user and get

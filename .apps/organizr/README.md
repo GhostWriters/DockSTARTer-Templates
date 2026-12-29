@@ -22,7 +22,7 @@ you need assistance setting up this application please visit our
 ### Reverse Proxy as homepage via SWAG
 
 In order to reverse proxy the Organizr container as your homepage via
-[SWAG](https://dockstarter.com/apps/swag/) you will need to rename the subfolder
+[SWAG](../swag/README.md) you will need to rename the subfolder
 proxy sample with the following command:
 
 ```bash
@@ -64,7 +64,7 @@ Example After:
     # }
 ```
 
-Lastly, restart the [SWAG](https://dockstarter.com/apps/swag/) container:
+Lastly, restart the [SWAG](../swag/README.md) container:
 
 ```bash
 docker restart swag

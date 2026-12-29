@@ -9,7 +9,7 @@
 ## Description
 
 [Jackett](https://github.com/Jackett/Jackett) works as a proxy server: it
-translates queries from apps (Sonarr, SickRage, CouchPotato, Mylar, etc) into
+translates queries from apps ([Sonarr](../sonarr/README.md), SickRage, [CouchPotato](../couchpotato/README.md), [Mylar](../mylar3/README.md), etc) into
 tracker-site-specific http queries, parses the html response, then sends results
 back to the requesting software. This allows for getting recent uploads (like
 RSS) and performing searches. Jackett is a single repository of maintained
@@ -49,7 +49,7 @@ When attempting to use private trackers the address which requested the .torrent
 To solve this issue, either run Jackett with hotio's image and its built-in VPN
 (see [Choosing an Image](#choosing-an-image)), or:
 
-- Enable Gluetun, and set `HTTPPROXY='on'` in `.env.app.gluetun`.
+- Enable [Gluetun](../gluetun/README.md), and set `HTTPPROXY='on'` in `.env.app.gluetun`.
 - Inside the Jackett webui, set proxy type to `HTTP`
 - Set Proxy URL to Gluetun's service name: `gluetun`
 - Set Proxy port to `8888`

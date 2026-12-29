@@ -7,7 +7,7 @@
 
 ## Description
 
-[Organizr (Rust)](https://github.com/tronyx/organizr-rust) is one start page for your home server. It shows your applications as tabs, and your login decides which ones you see. It's a rewrite of PHP Organizr in Rust that keeps its API, and it's still beta software.
+[Organizr (Rust)](https://github.com/tronyx/organizr-rust) is one start page for your home server. It shows your applications as tabs, and your login decides which ones you see. It's a rewrite of PHP [Organizr](../organizr/README.md) in Rust that keeps its API, and it's still beta software.
 
 ## Install/Setup
 
@@ -17,7 +17,7 @@
 
 Behind a reverse proxy, set `ORGANIZR_TRUSTED_PROXIES` in `.env.app.organizrrust` to the proxy's address. [Reverse proxy](https://github.com/tronyx/organizr-rust/blob/develop/docs/reverse-proxy.md) has the details.
 
-[Configuration](https://github.com/tronyx/organizr-rust/blob/develop/docs/configuration.md) explains all variables. Don't blank the ones that have a default value: Organizr doesn't start without most of them. To use PostgreSQL, choose it in the set-up wizard.
+[Configuration](https://github.com/tronyx/organizr-rust/blob/develop/docs/configuration.md) explains all variables. Don't blank the ones that have a default value: Organizr doesn't start without most of them. To use [PostgreSQL](../postgres/README.md), choose it in the set-up wizard.
 
 ## Common Issues
 

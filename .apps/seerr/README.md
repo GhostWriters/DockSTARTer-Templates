@@ -8,7 +8,7 @@
 
 ## Description
 
-[Seerr](https://seerr.dev/) is a request management and media discovery tool built to work with your existing Plex or Jellyfin ecosystem.
+[Seerr](https://seerr.dev/) is a request management and media discovery tool built to work with your existing [Plex](../plex/README.md) or [Jellyfin](../jellyfin/README.md) ecosystem.
 
 ## Install/Setup
 

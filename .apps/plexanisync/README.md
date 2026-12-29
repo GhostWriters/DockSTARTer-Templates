@@ -7,7 +7,7 @@
 
 ## Description
 
-Sync your Plex libraries with [AniList](https://anilist.co/). Unwatched Anime in
+Sync your [Plex](../plex/README.md) libraries with [AniList](https://anilist.co/). Unwatched Anime in
 Plex will not be synced, only those that have at least one watched episode.
 Updates to AniList are only sent when something changed, so there is no need to worry about messing up watch history.
 
