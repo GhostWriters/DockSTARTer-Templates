@@ -1,5 +1,5 @@
 [app]
-description = "{{|App|}}Filebrowser{{[-]}} provides a file managing interface within a specified directory"
+description = "(DEPRECATED) No longer developed - no replacement"
 helptext = "{{|App|}}File Browser{{[-]}} provides a file managing interface within a specified directory and it can be used to upload, delete, preview, rename and edit your files. It allows the creation of multiple users and each user can have its own directory."
 website = "https://filebrowser.org/"
 

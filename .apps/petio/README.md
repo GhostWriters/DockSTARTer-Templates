@@ -11,6 +11,12 @@
 
 ## Install/Setup
 
+The `latest` image is only for x86. On ARM, use the `nightly` one in `.env`:
+
+```bash
+PETIO__TAG='nightly'
+```
+
 This container requires a mongodb instance that is not included in DockSTARTer. You can add mongodb to your override using the example below.
 
 ### Example Docker Compose Override

@@ -1,4 +1,14 @@
+---
+status: deprecated
+---
 # File Browser
+
+## DEPRECATED
+
+DEPRECATION NOTICE: File Browser is deprecated as of 2026-07-31. It gets no more
+updates, and its developers
+[list security problems](https://github.com/filebrowser/filebrowser#security)
+that will stay. If you keep using it, don't make it reachable from the internet.
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/filebrowser)
 

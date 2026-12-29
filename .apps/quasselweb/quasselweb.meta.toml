@@ -1,5 +1,5 @@
 [app]
-description = "Web client for {{|App|}}Quassel{{[-]}}. A {{|App|}}Quassel-Core{{[-]}} instance is required"
+description = "(DEPRECATED) No replacement"
 helptext = "{{|App|}}Quassel-web{{[-]}} is a web client for {{|App|}}Quassel{{[-]}}. Note that a {{|App|}}Quassel{{[-]}}-core instance is required. linuxserver's quassel-core is one."
 website = "https://github.com/magne4000/quassel-webserver"
 
