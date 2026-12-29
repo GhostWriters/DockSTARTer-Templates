@@ -1,3 +1,3 @@
 services:
   sickchill<__instance>:
-    image: lscr.io/linuxserver/sickchill:${SICKCHILL<__INSTANCE>__TAG?}
+    image: sickchill/sickchill:${SICKCHILL<__INSTANCE>__TAG?}

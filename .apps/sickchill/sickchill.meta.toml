@@ -1,0 +1,34 @@
+[app]
+description = "Automatic Video Library Manager for TV Shows"
+helptext = "{{|App|}}SickChill{{[-]}} is an automatic video library manager for TV shows. It can run the developer's own image, or linuxserver's, which is no longer updated."
+website = "https://sickchill.github.io/"
+
+["SICKCHILL<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, official for the developer's own (sickchill/sickchill), lsio for linuxserver's, which gets no more updates and needs a version in SICKCHILL<__INSTANCE>__TAG, such as 2024.3.1. Both use the same config folder. Back it up before switching an app that's already set up: an older version can't use all settings of a newer one."
+
+[["SICKCHILL<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["SICKCHILL<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Always use the developer's own image (sickchill/sickchill), even if the default changes."
+
+[["SICKCHILL<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Use linuxserver's image (lscr.io/linuxserver/sickchill). It gets no more updates, and needs a version in SICKCHILL<__INSTANCE>__TAG."
+
+["SICKCHILL<__INSTANCE>__TAG"]
+helpline = "Which version to run. latest only works with the official image. linuxserver's image needs a version, such as 2024.3.1, its last one."
+
+["sickchill<__instance>:TVDB_V4_APIKEY"]
+helpline = "Official image only: your own TheTVDB v4 API key. SickChill also saves it in its settings. Blank uses the one in its settings, or its built-in key."
+
+["sickchill<__instance>:TVDB_V4_PIN"]
+helpline = "Official image only: the subscriber PIN, only if your TheTVDB key type needs one. SickChill also saves it in its settings. Blank uses the one there."
+
+["sickchill<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
