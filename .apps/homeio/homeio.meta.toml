@@ -6,8 +6,157 @@ website = "https://homeio.app/"
 ["homeio<__instance>-database:DB_PASSWORD"]
 helpline = "Set a unique hexadecimal password before starting (openssl rand -hex 32)."
 
+["homeio<__instance>:AUTH_SESSION_HOURS"]
+helpline = "How many hours you stay logged in, from 1 to 720."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:AUTH_SESSION_SECRET"]
+helpline = "Secret that signs the logins. Leave blank to let Homeio make one, or generate one with `openssl rand -hex 32`."
+helptext = "Homeio keeps its own secret in the file .session-secret in its config folder. Don't change it later: you can't log in any more if you use two-factor login, and Homeio can't read the passwords it has saved."
+
+["homeio<__instance>:AUTOHEAL_POLL_INTERVAL_MS"]
+helpline = "Longest wait before auto-heal connects to Docker again, in milliseconds (5000 to 300000)."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:DATABASE_URL"]
+helpline = "PostgreSQL connection URL (set automatically to the companion postgres container)."
+
+["homeio<__instance>:DOCKER_COMPOSE_TIMEOUT_MS"]
+helpline = "How long starting or stopping an app may take, in milliseconds (at least 30000)."
+helptext = "Downloading an image always gets at least 2 hours. Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:FILES_ALLOW_HIDDEN"]
+helpline = "Whether hidden files can be shown in the Files app."
+
+[["homeio<__instance>:FILES_ALLOW_HIDDEN".options]]
+value = "'false'"
+label = "Disabled"
+help = "Show hidden files in the Files app has no effect."
+
+[["homeio<__instance>:FILES_ALLOW_HIDDEN".options]]
+value = "'true'"
+label = "Enabled"
+help = "Turn on Show hidden files in the Files app to see them."
+
+["homeio<__instance>:FILES_SEARCH_TIMEOUT_MS"]
+helpline = "How long a file search may take, in milliseconds (at least 1000)."
+helptext = "Use a higher number if a search in many files ends too early. Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:HOMEIO_AUTOHEAL"]
+helpline = "Whether Homeio restarts the apps from its own store when they fail."
+helptext = "It follows the restart policy that you set for each app in Homeio."
+
+[["homeio<__instance>:HOMEIO_AUTOHEAL".options]]
+value = "'false'"
+label = "Disabled"
+
+[["homeio<__instance>:HOMEIO_AUTOHEAL".options]]
+value = "'true'"
+label = "Enabled"
+
 ["homeio<__instance>:HOMEIO_TELEMETRY"]
-helpline = "Allow anonymous usage telemetry; disabled by default in this template."
+helpline = "Whether Homeio may send anonymous usage statistics."
+
+[["homeio<__instance>:HOMEIO_TELEMETRY".options]]
+value = "'false'"
+label = "Disabled"
+help = "Sends nothing and locks the switch in Homeio's settings."
+
+[["homeio<__instance>:HOMEIO_TELEMETRY".options]]
+value = "'true'"
+label = "Enabled"
+help = "Sends them, unless you turn off Usage Stats in Homeio's settings."
+
+["homeio<__instance>:HOMEIO_TELEMETRY_URL"]
+helpline = "Address that the usage statistics are sent to."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:LOG_FILE_PATH"]
+helpline = "Homeio's log file in the container. Leave blank for logs/home-server.log."
+
+["homeio<__instance>:LOG_LEVEL"]
+helpline = "How much Homeio writes to its log."
+
+[["homeio<__instance>:LOG_LEVEL".options]]
+value = "'debug'"
+label = "Debug"
+help = "Everything, for finding a problem."
+
+[["homeio<__instance>:LOG_LEVEL".options]]
+value = "'info'"
+label = "Info"
+help = "The normal amount."
+
+[["homeio<__instance>:LOG_LEVEL".options]]
+value = "'warn'"
+label = "Warnings"
+help = "Only warnings and errors."
+
+[["homeio<__instance>:LOG_LEVEL".options]]
+value = "'error'"
+label = "Errors"
+help = "Only errors."
+
+["homeio<__instance>:LOG_TO_FILE"]
+helpline = "Whether Homeio writes a log file."
+
+[["homeio<__instance>:LOG_TO_FILE".options]]
+value = "'true'"
+label = "Enabled"
+
+[["homeio<__instance>:LOG_TO_FILE".options]]
+value = "'false'"
+label = "Disabled"
+help = "Homeio's own lines are missing in its Logs window."
+
+["homeio<__instance>:METRICS_CACHE_TTL_MS"]
+helpline = "How long a system measurement is used before Homeio takes a new one, in milliseconds (at least 250)."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:METRICS_PUBLISH_INTERVAL_MS"]
+helpline = "How often the live system numbers are updated, in milliseconds (at least 500)."
+helptext = "A higher number is easier on a small computer. Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:NODE_OPTIONS"]
+helpline = "Memory that Homeio may use, in MB. Leave blank for 768."
+helptext = "Use a lower number on a computer with little memory, such as --max-old-space-size=384. Stay below 1024, because the whole container is limited to 1 GB."
+
+["homeio<__instance>:PG_MAX_CONNECTIONS"]
+helpline = "How many database connections Homeio may open, from 1 to 20."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:SSE_HEARTBEAT_MS"]
+helpline = "How often a sign of life is sent to keep live pages connected, in milliseconds (at least 1000)."
+helptext = "Use a lower number if a reverse proxy drops the connection. Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:STORE_CATALOG_TTL_MS"]
+helpline = "How long the store's list of apps is kept before it's downloaded again, in milliseconds (at least 5000)."
+helptext = "21600000 is 6 hours. Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:STORE_IMPORT_ALLOW_PRIVATE_HOSTS"]
+helpline = "Whether compose files can be imported from addresses on your own network."
+
+[["homeio<__instance>:STORE_IMPORT_ALLOW_PRIVATE_HOSTS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Only from the internet, and only with https."
+
+[["homeio<__instance>:STORE_IMPORT_ALLOW_PRIVATE_HOSTS".options]]
+value = "'true'"
+label = "Enabled"
+help = "Also from your own network, and without https."
+
+["homeio<__instance>:STORE_IMPORT_MAX_BYTES"]
+helpline = "Largest compose file that can be imported from an address, in bytes (1024 to 50000000)."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:STORE_IMPORT_TIMEOUT_MS"]
+helpline = "How long importing a compose file from an address may take, in milliseconds (1000 to 120000)."
+helptext = "Don't leave it blank, or Homeio doesn't start."
+
+["homeio<__instance>:STORE_MAX_CONCURRENT_OPERATIONS"]
+helpline = "How many apps Homeio installs or updates at the same time, from 1 to 20."
+helptext = "The others wait for their turn. Don't leave it blank, or Homeio doesn't start."
 
 ["HOMEIO<__INSTANCE>__IP_3000"]
 helpline = "IPv4 address for the web interface. Keep 127.0.0.1 until the admin account is created; only then set a trusted LAN address if needed."

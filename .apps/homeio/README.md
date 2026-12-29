@@ -1,5 +1,12 @@
 # Homeio
 
+[![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/homeio)
+
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-doctor--io%2Fhomeio-607D8B?style=flat-square&logo=github)](https://github.com/doctor-io/homeio/pkgs/container/homeio) [![GitHub Stars](https://img.shields.io/github/stars/doctor-io/homeio?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/doctor-io/homeio) |
+| ---: | --- |
+
+## Description
+
 [Homeio](https://homeio.app/) is an open-source web desktop for a self-hosted
 home server. It includes a Docker app store, file manager and backup tools.
 
@@ -36,4 +43,6 @@ folders before removing the template. Reuse the same database password when
 re-adding it.
 
 Host-specific features such as native network management require a native
-Homeio installation. Usage telemetry is disabled by default in this template.
+Homeio installation. Usage telemetry is disabled by default in this template,
+which also locks **Settings → Advanced → Usage Stats** in Homeio. To choose
+there instead, set `HOMEIO_TELEMETRY='true'` in `.env.app.homeio`.
