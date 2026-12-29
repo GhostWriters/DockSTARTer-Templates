@@ -9,8 +9,8 @@ helpline = "Set a unique hexadecimal password before starting (openssl rand -hex
 ["homeio<__instance>:HOMEIO_TELEMETRY"]
 helpline = "Allow anonymous usage telemetry; disabled by default in this template."
 
-["HOMEIO<__INSTANCE>__BIND_ADDRESS"]
+["HOMEIO<__INSTANCE>__IP_3000"]
 helpline = "IPv4 address for the web interface. Keep 127.0.0.1 until the admin account is created; only then set a trusted LAN address if needed."
 
-["HOMEIO<__INSTANCE>__DATA_ROOT"]
+["HOMEIO<__INSTANCE>__VOLUME_DATA_ROOT"]
 helpline = "Absolute host path for files and app data. Mounted at the same path inside Homeio."

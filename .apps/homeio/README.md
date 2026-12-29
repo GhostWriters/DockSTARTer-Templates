@@ -19,7 +19,7 @@ ssh -L 12026:127.0.0.1:12026 user@server
 ```
 
 Visit <http://127.0.0.1:12026> and create the admin account. After setup,
-you can set `HOMEIO__BIND_ADDRESS` to the server's trusted LAN IPv4 address
+you can set `HOMEIO__IP_3000` to the server's trusted LAN IPv4 address
 in DockSTARTer and recreate the containers. Do not expose it directly to the
 internet; prefer the SSH tunnel, VPN or a trusted HTTPS connection.
 
@@ -29,10 +29,11 @@ Homeio protects its own Compose project,
 including other DockSTARTer-managed apps in that project. Use DockSTARTer to
 control those apps and Homeio for apps installed through its own store.
 
-The data directory is mounted at the same absolute path on both sides so
-containers installed by Homeio can access their host bind mounts. Keep the
-database password and back up the data, stacks and PostgreSQL folders before
-removing the template. Reuse the same database password when re-adding it.
+The `HOMEIO__VOLUME_DATA_ROOT` directory is mounted at the same absolute path
+on both sides so containers installed by Homeio can access their host bind
+mounts. Keep the database password and back up the data, stacks and PostgreSQL
+folders before removing the template. Reuse the same database password when
+re-adding it.
 
 Host-specific features such as native network management require a native
 Homeio installation. Usage telemetry is disabled by default in this template.

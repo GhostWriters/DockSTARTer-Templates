@@ -1,4 +1,4 @@
 services:
   homeio<__instance>:
     ports:
-      - ${HOMEIO<__INSTANCE>__BIND_ADDRESS?}:${HOMEIO<__INSTANCE>__PORT_3000?}:3000
+      - ${HOMEIO<__INSTANCE>__IP_3000?}:${HOMEIO<__INSTANCE>__PORT_3000?}:3000
