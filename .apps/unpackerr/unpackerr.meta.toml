@@ -3,51 +3,526 @@ description = "Checks for completed downloads and extracts them so {{|App|}}Rada
 helptext = "{{|App|}}Unpackerr{{[-]}} runs as a daemon on your download host. It checks for completed downloads and extracts them so {{|App|}}Radarr{{[-]}}, {{|App|}}Lidarr{{[-]}}, {{|App|}}Sonarr{{[-]}}, and {{|App|}}Readarr{{[-]}} may import them. There are a handful of options out there for extracting and deleting files after your client downloads them. I just didn't care for any of them, so I wrote my own. I wanted a small single-binary with reasonable logging that can extract downloaded archives and clean up the mess after they've been imported."
 website = "https://unpackerr.zip/"
 
+["UNPACKERR<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, official for the developer's own (golift/unpackerr), hotio for hotio's, which gets no more updates and has no web page. Both use the same config folder. Back it up before switching an app that's already set up."
+
+[["UNPACKERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["UNPACKERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Always use the developer's own image (golift/unpackerr), even if the default changes."
+
+[["UNPACKERR<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/unpackerr). It gets no more updates, stays at version 0.15.2 and has no web page."
+
+["UNPACKERR<__INSTANCE>__PORT_5656"]
+helpline = "The port of the web page. Only the official image has one."
+
 ["unpackerr<__instance>:UN_INTERVAL"]
-helpline = "How often to check for completed downloads (e.g. 2m, 5m, 1h)."
+helpline = "How often the apps are asked for finished downloads."
 
-["unpackerr<__instance>:UN_SONARR_0_URL"]
-helpline = "URL of the Sonarr instance (e.g. http://sonarr:8989)."
+["unpackerr<__instance>:UN_START_DELAY"]
+helpline = "How long a download has to be finished before it is extracted."
 
-["unpackerr<__instance>:UN_SONARR_0_API_KEY"]
-helpline = "Sonarr API key from Settings → General."
+["unpackerr<__instance>:UN_PARALLEL"]
+helpline = "How many archives are extracted at the same time."
 
-["unpackerr<__instance>:UN_RADARR_0_URL"]
-helpline = "URL of the Radarr instance (e.g. http://radarr:7878)."
+["unpackerr<__instance>:UN_RETRY_DELAY"]
+helpline = "How long to wait before a failed extraction is tried again."
 
-["unpackerr<__instance>:UN_RADARR_0_API_KEY"]
-helpline = "Radarr API key from Settings → General."
+["unpackerr<__instance>:UN_MAX_RETRIES"]
+helpline = "How often a failed extraction is tried again."
 
-["unpackerr<__instance>:UN_LIDARR_0_URL"]
-helpline = "URL of the Lidarr instance (e.g. http://lidarr:8686)."
+["unpackerr<__instance>:UN_REMNANT_ACTION"]
+helpline = "What to do with leftover files of an extraction that was interrupted: rename, delete, or off, which gives up instead."
 
-["unpackerr<__instance>:UN_LIDARR_0_API_KEY"]
-helpline = "Lidarr API key from Settings → General."
+["unpackerr<__instance>:UN_PASSWORD_0"]
+helpline = "A password for encrypted archives; more go in UN_PASSWORD_1, UN_PASSWORD_2 and so on."
+
+["unpackerr<__instance>:UN_FILE_MODE"]
+helpline = "The permissions of extracted files."
+
+["unpackerr<__instance>:UN_DIR_MODE"]
+helpline = "The permissions of extracted folders."
+
+["unpackerr<__instance>:UN_KEEP_HISTORY"]
+helpline = "How many finished items the history keeps."
+
+["unpackerr<__instance>:UN_DEBUG"]
+helpline = "Enabled logs more, to find a problem."
+
+[["unpackerr<__instance>:UN_DEBUG".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_DEBUG".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_QUIET"]
+helpline = "Enabled leaves the container's log empty."
+
+[["unpackerr<__instance>:UN_QUIET".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_QUIET".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_ERROR_STDERR"]
+helpline = "Enabled writes errors to stderr instead of stdout."
+
+[["unpackerr<__instance>:UN_ERROR_STDERR".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_ERROR_STDERR".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_ACTIVITY"]
+helpline = "Enabled logs the queue only while there is something in it."
+
+[["unpackerr<__instance>:UN_ACTIVITY".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_ACTIVITY".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_LOG_QUEUES"]
+helpline = "How often the queue is logged."
+
+["unpackerr<__instance>:UN_PROGRESS"]
+helpline = "How often the progress of an extraction is logged."
+
+["unpackerr<__instance>:UN_LOG_FILE"]
+helpline = "A file for the log, such as /config/unpackerr.log."
+
+["unpackerr<__instance>:UN_LOG_FILES"]
+helpline = "How many old log files are kept."
+
+["unpackerr<__instance>:UN_LOG_FILE_MB"]
+helpline = "The size in megabytes at which a new log file is started."
+
+["unpackerr<__instance>:UN_LOG_FILE_MODE"]
+helpline = "The permissions of the log files."
+
+["unpackerr<__instance>:UN_WEBSERVER_LISTEN_ADDR"]
+helpline = "The address and port in the container; only change the port if the network mode is 'host'."
+
+["unpackerr<__instance>:UN_WEBSERVER_UI_PASSWORD"]
+helpline = "The login for the web page, as user:password."
+
+["unpackerr<__instance>:UN_WEBSERVER_URLBASE"]
+helpline = "The path behind a reverse proxy, such as /unpackerr/."
+
+["unpackerr<__instance>:UN_WEBSERVER_UPSTREAMS"]
+helpline = "The addresses of your reverse proxies, separated by commas, such as 172.30.0.10."
+
+["unpackerr<__instance>:UN_WEBSERVER_UI_ROLE_HEADER"]
+helpline = "The header in which a reverse proxy sends the role of the user."
+
+["unpackerr<__instance>:UN_WEBSERVER_WS_ORIGINS"]
+helpline = "Other host names that may open the live connection of the web page, separated by commas."
+
+["unpackerr<__instance>:UN_WEBSERVER_SSL_CERT_FILE"]
+helpline = "The certificate file for HTTPS without a reverse proxy."
+
+["unpackerr<__instance>:UN_WEBSERVER_SSL_KEY_FILE"]
+helpline = "The key file for UN_WEBSERVER_SSL_CERT_FILE."
+
+["unpackerr<__instance>:UN_WEBSERVER_METRICS"]
+helpline = "Enabled offers metrics for Prometheus at /metrics, which needs an API key from the web page."
+
+[["unpackerr<__instance>:UN_WEBSERVER_METRICS".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_WEBSERVER_METRICS".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_WEBSERVER_PPROF"]
+helpline = "Enabled offers debugging data for developers at /debug/pprof/."
+
+[["unpackerr<__instance>:UN_WEBSERVER_PPROF".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_WEBSERVER_PPROF".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_WEBSERVER_LOG_FILE"]
+helpline = "A file for the log of the web page's requests."
+
+["unpackerr<__instance>:UN_WEBSERVER_LOG_FILES"]
+helpline = "How many old files of that log are kept."
+
+["unpackerr<__instance>:UN_WEBSERVER_LOG_FILE_MB"]
+helpline = "The size in megabytes at which a new file of that log is started."
 
 ["unpackerr<__instance>:UN_FOLDER_0_PATH"]
-helpline = "Path to watch for completed archives to extract."
+helpline = "A folder in which every new archive is extracted, whether an app downloaded it or not; blank watches none."
+
+["unpackerr<__instance>:UN_FOLDER_0_INTERVAL"]
+helpline = "How often this folder is checked, for the official image; 0s only waits for messages from the system, which don't come from network folders."
+
+["unpackerr<__instance>:UN_FOLDER_0_DELETE_AFTER"]
+helpline = "How long after the extraction the files chosen below are deleted; 0 never deletes."
 
 ["unpackerr<__instance>:UN_FOLDER_0_DELETE_ORIGINAL"]
-helpline = "Delete the original archive after successful extraction."
+helpline = "Enabled deletes the archives after UN_FOLDER_0_DELETE_AFTER."
 
 [["unpackerr<__instance>:UN_FOLDER_0_DELETE_ORIGINAL".options]]
 value = "'false'"
-label = "Keep archive"
+label = "Disabled"
 
 [["unpackerr<__instance>:UN_FOLDER_0_DELETE_ORIGINAL".options]]
 value = "'true'"
-label = "Delete archive"
+label = "Enabled"
 
 ["unpackerr<__instance>:UN_FOLDER_0_MOVE_BACK"]
-helpline = "Move extracted files back into the original folder."
-
-[["unpackerr<__instance>:UN_FOLDER_0_MOVE_BACK".options]]
-value = "'true'"
-label = "Enabled"
+helpline = "Enabled puts the extracted files next to the archive, Disabled in a new folder."
 
 [["unpackerr<__instance>:UN_FOLDER_0_MOVE_BACK".options]]
 value = "'false'"
 label = "Disabled"
 
-["unpackerr<__instance>:UN_FOLDER_0_DELETE_AFTER"]
-helpline = "Delete extracted files after this duration (e.g. 10m, 1h). Set to 0 to disable."
+[["unpackerr<__instance>:UN_FOLDER_0_MOVE_BACK".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_DELETE_FILES"]
+helpline = "Enabled deletes the extracted files after UN_FOLDER_0_DELETE_AFTER."
+
+[["unpackerr<__instance>:UN_FOLDER_0_DELETE_FILES".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_DELETE_FILES".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_EXTRACT_PATH"]
+helpline = "Where to extract to; blank uses the folder itself."
+
+["unpackerr<__instance>:UN_FOLDER_0_DISABLE_RECURSION"]
+helpline = "Enabled leaves archives inside of archives packed."
+
+[["unpackerr<__instance>:UN_FOLDER_0_DISABLE_RECURSION".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_DISABLE_RECURSION".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_EXTRACT_ISOS"]
+helpline = "Enabled extracts .iso and .img files too."
+
+[["unpackerr<__instance>:UN_FOLDER_0_EXTRACT_ISOS".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_EXTRACT_ISOS".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_SKIP_EMPTY"]
+helpline = "Enabled leaves folders without archives out of the queue."
+
+[["unpackerr<__instance>:UN_FOLDER_0_SKIP_EMPTY".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_SKIP_EMPTY".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_WAIT_EXTENSION_0"]
+helpline = "Wait while there is a file with this ending, as downloads in progress have; more go in UN_FOLDER_0_WAIT_EXTENSION_1 and so on."
+
+["unpackerr<__instance>:UN_FOLDER_0_EXCLUDE_PATH_0"]
+helpline = "A path in this folder to leave out; more go in UN_FOLDER_0_EXCLUDE_PATH_1 and so on."
+
+["unpackerr<__instance>:UN_FOLDER_0_ALLOW_SYMLINKS"]
+helpline = "Enabled also extracts archives that are symbolic links."
+
+[["unpackerr<__instance>:UN_FOLDER_0_ALLOW_SYMLINKS".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_ALLOW_SYMLINKS".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_PRESERVE_EXEC"]
+helpline = "Enabled keeps programs in an archive executable."
+
+[["unpackerr<__instance>:UN_FOLDER_0_PRESERVE_EXEC".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_PRESERVE_EXEC".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_DISABLE_LOG"]
+helpline = "Enabled writes no text file about the extraction next to the files."
+
+[["unpackerr<__instance>:UN_FOLDER_0_DISABLE_LOG".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_FOLDER_0_DISABLE_LOG".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_FOLDER_0_MAX_BYTES"]
+helpline = "Stop extracting an archive at this size, such as 50GB; blank has no limit."
+
+["unpackerr<__instance>:UN_FOLDER_0_MAX_FILES"]
+helpline = "Stop after this many files; 0 has no limit."
+
+["unpackerr<__instance>:UN_FOLDER_0_MAX_RATIO"]
+helpline = "Stop when the files are this many times larger than the archive; 0 has no limit."
+
+["unpackerr<__instance>:UN_FOLDER_0_MAX_NESTED"]
+helpline = "Stop after this many archives inside of an archive; 0 has no limit."
+
+["unpackerr<__instance>:UN_FOLDER_0_EXTRAS_MAX_DEPTH"]
+helpline = "How many folders deep to look for archives inside of an archive; 0 has no limit."
+
+["unpackerr<__instance>:UN_FOLDERS_BUFFER"]
+helpline = "How many new files can wait to be looked at."
+
+["unpackerr<__instance>:UN_SONARR_0_URL"]
+helpline = "The address of Sonarr, as this container reaches it."
+
+["unpackerr<__instance>:UN_SONARR_0_API_KEY"]
+helpline = "The API key from Sonarr's Settings > General; blank leaves Sonarr out."
+
+["unpackerr<__instance>:UN_RADARR_0_URL"]
+helpline = "The address of Radarr, as this container reaches it."
+
+["unpackerr<__instance>:UN_RADARR_0_API_KEY"]
+helpline = "The API key from Radarr's Settings > General; blank leaves Radarr out."
+
+["unpackerr<__instance>:UN_LIDARR_0_URL"]
+helpline = "The address of Lidarr, as this container reaches it."
+
+["unpackerr<__instance>:UN_LIDARR_0_API_KEY"]
+helpline = "The API key from Lidarr's Settings > General; blank leaves Lidarr out."
+
+["unpackerr<__instance>:UN_READARR_0_URL"]
+helpline = "The address of Readarr, as this container reaches it."
+
+["unpackerr<__instance>:UN_READARR_0_API_KEY"]
+helpline = "The API key from Readarr's Settings > General; blank leaves Readarr out."
+
+["unpackerr<__instance>:UN_SONARR_0_NAME"]
+helpline = "A name for Sonarr in the log and the web page."
+
+["unpackerr<__instance>:UN_SONARR_0_HTTP_USER"]
+helpline = "The user name, if a reverse proxy asks for one before Sonarr."
+
+["unpackerr<__instance>:UN_SONARR_0_HTTP_PASS"]
+helpline = "The password for UN_SONARR_0_HTTP_USER."
+
+["unpackerr<__instance>:UN_SONARR_0_USERNAME"]
+helpline = "The user name for Sonarr's own login, if the API key alone isn't enough."
+
+["unpackerr<__instance>:UN_SONARR_0_PASSWORD"]
+helpline = "The password for UN_SONARR_0_USERNAME."
+
+["unpackerr<__instance>:UN_SONARR_0_PATHS_0"]
+helpline = "Where the downloads are in this container, if the path Sonarr reports doesn't exist here; more go in UN_SONARR_0_PATHS_1, UN_SONARR_0_PATHS_2 and so on."
+
+["unpackerr<__instance>:UN_SONARR_0_PROTOCOLS"]
+helpline = "The kinds of downloads to extract, separated by commas; for usenet add 'usenet,UsenetDownloadProtocol'."
+
+["unpackerr<__instance>:UN_SONARR_0_TIMEOUT"]
+helpline = "How long to wait for Sonarr to answer."
+
+["unpackerr<__instance>:UN_SONARR_0_DELETE_DELAY"]
+helpline = "How long after the import the extracted files are deleted; -1s keeps them."
+
+["unpackerr<__instance>:UN_SONARR_0_DELETE_ORIG"]
+helpline = "Enabled deletes the whole download after the import, so a torrent stops seeding."
+
+[["unpackerr<__instance>:UN_SONARR_0_DELETE_ORIG".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_SONARR_0_DELETE_ORIG".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_SONARR_0_SYNCTHING"]
+helpline = "Enabled waits until Syncthing has finished copying a download."
+
+[["unpackerr<__instance>:UN_SONARR_0_SYNCTHING".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_SONARR_0_SYNCTHING".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_SONARR_0_SYNCTHING_STALL"]
+helpline = "Extract anyway if Syncthing has added nothing for this long."
+
+["unpackerr<__instance>:UN_SONARR_0_VALID_SSL"]
+helpline = "Enabled refuses Sonarr if its certificate isn't valid."
+
+[["unpackerr<__instance>:UN_SONARR_0_VALID_SSL".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_SONARR_0_VALID_SSL".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_SONARR_0_MAX_BYTES"]
+helpline = "Stop extracting an archive at this size, such as 50GB; blank uses the limit for Sonarr, 0 has none."
+
+["unpackerr<__instance>:UN_LIDARR_0_SPLIT_FLAC"]
+helpline = "Enabled splits an album in one file into its tracks, if there is a cue sheet."
+
+[["unpackerr<__instance>:UN_LIDARR_0_SPLIT_FLAC".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_LIDARR_0_SPLIT_FLAC".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_LIDARR_0_APE_FORMAT"]
+helpline = "The format of tracks split from an APE file: ape, wav or flac."
+
+["unpackerr<__instance>:UN_LIDARR_0_APE_COMPRESSION"]
+helpline = "How much tracks in the ape format are compressed, from 1000 to 5000; 0 uses 2000."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_URL"]
+helpline = "Where to send a message, such as a webhook address of Discord, Notifiarr, ntfy or Gotify."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_NAME"]
+helpline = "A name to log instead of the address."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_EVENTS_0"]
+helpline = "What to send: 0 everything, 1 queued, 2 extracting, 3 failed, 4 extracted, 5 imported, 6 deleting, 7 deleting failed, 8 deleted, 9 nothing extracted; more go in UN_WEBHOOK_0_EVENTS_1 and so on."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_EXCLUDE_0"]
+helpline = "An app to send nothing about, such as readarr; more go in UN_WEBHOOK_0_EXCLUDE_1 and so on."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_NICKNAME"]
+helpline = "The name that the message comes from; for Telegram the chat ID."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_CHANNEL"]
+helpline = "The channel for Slack or Mattermost, or the user key for Pushover."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_TOKEN"]
+helpline = "The token for Pushover or ntfy."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_UPDATE"]
+helpline = "Enabled changes the earlier message in Discord and Telegram instead of sending a new one."
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_UPDATE".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_UPDATE".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_WEBHOOK_0_TEMPLATE"]
+helpline = "The kind of message, if Unpackerr doesn't recognize it from the address, such as discord."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_TEMPLATE_PATH"]
+helpline = "A file with your own message."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_CONTENT_TYPE"]
+helpline = "The content type of your own message."
+
+["unpackerr<__instance>:UN_WEBHOOK_0_IGNORE_SSL"]
+helpline = "Enabled accepts a certificate that isn't valid."
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_IGNORE_SSL".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_IGNORE_SSL".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_WEBHOOK_0_SILENT"]
+helpline = "Enabled logs only the messages that fail."
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_SILENT".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_WEBHOOK_0_SILENT".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_WEBHOOK_0_TIMEOUT"]
+helpline = "How long to wait for an answer."
+
+["unpackerr<__instance>:UN_CMDHOOK_0_COMMAND"]
+helpline = "A command to run, such as /config/script.sh."
+
+["unpackerr<__instance>:UN_CMDHOOK_0_NAME"]
+helpline = "A name to log instead of the command."
+
+["unpackerr<__instance>:UN_CMDHOOK_0_EVENTS_0"]
+helpline = "When to run it, with the numbers of UN_WEBHOOK_0_EVENTS_0."
+
+["unpackerr<__instance>:UN_CMDHOOK_0_EXCLUDE_0"]
+helpline = "An app to run nothing for, such as readarr; more go in UN_CMDHOOK_0_EXCLUDE_1 and so on."
+
+["unpackerr<__instance>:UN_CMDHOOK_0_GATE"]
+helpline = "Enabled runs the command before a download is extracted; if it exits with 75, the download waits until the next check."
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_GATE".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_GATE".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_CMDHOOK_0_SHELL"]
+helpline = "Enabled runs the command in a shell."
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_SHELL".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_SHELL".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_CMDHOOK_0_SILENT"]
+helpline = "Enabled keeps what the command prints out of the log."
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_SILENT".options]]
+value = "'false'"
+label = "Disabled"
+
+[["unpackerr<__instance>:UN_CMDHOOK_0_SILENT".options]]
+value = "'true'"
+label = "Enabled"
+
+["unpackerr<__instance>:UN_CMDHOOK_0_TIMEOUT"]
+helpline = "How long the command may run."

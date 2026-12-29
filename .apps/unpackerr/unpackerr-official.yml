@@ -1,0 +1,20 @@
+services:
+  unpackerr<__instance>:
+    container_name: ${UNPACKERR<__INSTANCE>__CONTAINER_NAME?}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        # Blank settings are left to the web page: Unpackerr doesn't start with a blank number, or a folder without a path
+        if env | grep -q '^UN_FOLDER_0_PATH=.'; then
+          exec env `env | grep -x 'UN_[^=]*=' | sed 's/^/-u /; s/=//'` /unpackerr
+        fi
+        exec env `env | grep -xE 'UN_[^=]*=|UN_FOLDER_0_.*' | sed 's/^/-u /; s/=.*//'` /unpackerr
+    env_file: .env.app.unpackerr<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${UNPACKERR<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/unpackerr<__instance>:/config

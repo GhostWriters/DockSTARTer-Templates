@@ -1,0 +1,3 @@
+services:
+  unpackerr<__instance>:
+    image: golift/unpackerr:${UNPACKERR<__INSTANCE>__TAG?}
