@@ -17,3 +17,16 @@ and what batteries need charging.
 This application does not have any specific setup instructions documented. If
 you need assistance setting up this application please visit our
 [support page](https://dockstarter.com/basics/support/).
+
+### No More Updates
+
+linuxserver [deprecated their image](https://github.com/linuxserver/docker-grocy)
+in December 2026. `4.8.0` is its last version. They have emptied the `latest` tag
+of other deprecated images, so if you added Grocy before, set the version in
+`.env`:
+
+```bash
+GROCY__TAG='4.8.0'
+```
+
+Grocy itself is still being developed, but its developer doesn't offer an image.

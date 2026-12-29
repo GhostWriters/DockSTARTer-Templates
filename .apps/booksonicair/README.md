@@ -1,4 +1,18 @@
+---
+status: deprecated
+---
 # Booksonic Air
+
+## DEPRECATED
+
+DEPRECATION NOTICE: This image is deprecated as of 2024-12-24. Use [Audiobookshelf](../audiobookshelf/README.md).
+
+The image's `latest` tag is empty, and `2201.1.0` is the last version. If you
+added the app before, set it in `.env`:
+
+```bash
+BOOKSONICAIR__TAG='2201.1.0'
+```
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/booksonicair)
 
