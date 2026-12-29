@@ -1,0 +1,3 @@
+services:
+  sickchill<__instance>:
+    image: sickchill/sickchill:${SICKCHILL<__INSTANCE>__TAG?}
