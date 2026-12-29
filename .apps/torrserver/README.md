@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/torrserver)
 
-| **official** | [![GitHub Stars](https://img.shields.io/github/stars/YouROK/TorrServer?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/YouROK/TorrServer) |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-yourok%2Ftorrserver-607D8B?style=flat-square&logo=github)](https://github.com/YouROK/TorrServer/pkgs/container/torrserver) [![GitHub Stars](https://img.shields.io/github/stars/YouROK/TorrServer?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/YouROK/TorrServer) |
 | ---: | --- |
 
 ## Description

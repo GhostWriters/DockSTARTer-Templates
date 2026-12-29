@@ -1,8 +1,9 @@
 # Cleanuparr
 
-[![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-cleanuparr-607D8B?style=flat-square&logo=github)](https://github.com/Cleanuparr/Cleanuparr/pkgs/container/cleanuparr)
-[![GitHub Stars](https://img.shields.io/github/stars/Cleanuparr/Cleanuparr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/Cleanuparr/Cleanuparr)
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/cleanuparr)
+
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-cleanuparr%2Fcleanuparr-607D8B?style=flat-square&logo=github)](https://github.com/Cleanuparr/Cleanuparr/pkgs/container/cleanuparr) [![GitHub Stars](https://img.shields.io/github/stars/Cleanuparr/Cleanuparr?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/Cleanuparr/Cleanuparr) |
+| ---: | --- |
 
 ## Description
 

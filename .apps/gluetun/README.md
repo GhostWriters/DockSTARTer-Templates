@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/gluetun)
 
-| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/qmcgaw/gluetun?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/qmcgaw/gluetun) [![GitHub Stars](https://img.shields.io/github/stars/qdm12/gluetun?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/qdm12/gluetun) |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-qdm12%2Fgluetun-607D8B?style=flat-square&logo=github)](https://github.com/users/qdm12/packages/container/package/gluetun) [![GitHub Stars](https://img.shields.io/github/stars/passteque/gluetun?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/passteque/gluetun) |
 | ---: | --- |
 
 ## Description
