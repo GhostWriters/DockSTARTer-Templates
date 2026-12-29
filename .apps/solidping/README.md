@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/solidping)
 
-| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-fclairamb%2Fsolidping-607D8B?style=flat-square&logo=github)](https://github.com/fclairamb/solidping/pkgs/container/solidping) [![GitHub Stars](https://img.shields.io/github/stars/fclairamb/solidping?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/fclairamb/solidping) |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-solidping%2Fsolidping-607D8B?style=flat-square&logo=github)](https://github.com/solidping/solidping/pkgs/container/solidping) [![GitHub Stars](https://img.shields.io/github/stars/solidping/solidping?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/solidping/solidping) |
 | ---: | --- |
 
 ## Description

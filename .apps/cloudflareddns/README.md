@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/cloudflareddns)
 
-| **hotio** | [![Docker Pulls](https://img.shields.io/docker/pulls/hotio/cloudflareddns?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/hotio/cloudflareddns) [![GitHub Stars](https://img.shields.io/github/stars/hotio/cloudflareddns?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/cloudflareddns) |
+| **hotio** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-hotio%2Fcloudflareddns-607D8B?style=flat-square&logo=github)](https://github.com/hotio/cloudflareddns/pkgs/container/cloudflareddns) [![GitHub Stars](https://img.shields.io/github/stars/hotio/cloudflareddns?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/hotio/cloudflareddns) |
 | ---: | --- |
 
 ## Description

@@ -2,7 +2,7 @@
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/doplarrrs)
 
-| **official** | [![Docker Pulls](https://img.shields.io/docker/pulls/linuxserver/doplarr_rs?style=flat-square&color=607D8B&label=docker%20pulls&logo=docker)](https://hub.docker.com/r/linuxserver/doplarr_rs) [![GitHub Stars](https://img.shields.io/github/stars/linuxserver/docker-doplarr_rs?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/linuxserver/docker-doplarr_rs) |
+| **official** | [![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-activexray%2Fdoplarr__rs-607D8B?style=flat-square&logo=github)](https://github.com/activexray/doplarr_rs/pkgs/container/doplarr_rs) [![GitHub Stars](https://img.shields.io/github/stars/activexray/doplarr_rs?style=flat-square&color=607D8B&label=github%20stars&logo=github)](https://github.com/activexray/doplarr_rs) |
 | ---: | --- |
 
 ## Description
