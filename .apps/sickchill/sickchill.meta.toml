@@ -4,7 +4,7 @@ helptext = "{{|App|}}SickChill{{[-]}} is an automatic video library manager for 
 website = "https://sickchill.github.io/"
 
 ["SICKCHILL<__INSTANCE>__IMAGE_SOURCE"]
-helpline = "Which image to run: blank for the template's default, official for the developer's own (sickchill/sickchill), lsio for linuxserver's last version, SickChill 2024.3.1, which gets no more updates and ignores SICKCHILL<__INSTANCE>__TAG. Both use the same config folder. Back it up before switching an app that's already set up: an older version can't use all settings of a newer one."
+helpline = "Which image to run: blank for the template's default, official for the developer's own (sickchill/sickchill), lsio for linuxserver's, which gets no more updates and needs a version in SICKCHILL<__INSTANCE>__TAG, such as 2024.3.1. Both use the same config folder. Back it up before switching an app that's already set up: an older version can't use all settings of a newer one."
 
 [["SICKCHILL<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "''"
@@ -19,7 +19,10 @@ help = "Always use the developer's own image (sickchill/sickchill), even if the 
 [["SICKCHILL<__INSTANCE>__IMAGE_SOURCE".options]]
 value = "'lsio'"
 label = "linuxserver"
-help = "Use linuxserver's last version (lscr.io/linuxserver/sickchill:2024.3.1). It gets no more updates."
+help = "Use linuxserver's image (lscr.io/linuxserver/sickchill). It gets no more updates, and needs a version in SICKCHILL<__INSTANCE>__TAG."
+
+["SICKCHILL<__INSTANCE>__TAG"]
+helpline = "Which version to run. latest only works with the official image. linuxserver's image needs a version, such as 2024.3.1, its last one."
 
 ["sickchill<__instance>:TVDB_V4_APIKEY"]
 helpline = "Official image only: your own TheTVDB v4 API key. SickChill also saves it in its settings. Blank uses the one in its settings, or its built-in key."

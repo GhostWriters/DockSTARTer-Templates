@@ -29,13 +29,19 @@ you need assistance setting up this application please visit our
 | `official` | the developer's own [`sickchill/sickchill`](https://github.com/SickChill/SickChill/wiki/Docker) |
 | `lsio` | [linuxserver's](https://docs.linuxserver.io/deprecated_images/docker-sickchill/) `lscr.io/linuxserver/sickchill`, which supports [docker mods](https://dockstarter.com/images/linuxserver/) |
 
-linuxserver deprecated their image in July 2025 and removed its `latest` tag. With
-`lsio`, the app runs the last version they made, SickChill 2024.3.1, and ignores
-`SICKCHILL__TAG`.
+linuxserver deprecated their image in July 2025, and its `latest` tag is empty.
+With `lsio`, set a version as well. Their last one is `2024.3.1`, and
+[earlier ones](https://hub.docker.com/r/linuxserver/sickchill/tags) are still
+available:
 
-The official image has that version too, so `SICKCHILL__TAG='2024.3.1'` stays on
-it with either image. Other tags of linuxserver's, such as `version-2024.3.1`,
-don't exist for the official image: change them to `2024.3.1` or `latest`.
+```bash
+SICKCHILL__IMAGE_SOURCE='lsio'
+SICKCHILL__TAG='2024.3.1'
+```
+
+If `SICKCHILL__TAG` is already set to one of linuxserver's own tags, such as
+`version-2024.3.1`, set `SICKCHILL__IMAGE_SOURCE` to `lsio` to keep it: the
+official image doesn't have those tags. It does have `2024.3.1`.
 
 Both images keep SickChill's files in the same config folder, and both run as
 your user (`PUID`/`PGID`), so its shows and settings carry over from `lsio` to
