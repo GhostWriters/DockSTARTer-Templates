@@ -5,7 +5,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2023-06-02. Use [Gluetun](gluetun.md).
+DEPRECATION NOTICE: This image is deprecated as of 2023-06-02. Use [Gluetun](../gluetun/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/openvpnas)
 

@@ -7,7 +7,7 @@ status: deprecated
 
 DEPRECATION NOTICE: This image is deprecated as of 2026-12-07. binhex has
 [archived it](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md), and it will be removed from the registry on
-2027-03-01. Use [SABnzbd](sabnzbd.md) with hotio's image, which has a built-in WireGuard VPN (see its Choosing an Image section), or with [Gluetun](gluetun.md).
+2027-03-01. Use [SABnzbd](../sabnzbd/README.md) with hotio's image, which has a built-in WireGuard VPN (see its Choosing an Image section), or with [Gluetun](../gluetun/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/sabnzbdvpn)
 
@@ -32,6 +32,6 @@ you need assistance setting up this application please visit our
 ### SABnzbdVPN WebUI Access
 
 If you're attempting to get access to the SABnzbdVPN WebUI remotely outside of
-your home network using [SWAG](https://dockstarter.com/apps/swag/) you must
+your home network using [SWAG](../swag/README.md) you must
 follow the steps outlined in
 [VPN Information](https://dockstarter.com/advanced/vpn-info/).

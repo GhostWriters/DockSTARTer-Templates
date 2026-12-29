@@ -16,7 +16,7 @@ DEPRECATION NOTICE: This image is deprecated as of 2023-09-20.
 
 [CouchPotato](https://couchpota.to/) is an automatic NZB and torrent downloader.
 You can keep a movies `I Want` list and it will search for NZBs/torrents of
-these movies every X hours. Once a movie is found, it will send it to SABnzbd or
+these movies every X hours. Once a movie is found, it will send it to [SABnzbd](../sabnzbd/README.md) or
 download the torrent to a specified directory.
 
 ## Install/Setup

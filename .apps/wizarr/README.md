@@ -7,7 +7,7 @@
 
 ## Description
 
-[Wizarr](https://docs.wizarr.dev/) is an automatic user invitation system for Plex, Jellyfin and Emby. Create a unique link and share it to a user and they will automatically be invited to your media server! They will even be guided to download the client and instructions on how to use your requests software!
+[Wizarr](https://docs.wizarr.dev/) is an automatic user invitation system for [Plex](../plex/README.md), [Jellyfin](../jellyfin/README.md) and [Emby](../emby/README.md). Create a unique link and share it to a user and they will automatically be invited to your media server! They will even be guided to download the client and instructions on how to use your requests software!
 
 ## Install/Setup
 

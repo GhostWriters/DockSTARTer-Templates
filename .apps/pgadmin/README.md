@@ -7,7 +7,7 @@
 
 ## Description
 
-[pgAdmin](https://www.pgadmin.org/) is the most popular and feature rich Open Source administration and development platform for PostgreSQL, the most advanced Open Source database in the world.
+[pgAdmin](https://www.pgadmin.org/) is the most popular and feature rich Open Source administration and development platform for [PostgreSQL](../postgres/README.md), the most advanced Open Source database in the world.
 
 ## Install/Setup
 

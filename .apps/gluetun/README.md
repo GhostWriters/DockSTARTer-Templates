@@ -18,7 +18,7 @@ environment variables for your VPN provider.
 
 ## Example
 
-`.env` value to have Transmission use Gluetun
+`.env` value to have [Transmission](../transmission/README.md) use Gluetun
 
 ```env
 TRANSMISSION__NETWORK_MODE='service:gluetun'

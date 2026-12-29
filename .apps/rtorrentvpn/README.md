@@ -5,7 +5,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2024-02-18. Use [Deluge](deluge.md), [qBittorrent](qbittorrent.md), or [Transmission](transmission.md) with [Gluetun](gluetun.md).
+DEPRECATION NOTICE: This image is deprecated as of 2024-02-18. Use [Deluge](../deluge/README.md), [qBittorrent](../qbittorrent/README.md), or [Transmission](../transmission/README.md) with [Gluetun](../gluetun/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/rtorrentvpn)
 
@@ -34,7 +34,7 @@ you need assistance setting up this application please visit our
 
 If you're attempting to get access to the rTorrentVPN WebUI remotely outside of
 your home network, you are going to have to do this through a reverse proxy
-using [SWAG](https://dockstarter.com/apps/swag/). Full details and steps are
+using [SWAG](../swag/README.md). Full details and steps are
 outlined here [VPN Information](https://dockstarter.com/advanced/vpn-info/).
 
 The sample proxy configuration files found in

@@ -7,9 +7,9 @@
 
 ## Description
 
-[Chaptarr](https://github.com/Chaptarr/chaptarr) is a [Readarr](readarr.md) fork built to accommodate audiobook and eBook libraries in one instance. It helps you organize and maintain a collection of books with rich metadata, including narrator and edition information that many general-purpose media managers struggle to track, or don't try to at all.
+[Chaptarr](https://github.com/Chaptarr/chaptarr) is a [Readarr](../readarr/README.md) fork built to accommodate audiobook and eBook libraries in one instance. It helps you organize and maintain a collection of books with rich metadata, including narrator and edition information that many general-purpose media managers struggle to track, or don't try to at all.
 
-[Chaptarr](https://github.com/Chaptarr/chaptarr/) is an independent project. It is **not affiliated with the Servarr team** or the [Readarr](readarr.md), [Sonarr](sonarr.md), [Radarr](radarr.md), [Lidarr](lidarr.md), or [Prowlarr](prowlarr.md) projects.
+[Chaptarr](https://github.com/Chaptarr/chaptarr/) is an independent project. It is **not affiliated with the Servarr team** or the [Readarr](../readarr/README.md), [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md), [Lidarr](../lidarr/README.md), or [Prowlarr](../prowlarr/README.md) projects.
 
 ## Install/Setup
 

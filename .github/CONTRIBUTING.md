@@ -101,7 +101,7 @@ An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` 
 
 - `<appname>.meta.toml` holds the help texts and the lists of values that DockSTARTer2 shows for the app and its variables. Run `python3 .github/scripts/check_meta_toml.py .apps` to check it
 - `<appname>.migrate` renames variables from earlier versions of a template. Each line has the new name followed by the old names, separated by `|`. When you rename a variable, add a line for it here
-- `README.md` is the app's page on the documentation site. Copy its start from `.apps/.TEMPLATE/README.md`: above `## Description` it has the Compose Templates badge and a table with one row for each image that the app can use. The badges in a row name the image from the `.x86_64.yml` and `.aarch64.yml` files. For an image on `ghcr.io`, use the GitHub Container Registry badge, as in `.apps/homeio/README.md`. Run `python3 .github/scripts/check_readme_images.py .apps` to check it
+- `README.md` is the app's page on the documentation site. Copy its start from `.apps/.TEMPLATE/README.md`: above `## Description` it has the Compose Templates badge and a table with one row for each image that the app can use. The badges in a row name the image from the `.x86_64.yml` and `.aarch64.yml` files. For an image on `ghcr.io`, use the GitHub Container Registry badge, as in `.apps/homeio/README.md`. Run `python3 .github/scripts/check_readme_images.py .apps` to check it. When you mention another app that we have a template for, link its first mention to that app's page, such as `[Sonarr](../sonarr/README.md)`; the documentation site and DockSTARTer2 change these links so that they work there too
 
 ## Markdown files
 

@@ -8,7 +8,7 @@
 ## Description
 
 [The Portainer Agent](https://github.com/portainer/agent) allows the Docker host
-to be managed by an instance of Portainer running on another machine.
+to be managed by an instance of [Portainer](../portainer/README.md) running on another machine.
 
 ## Install/Setup
 

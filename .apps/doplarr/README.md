@@ -5,7 +5,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2026-06-23 and replaced with [DoplarrRS](doplarrrs.md)
+DEPRECATION NOTICE: This image is deprecated as of 2026-06-23 and replaced with [DoplarrRS](../doplarrrs/README.md)
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/doplarr)
 
@@ -18,4 +18,4 @@ DEPRECATION NOTICE: This image is deprecated as of 2026-06-23 and replaced with 
 
 ## Install/Setup
 
-Full [configuration instructions](https://activexray.github.io/Doplarr/#/configuration) are available on the Doplarr website. The Discord instructions are required. From there, either set the Sonarr/Radarr variables or the Overseerr variables.
+Full [configuration instructions](https://activexray.github.io/Doplarr/#/configuration) are available on the Doplarr website. The Discord instructions are required. From there, either set the [Sonarr](../sonarr/README.md)/[Radarr](../radarr/README.md) variables or the [Overseerr](../overseerr/README.md) variables.

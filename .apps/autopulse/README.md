@@ -8,8 +8,8 @@
 ## Description
 
 [autopulse](https://autopulse.dancodes.online/) is a web server that receives
-notifications from media organizers like Sonarr/Radarr/Lidarr/etc and updates
-the items in media servers like Plex/Jellyfin/Emby/etc. It is designed to be
+notifications from media organizers like [Sonarr](../sonarr/README.md)/[Radarr](../radarr/README.md)/[Lidarr](../lidarr/README.md)/etc and updates
+the items in media servers like [Plex](../plex/README.md)/[Jellyfin](../jellyfin/README.md)/[Emby](../emby/README.md)/etc. It is designed to be
 efficient, only updating the items that have changed, reducing the load on
 media servers.
 

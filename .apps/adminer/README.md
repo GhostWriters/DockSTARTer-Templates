@@ -8,7 +8,7 @@
 ## Description
 
 [Adminer](https://www.adminer.org/) (formerly phpMinAdmin) is a full-featured database management tool written in PHP.
-Adminer is available for MySQL, MariaDB, PostgreSQL, SQLite, MS SQL, Oracle, Elasticsearch, MongoDB and others via plugin.
+Adminer is available for MySQL, [MariaDB](../mariadb/README.md), [PostgreSQL](../postgres/README.md), SQLite, MS SQL, Oracle, Elasticsearch, MongoDB and others via plugin.
 
 ## Install/Setup
 

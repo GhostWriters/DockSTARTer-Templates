@@ -7,7 +7,7 @@
 
 ## Description
 
-[Octo](https://github.com/winters27/octo) turns Navidrome into a self-hosted music service — search beyond your library, stream anything instantly, and keep what you love, powered by `octo-yt-dlp-shim`, `slskd`, and `octo-sonic`.
+[Octo](https://github.com/winters27/octo) turns [Navidrome](../navidrome/README.md) into a self-hosted music service — search beyond your library, stream anything instantly, and keep what you love, powered by `octo-yt-dlp-shim`, `slskd`, and `octo-sonic`.
 
 ## Install/Setup
 

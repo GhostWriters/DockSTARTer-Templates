@@ -7,7 +7,7 @@
 
 ## Description
 
-[Vane](https://github.com/ItzCrazyKns/Vane) (formerly Perplexica) is a privacy-focused AI answering engine and open-source alternative to Perplexity. It searches the web via SearXNG and uses local (Ollama) or cloud LLMs to provide cited answers.
+[Vane](https://github.com/ItzCrazyKns/Vane) (formerly Perplexica) is a privacy-focused AI answering engine and open-source alternative to Perplexity. It searches the web via [SearXNG](../searxng/README.md) and uses local (Ollama) or cloud LLMs to provide cited answers.
 
 ## Install/Setup
 
