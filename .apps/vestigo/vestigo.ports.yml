@@ -1,0 +1,4 @@
+services:
+  vestigo<__instance>:
+    ports:
+      - ${VESTIGO<__INSTANCE>__PORT_7720?}:7720

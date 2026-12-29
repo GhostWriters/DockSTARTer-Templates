@@ -1,0 +1,3 @@
+services:
+  vestigo<__instance>:
+    hostname: ${VESTIGO<__INSTANCE>__HOSTNAME?}

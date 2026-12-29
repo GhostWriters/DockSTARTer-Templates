@@ -1,0 +1,13 @@
+[app]
+description = "Game tracker for Steam, Xbox, PlayStation, Nintendo and more"
+helptext = "{{|App|}}Vestigo{{[-]}} keeps your play time, sessions and achievements from every platform in one place."
+website = "https://github.com/cmgfender/playtracker"
+
+["vestigo<__instance>:VESTIGO_PASSWORD"]
+helpline = "Password for the web page and the API. Leave blank to set one later in Vestigo's settings."
+
+["vestigo<__instance>:VESTIGO_SECURE_COOKIE"]
+helpline = "Set to true when Vestigo is reached over HTTPS."
+
+["vestigo<__instance>:VESTIGO_TRUST_PROXY"]
+helpline = "Set to true only when Vestigo is behind a reverse proxy."
