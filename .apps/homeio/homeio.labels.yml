@@ -1,0 +1,6 @@
+services:
+  homeio<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Web desktop for a self-hosted home server"
+      com.dockstarter.appinfo.nicename: "Homeio<__Instance>"

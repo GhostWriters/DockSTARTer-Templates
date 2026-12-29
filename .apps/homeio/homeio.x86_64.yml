@@ -1,0 +1,5 @@
+services:
+  homeio<__instance>:
+    image: ghcr.io/doctor-io/homeio:${HOMEIO<__INSTANCE>__TAG?}
+  homeio<__instance>-postgres:
+    image: docker.io/library/postgres:${HOMEIO<__INSTANCE>___POSTGRES__TAG?}
