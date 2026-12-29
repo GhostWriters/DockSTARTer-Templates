@@ -3,11 +3,174 @@ description = "Game tracker for Steam, Xbox, PlayStation, Nintendo and more"
 helptext = "{{|App|}}Vestigo{{[-]}} keeps your play time, sessions and achievements from every platform in one place."
 website = "https://github.com/cmgfender/playtracker"
 
+["vestigo<__instance>:LOG_FORMAT"]
+helpline = "How the log is written."
+
+[["vestigo<__instance>:LOG_FORMAT".options]]
+value = "'text'"
+label = "Text"
+help = "For reading it yourself."
+
+[["vestigo<__instance>:LOG_FORMAT".options]]
+value = "'json'"
+label = "JSON"
+help = "For a log collector such as Loki."
+
+["vestigo<__instance>:LOG_LEVEL"]
+helpline = "How much Vestigo writes to its log."
+
+[["vestigo<__instance>:LOG_LEVEL".options]]
+value = "'debug'"
+label = "Debug"
+help = "Everything, for finding a problem."
+
+[["vestigo<__instance>:LOG_LEVEL".options]]
+value = "'info'"
+label = "Info"
+help = "The normal amount."
+
+[["vestigo<__instance>:LOG_LEVEL".options]]
+value = "'warn'"
+label = "Warnings"
+help = "Only warnings and errors."
+
+[["vestigo<__instance>:LOG_LEVEL".options]]
+value = "'error'"
+label = "Errors"
+help = "Only errors."
+
+["vestigo<__instance>:LOG_REQUESTS"]
+helpline = "Whether every API request is logged."
+
+[["vestigo<__instance>:LOG_REQUESTS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Logs only requests that take longer than 3 seconds."
+
+[["vestigo<__instance>:LOG_REQUESTS".options]]
+value = "'true'"
+label = "Enabled"
+
+["vestigo<__instance>:VESTIGO_ALLOWED_HOSTS"]
+helpline = "Domain names that Vestigo may be opened by while it has no password, separated by commas."
+helptext = "Without a password, Vestigo answers only to IP addresses and local names, so that a website you visit cannot reach it. Use vestigo.example.com for one name, .example.com for a domain and everything under it, or * for any name. It has no effect once a password is set."
+
+["vestigo<__instance>:VESTIGO_BACKUP_DIR"]
+helpline = "Folder in the container for the automatic backups. Leave blank for the backups folder in the config folder."
+helptext = "Vestigo makes a backup every night. A folder on your storage drive, such as /storage/backups/vestigo, keeps them on another disk than the library. The backups hold the sign-ins to your gaming accounts."
+
+["vestigo<__instance>:VESTIGO_CAPTURES_DIR"]
+helpline = "Folder in the container with your screenshots and clips, such as /storage/captures."
+helptext = "Everyone who can open the library can see what is in this folder, so use one that holds nothing else. Leave it blank to turn off the server folder on the Captures page."
+
+["vestigo<__instance>:VESTIGO_CORS_ORIGIN"]
+helpline = "Address of another website that may use the API from a browser, such as https://dashboard.example.com."
+
+["vestigo<__instance>:VESTIGO_IGDB_CLIENT_ID"]
+helpline = "Client ID of your Twitch app, for game details from IGDB. Leave blank to enter it in the settings."
+helptext = "IGDB adds genres, developers, release dates, ratings and typical times to beat. Create a free app at https://dev.twitch.tv/console/apps to get the client ID and its secret, and enter both in the same place."
+
+["vestigo<__instance>:VESTIGO_IGDB_CLIENT_SECRET"]
+helpline = "Client secret of the same Twitch app. Leave blank to enter it in the settings."
+
+["vestigo<__instance>:VESTIGO_KEEP_ANSWERS"]
+helpline = "Whether pages that take long to work out are saved."
+helptext = "With a big library, this makes the first page after a restart quick. They are saved in a file beside the library."
+
+[["vestigo<__instance>:VESTIGO_KEEP_ANSWERS".options]]
+value = "'true'"
+label = "Enabled"
+
+[["vestigo<__instance>:VESTIGO_KEEP_ANSWERS".options]]
+value = "'false'"
+label = "Disabled"
+
+["vestigo<__instance>:VESTIGO_LOG_FILE"]
+helpline = "File in the container that the log is also written to, such as /data/vestigo.log."
+helptext = "A new file is started at 5 MB, and one old file is kept. Leave it blank to write no file."
+
+["vestigo<__instance>:VESTIGO_MDNS"]
+helpline = "Whether Vestigo announces itself on your network, so the iPhone app finds it."
+helptext = "This only works when Vestigo's network mode is 'host'. Otherwise the app looks for Vestigo on port 7720."
+
+[["vestigo<__instance>:VESTIGO_MDNS".options]]
+value = "'true'"
+label = "Enabled"
+
+[["vestigo<__instance>:VESTIGO_MDNS".options]]
+value = "'false'"
+label = "Disabled"
+
+["vestigo<__instance>:VESTIGO_MEMORY_MB"]
+helpline = "How much memory Vestigo should plan for, in MB. Leave blank to measure it."
+helptext = "Set it when other programs need most of the memory. 96 is enough for a few hundred games and 160 for 5000."
+
 ["vestigo<__instance>:VESTIGO_PASSWORD"]
-helpline = "Password for the web page and the API. Leave blank to set one later in Vestigo's settings."
+helpline = "Password for the web page and the API. Leave blank to set one in the settings."
+helptext = "Until there is a password, anyone on your network can open and change your library. A password set here cannot be changed in the settings."
+
+["vestigo<__instance>:VESTIGO_PORT_FALLBACK"]
+helpline = "Whether Vestigo uses the next free port if 7720 is taken."
+helptext = "The port can only be taken when Vestigo's network mode is 'host'."
+
+[["vestigo<__instance>:VESTIGO_PORT_FALLBACK".options]]
+value = "'true'"
+label = "Enabled"
+
+[["vestigo<__instance>:VESTIGO_PORT_FALLBACK".options]]
+value = "'false'"
+label = "Disabled"
 
 ["vestigo<__instance>:VESTIGO_SECURE_COOKIE"]
-helpline = "Set to true when Vestigo is reached over HTTPS."
+helpline = "Whether you open Vestigo over HTTPS."
+
+[["vestigo<__instance>:VESTIGO_SECURE_COOKIE".options]]
+value = "'false'"
+label = "Disabled"
+help = "For http, such as an IP address on your own network."
+
+[["vestigo<__instance>:VESTIGO_SECURE_COOKIE".options]]
+value = "'true'"
+label = "Enabled"
+help = "For https, such as behind a reverse proxy."
 
 ["vestigo<__instance>:VESTIGO_TRUST_PROXY"]
-helpline = "Set to true only when Vestigo is behind a reverse proxy."
+helpline = "Whether Vestigo is behind a reverse proxy."
+helptext = "After five wrong passwords a visitor has to wait. Behind a reverse proxy, everyone has to wait unless this is enabled."
+
+[["vestigo<__instance>:VESTIGO_TRUST_PROXY".options]]
+value = "'false'"
+label = "Disabled"
+help = "For direct access. Without a proxy, enabling it would let visitors get around the wait."
+
+[["vestigo<__instance>:VESTIGO_TRUST_PROXY".options]]
+value = "'true'"
+label = "Enabled"
+help = "Counts wrong passwords for each visitor, by the address the proxy reports."
+
+["vestigo<__instance>:VESTIGO_UMASK"]
+helpline = "Who else can read Vestigo's files."
+helptext = "The library, its backups and the log hold the sign-ins to your gaming accounts, so Vestigo uses this instead of the global UMASK."
+
+[["vestigo<__instance>:VESTIGO_UMASK".options]]
+value = "'077'"
+label = "077"
+help = "Nobody else."
+
+[["vestigo<__instance>:VESTIGO_UMASK".options]]
+value = "'027'"
+label = "027"
+help = "The group too, for example to copy backups from a share."
+
+["vestigo<__instance>:VESTIGO_UPGRADE_WITHOUT_BACKUP"]
+helpline = "Whether an update may change the library if the copy it saves first fails."
+
+[["vestigo<__instance>:VESTIGO_UPGRADE_WITHOUT_BACKUP".options]]
+value = "''"
+label = "Disabled"
+help = "The update stops and the log says why."
+
+[["vestigo<__instance>:VESTIGO_UPGRADE_WITHOUT_BACKUP".options]]
+value = "'1'"
+label = "Enabled"
+help = "Turn it off again after the update."
