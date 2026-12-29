@@ -1,0 +1,6 @@
+services:
+  vestigo<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Game tracker for Steam, Xbox, PlayStation, Nintendo and more"
+      com.dockstarter.appinfo.nicename: "Vestigo<__Instance>"

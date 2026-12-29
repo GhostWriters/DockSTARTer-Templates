@@ -1,0 +1,3 @@
+services:
+  vestigo<__instance>:
+    image: ghcr.io/cmgfender/vestigo:${VESTIGO<__INSTANCE>__TAG?}
