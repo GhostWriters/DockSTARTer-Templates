@@ -1,0 +1,4 @@
+services:
+  bazarrplus<__instance>:
+    ports:
+      - ${BAZARRPLUS<__INSTANCE>__PORT_6767?}:6767

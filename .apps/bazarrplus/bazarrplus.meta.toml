@@ -1,0 +1,84 @@
+[app]
+description = "Subtitles for movies, TV and sports, with or without Sonarr and Radarr"
+helptext = "{{|App|}}Bazarr+{{[-]}} is a fork of {{|App|}}Bazarr{{[-]}} that also works without a library. It finds, downloads, syncs and translates subtitles for movies, TV and sports."
+website = "https://lavx.github.io/bazarr/"
+
+["bazarrplus<__instance>:AI_HARNESS_TOKEN"]
+helpline = "Token for the AI Harness container at AI_HARNESS_URL."
+helptext = "Only used if no token is set in Bazarr+ itself."
+
+["bazarrplus<__instance>:AI_HARNESS_URL"]
+helpline = "Address of an AI Harness container, for translating with Claude Code, Codex CLI or OpenCode."
+helptext = "Only used if no address is set in Bazarr+ itself. Bazarr+ can translate without it, for example with OpenRouter, Gemini or Google Translate."
+
+["bazarrplus<__instance>:BAZARR_ALLOWED_HOSTS"]
+helpline = "Domain names that Bazarr+ may be opened by while it has no login, separated by commas."
+helptext = "For example bazarr.example.com. IP addresses and local names such as server.lan always work, and so do the names set in Bazarr+ itself. With a login, every name works."
+
+["bazarrplus<__instance>:BAZARR_MANAGED_CONTAINERS"]
+helpline = "Lets the Plugin Hub run FlareSolverr, AI Harness and Whisper GPU containers by itself."
+helptext = "It also needs access to Docker, which the template doesn't give it. The app's README describes how to add that."
+
+[["bazarrplus<__instance>:BAZARR_MANAGED_CONTAINERS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Run those containers yourself, if you need them (recommended)."
+
+[["bazarrplus<__instance>:BAZARR_MANAGED_CONTAINERS".options]]
+value = "'true'"
+label = "Enabled"
+help = "Bazarr+ starts and stops them. Its access to Docker gives it full control of your system."
+
+["bazarrplus<__instance>:BAZARR_PLUGIN_HUB_CATALOG_URL"]
+helpline = "A fork's plugin catalog to use instead of the official one. Leave blank for the official one."
+helptext = "The address of a catalog.json file on GitHub. Its plugins are trusted and its signature isn't checked."
+
+["bazarrplus<__instance>:BAZARR_PROVIDER_HUB_CATALOG_URL"]
+helpline = "A fork's catalog of subtitle providers to use instead of the official one. Leave blank for the official one."
+helptext = "The address of a catalog.json file on GitHub. Its providers are trusted and its signature isn't checked."
+
+["bazarrplus<__instance>:DOCKER_HOST"]
+helpline = "Address of a Docker socket proxy, such as tcp://socketproxy:2375."
+helptext = "Only used with BAZARR_MANAGED_CONTAINERS. If it's blank, Bazarr+ uses /var/run/docker.sock if you mount it."
+
+["bazarrplus<__instance>:FLARESOLVERR_URL"]
+helpline = "Address of FlareSolverr, such as http://flaresolverr:8191/v1."
+helptext = "For subtitle providers behind Cloudflare. Only used if no address is set in Bazarr+ itself."
+
+["bazarrplus<__instance>:POSTGRES_DATABASE"]
+helpline = "Name of the PostgreSQL database."
+helptext = "This replaces the setting in Bazarr+'s config.yaml, even if it's blank."
+
+["bazarrplus<__instance>:POSTGRES_ENABLED"]
+helpline = "Which kind of database Bazarr+ uses."
+helptext = "This replaces the setting in Bazarr+'s config.yaml. Bazarr+ doesn't move your data from one to the other."
+
+[["bazarrplus<__instance>:POSTGRES_ENABLED".options]]
+value = "'false'"
+label = "SQLite"
+help = "A file in the config folder."
+
+[["bazarrplus<__instance>:POSTGRES_ENABLED".options]]
+value = "'true'"
+label = "PostgreSQL"
+help = "A PostgreSQL server, set with the other POSTGRES variables."
+
+["bazarrplus<__instance>:POSTGRES_HOST"]
+helpline = "Address of the PostgreSQL server."
+helptext = "This replaces the setting in Bazarr+'s config.yaml, even if it's blank."
+
+["bazarrplus<__instance>:POSTGRES_PASSWORD"]
+helpline = "Password for the PostgreSQL server."
+helptext = "This replaces the setting in Bazarr+'s config.yaml, even if it's blank."
+
+["bazarrplus<__instance>:POSTGRES_PORT"]
+helpline = "Port of the PostgreSQL server."
+helptext = "This replaces the setting in Bazarr+'s config.yaml, even if it's blank."
+
+["bazarrplus<__instance>:POSTGRES_URL"]
+helpline = "The PostgreSQL settings in one, as postgresql://<user>:<password>@<host>:<port>/<database>."
+helptext = "The other POSTGRES variables come first."
+
+["bazarrplus<__instance>:POSTGRES_USERNAME"]
+helpline = "User name for the PostgreSQL server."
+helptext = "This replaces the setting in Bazarr+'s config.yaml, even if it's blank."

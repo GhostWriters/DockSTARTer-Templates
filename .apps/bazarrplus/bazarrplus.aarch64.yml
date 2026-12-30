@@ -1,0 +1,3 @@
+services:
+  bazarrplus<__instance>:
+    image: ghcr.io/lavx/bazarr:${BAZARRPLUS<__INSTANCE>__TAG?}

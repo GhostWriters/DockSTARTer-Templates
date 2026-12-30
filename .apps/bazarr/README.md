@@ -10,6 +10,8 @@
 
 [Bazarr](https://www.bazarr.media/) is a companion application to [Sonarr](../sonarr/README.md) and [Radarr](../radarr/README.md). It can manage and download subtitles based on your requirements. You define your preferences by TV show or movie and Bazarr takes care of everything for you.
 
+[Bazarr+](../bazarrplus/README.md), an independent fork that also translates subtitles, is an app of its own.
+
 ## Install/Setup
 
 By default, the DockSTARTer configuration of Bazarr will map to the following volumes:
