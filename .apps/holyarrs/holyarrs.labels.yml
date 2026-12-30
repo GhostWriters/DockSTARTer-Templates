@@ -1,0 +1,6 @@
+services:
+  holyarrs<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "All-in-one manager for shows, movies, music, requests and subtitles"
+      com.dockstarter.appinfo.nicename: "HolyArrs<__Instance>"

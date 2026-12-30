@@ -1,0 +1,13 @@
+services:
+  holyarrs<__instance>:
+    container_name: ${HOLYARRS<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.holyarrs<__instance>
+    environment:
+      - PGID=${PGID?}
+      - PUID=${PUID?}
+      - TZ=${TZ?}
+      - UMASK=${UMASK?}
+    restart: ${HOLYARRS<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/holyarrs<__instance>:/config

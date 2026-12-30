@@ -1,0 +1,3 @@
+services:
+  holyarrs<__instance>:
+    image: holyarrs/holyarrs:${HOLYARRS<__INSTANCE>__TAG?}

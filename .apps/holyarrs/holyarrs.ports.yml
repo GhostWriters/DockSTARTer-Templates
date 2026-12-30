@@ -1,0 +1,4 @@
+services:
+  holyarrs<__instance>:
+    ports:
+      - ${HOLYARRS<__INSTANCE>__PORT_6262?}:6262
