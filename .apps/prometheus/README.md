@@ -14,7 +14,7 @@ observed to be true.
 
 ## Install/Setup
 
-Prometheus doesn't start until it has a configuration file, `~/.config/appdata/prometheus/etc/prometheus.yml`. This example makes it monitor itself:
+Prometheus is set up in its configuration file, `~/.config/appdata/prometheus/etc/prometheus.yml`. If there's none yet, DockSTARTer creates one that makes Prometheus monitor itself. Older versions of DockSTARTer don't, and Prometheus doesn't start without the file, so create it yourself then:
 
 ```yaml
 scrape_configs:
@@ -23,7 +23,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-See the [Prometheus documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) for everything that it can have.
+See the [Prometheus documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) for everything that it can have. After a change, run `docker restart prometheus`.
 
 ## Common Issues
 

@@ -1,0 +1,8 @@
+# Everything that this file can have:
+# https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+
+# Prometheus monitors itself
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
