@@ -1,0 +1,4 @@
+services:
+  freegamesclaimerremaster<__instance>:
+    ports:
+      - ${FREEGAMESCLAIMERREMASTER<__INSTANCE>__IP_7080?}:${FREEGAMESCLAIMERREMASTER<__INSTANCE>__PORT_7080?}:7080

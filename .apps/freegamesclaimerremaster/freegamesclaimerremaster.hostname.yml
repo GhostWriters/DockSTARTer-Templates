@@ -1,0 +1,3 @@
+services:
+  freegamesclaimerremaster<__instance>:
+    hostname: ${FREEGAMESCLAIMERREMASTER<__INSTANCE>__HOSTNAME?}

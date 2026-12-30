@@ -1,0 +1,7 @@
+services:
+  freegamesclaimerremaster<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Claims free games on Steam, Epic Games, Prime Gaming, GOG and more"
+      com.dockstarter.appinfo.displayname: "Free Games Claimer Remaster"
+      com.dockstarter.appinfo.nicename: "FreeGamesClaimerRemaster<__Instance>"
