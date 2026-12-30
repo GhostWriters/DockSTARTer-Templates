@@ -78,6 +78,9 @@ services:
       - /var/log/journal:/run/log/journal:ro
 ```
 
+If the computer has no `/var/log/journal` folder, it only keeps its journal until
+it restarts. Use `/run/log/journal:/run/log/journal:ro` instead.
+
 Its file in `acquis.d`:
 
 ```yaml

@@ -53,6 +53,7 @@ label = "Run the agent"
 [["crowdsec<__instance>:DISABLE_AGENT".options]]
 value = "'true'"
 label = "Only the local API"
+help = "Don't use it together with DISABLE_LOCAL_API, or nothing runs."
 
 ["crowdsec<__instance>:DISABLE_COLLECTIONS"]
 helpline = "Collections to remove, separated by spaces."
@@ -67,7 +68,7 @@ label = "Run the local API"
 [["crowdsec<__instance>:DISABLE_LOCAL_API".options]]
 value = "'true'"
 label = "Only the agent"
-help = "Also set AGENT_PASSWORD, AGENT_USERNAME and LOCAL_API_URL."
+help = "Also set AGENT_PASSWORD, AGENT_USERNAME and LOCAL_API_URL. Don't use it together with DISABLE_AGENT, or nothing runs."
 
 ["crowdsec<__instance>:DISABLE_ONLINE_API"]
 helpline = "Whether to keep CrowdSec from sharing attacks and getting the community blocklist."
@@ -92,7 +93,7 @@ helpline = "Key from https://app.crowdsec.net/ to add this instance to the Crowd
 helpline = "Tags for this instance in the CrowdSec Console, separated by spaces."
 
 ["crowdsec<__instance>:LOCAL_API_URL"]
-helpline = "Address of the local API to use with DISABLE_LOCAL_API, such as http://192.168.1.10:8080. Leave blank for the one in this container."
+helpline = "Address of the other local API, such as http://192.168.1.10:8080. Needed with DISABLE_LOCAL_API; otherwise leave it blank."
 
 ["crowdsec<__instance>:NO_HUB_UPGRADE"]
 helpline = "Whether to skip updating the installed collections when the container starts."
