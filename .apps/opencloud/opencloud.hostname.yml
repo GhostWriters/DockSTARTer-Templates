@@ -1,0 +1,3 @@
+services:
+  opencloud<__instance>:
+    hostname: ${OPENCLOUD<__INSTANCE>__HOSTNAME?}

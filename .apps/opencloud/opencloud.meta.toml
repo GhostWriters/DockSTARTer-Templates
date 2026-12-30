@@ -1,0 +1,41 @@
+[app]
+description = "File sync, sharing and collaboration platform"
+helptext = "{{|App|}}OpenCloud{{[-]}} stores, syncs and shares your files, with a web interface and apps for desktop and mobile."
+website = "https://opencloud.eu/"
+
+["opencloud<__instance>:IDM_ADMIN_PASSWORD"]
+helpline = "Password of the user admin. Only used on the first start."
+helptext = "Leave it blank to let OpenCloud create one, which is shown in the container's log. Change it later in OpenCloud itself."
+
+["opencloud<__instance>:OC_INSECURE"]
+helpline = "Whether OpenCloud accepts self-signed certificates."
+
+[["opencloud<__instance>:OC_INSECURE".options]]
+value = "'true'"
+label = "Enabled"
+help = "Needed with OpenCloud's own self-signed certificate."
+
+[["opencloud<__instance>:OC_INSECURE".options]]
+value = "'false'"
+label = "Disabled"
+help = "Recommended when OC_URL has a valid certificate."
+
+["opencloud<__instance>:OC_URL"]
+helpline = "The exact address you open in the browser, such as https://192.168.1.10:9200 or https://cloud.example.com."
+helptext = "It has to start with https:// and be reachable from the container too. You can't log in at any other address."
+
+["opencloud<__instance>:PROXY_TLS"]
+helpline = "Whether OpenCloud itself uses HTTPS on port 9200."
+
+[["opencloud<__instance>:PROXY_TLS".options]]
+value = "'true'"
+label = "Enabled"
+help = "For opening OpenCloud without a reverse proxy."
+
+[["opencloud<__instance>:PROXY_TLS".options]]
+value = "'false'"
+label = "Disabled"
+help = "For a reverse proxy that handles HTTPS and connects with http."
+
+["OPENCLOUD<__INSTANCE>__VOLUME_DATADIR"]
+helpline = "Folder for all users' files. It must belong to PUID and PGID, and can grow large."

@@ -1,0 +1,22 @@
+services:
+  opencloud<__instance>:
+    # A blank password would stop the server, so it's unset for "init" to create
+    # one. "init" only works on the first start, and its error is ignored later.
+    command:
+      - -c
+      - |
+        [ -n "$$IDM_ADMIN_PASSWORD" ] || unset IDM_ADMIN_PASSWORD
+        opencloud init || true
+        exec opencloud server
+    container_name: ${OPENCLOUD<__INSTANCE>__CONTAINER_NAME?}
+    entrypoint: /bin/sh
+    env_file: .env.app.opencloud<__instance>
+    environment:
+      - PROXY_HTTP_ADDR=0.0.0.0:9200
+      - TZ=${TZ?}
+    restart: ${OPENCLOUD<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/opencloud<__instance>/config:/etc/opencloud
+      - ${OPENCLOUD<__INSTANCE>__VOLUME_DATADIR?}:/var/lib/opencloud
