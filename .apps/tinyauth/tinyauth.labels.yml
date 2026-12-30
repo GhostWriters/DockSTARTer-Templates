@@ -1,0 +1,6 @@
+services:
+  tinyauth<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Tiny authentication and authorization server for your apps"
+      com.dockstarter.appinfo.nicename: "Tinyauth<__Instance>"
