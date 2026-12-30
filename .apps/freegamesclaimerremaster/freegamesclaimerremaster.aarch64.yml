@@ -1,0 +1,3 @@
+services:
+  freegamesclaimerremaster<__instance>:
+    image: ghcr.io/p-adamiec/free-games-claimer-remaster:${FREEGAMESCLAIMERREMASTER<__INSTANCE>__TAG?}

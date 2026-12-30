@@ -1,0 +1,172 @@
+[app]
+displayname = "Free Games Claimer Remaster"
+description = "Claims free games on Steam, Epic Games, Prime Gaming, GOG and more"
+helptext = "{{|App|}}Free Games Claimer Remaster{{[-]}} signs in to your game stores with its own browser and claims the games they give away, at set intervals or times of day. You can watch the browser and help it sign in from its web page."
+website = "https://github.com/P-Adamiec/Free-Games-Claimer-Remaster"
+
+["FREEGAMESCLAIMERREMASTER<__INSTANCE>__IP_7080"]
+helpline = "IP address that the web page is open on. It shows a browser that is signed in to your stores: set VNC_PASSWORD before you change 127.0.0.1. Blank means every address."
+
+["FREEGAMESCLAIMERREMASTER<__INSTANCE>__PORT_7080"]
+helpline = "Port of the web page that shows the browser (noVNC). If you change it, set VNC_URL too."
+
+["FREEGAMESCLAIMERREMASTER<__INSTANCE>__TAG"]
+helpline = "latest is the stable version, dev the pre-release one."
+
+["freegamesclaimerremaster<__instance>:STORES"]
+helpline = "Stores to run, separated by commas. Blank runs steam, epic, prime, gog, microsoft, ubisoft, aliexpress and legacy."
+helptext = "fab, unity, itchio, fanatical, indiegala and alienware only run if you name them. The list replaces the default one."
+
+["freegamesclaimerremaster<__instance>:EMAIL"]
+helpline = "Email address for every store without one of its own. Steam and Legacy Games don't use it."
+
+["freegamesclaimerremaster<__instance>:PASSWORD"]
+helpline = "Password for every store without one of its own. Legacy Games doesn't use it."
+
+["freegamesclaimerremaster<__instance>:SHOW"]
+helpline = "Whether the browser is shown on the web page."
+
+[["freegamesclaimerremaster<__instance>:SHOW".options]]
+value = "'1'"
+label = "Shown"
+help = "You can watch the browser and sign in yourself."
+
+[["freegamesclaimerremaster<__instance>:SHOW".options]]
+value = "'0'"
+label = "Headless"
+help = "The web page stays empty, so you can't help the bot sign in."
+
+["freegamesclaimerremaster<__instance>:VNC_IP"]
+helpline = "Address of this computer, for the links in notifications."
+
+["freegamesclaimerremaster<__instance>:VNC_LOGIN_TIMEOUT"]
+helpline = "Seconds that the bot waits for you to sign in, enter a code or solve a captcha."
+
+["freegamesclaimerremaster<__instance>:VNC_PASSWORD"]
+helpline = "Password for the web page. Without one, anyone who can open it can use the browser and the stores it is signed in to."
+helptext = "VNC only uses the first 8 characters."
+
+["freegamesclaimerremaster<__instance>:VNC_URL"]
+helpline = "Full address of the web page, for the links in notifications. Replaces VNC_IP and port 7080."
+helptext = "For example https://fgc.example.com behind a reverse proxy, or http://192.168.1.100:7081 with another port."
+
+["freegamesclaimerremaster<__instance>:RUN_ONCE"]
+helpline = "Whether the container stops after one run."
+
+[["freegamesclaimerremaster<__instance>:RUN_ONCE".options]]
+value = "'true'"
+label = "Enabled"
+help = "Claim once, then stop. Also set FREEGAMESCLAIMERREMASTER<__INSTANCE>__RESTART to no."
+
+[["freegamesclaimerremaster<__instance>:RUN_ONCE".options]]
+value = "'false'"
+label = "Disabled"
+help = "Keep running on a schedule."
+
+["freegamesclaimerremaster<__instance>:SCHEDULER_FIXED_TIMES"]
+helpline = "Daily run times in 24-hour format, separated by commas, such as 17:00,21:30."
+
+["freegamesclaimerremaster<__instance>:SCHEDULER_HOURS"]
+helpline = "Hours between runs, as a whole number. 0 turns these runs off."
+helptext = "With 0 and no SCHEDULER_FIXED_TIMES, the bot runs once and stops."
+
+["freegamesclaimerremaster<__instance>:SCHEDULER_TIMEZONE"]
+helpline = "Time zone of SCHEDULER_FIXED_TIMES, such as Europe/Berlin."
+
+["freegamesclaimerremaster<__instance>:DISCORD_WEBHOOK"]
+helpline = "Discord webhook URL for notifications."
+
+["freegamesclaimerremaster<__instance>:NOTIFY"]
+helpline = "Apprise URLs for notifications, separated by commas, such as ntfy://topic."
+
+["freegamesclaimerremaster<__instance>:NOTIFY_SKIP_STORES"]
+helpline = "Stores that send no notifications, separated by commas. They still run."
+
+["freegamesclaimerremaster<__instance>:FAB_ACCEPT_EULA"]
+helpline = "Whether the bot accepts Fab's license and the waiver of the EU right of withdrawal for you."
+
+[["freegamesclaimerremaster<__instance>:FAB_ACCEPT_EULA".options]]
+value = "'true'"
+label = "Enabled"
+help = "Accept them, which claiming needs."
+
+[["freegamesclaimerremaster<__instance>:FAB_ACCEPT_EULA".options]]
+value = "'false'"
+label = "Disabled"
+help = "Stop before them and notify you."
+
+["freegamesclaimerremaster<__instance>:UNITY_ACCEPT_TOS"]
+helpline = "Whether the bot accepts Unity's license and the waiver of the right of withdrawal for you."
+
+[["freegamesclaimerremaster<__instance>:UNITY_ACCEPT_TOS".options]]
+value = "'true'"
+label = "Enabled"
+help = "Accept them, which claiming needs."
+
+[["freegamesclaimerremaster<__instance>:UNITY_ACCEPT_TOS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Stop before them and notify you."
+
+["freegamesclaimerremaster<__instance>:EG_OTP_KEY"]
+helpline = "Authenticator secret of your Epic Games account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:FANATICAL_OTP_KEY"]
+helpline = "Authenticator secret of your Fanatical account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:GOG_OTP_KEY"]
+helpline = "Authenticator secret of your GOG account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:ITCHIO_OTP_KEY"]
+helpline = "Authenticator secret of your Itch.io account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:MS_OTP_KEY"]
+helpline = "Authenticator secret of your Microsoft account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:PG_OTP_KEY"]
+helpline = "Authenticator secret of your Amazon account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:UBI_OTP_KEY"]
+helpline = "Authenticator secret of your Ubisoft account, so the bot can enter the codes itself."
+helptext = "Leave it blank to enter them yourself on the web page."
+
+["freegamesclaimerremaster<__instance>:EG_OTP_CODES"]
+helpline = "Recovery codes of your Epic Games account, separated by commas. The bot uses each one once."
+
+["freegamesclaimerremaster<__instance>:GOG_OTP_CODES"]
+helpline = "Recovery codes of your GOG account, separated by commas. The bot uses each one once."
+
+["freegamesclaimerremaster<__instance>:ITCHIO_OTP_CODES"]
+helpline = "Recovery codes of your Itch.io account, separated by commas. The bot uses each one once."
+
+["freegamesclaimerremaster<__instance>:DRYRUN"]
+helpline = "Whether the bot only reports giveaways."
+
+[["freegamesclaimerremaster<__instance>:DRYRUN".options]]
+value = "'true'"
+label = "Enabled"
+help = "Report them without claiming anything."
+
+[["freegamesclaimerremaster<__instance>:DRYRUN".options]]
+value = "'false'"
+label = "Disabled"
+help = "Claim them."
+
+["freegamesclaimerremaster<__instance>:RESET_DB_GAMES"]
+helpline = "Whether the bot forgets the claims of the last 7 days at every start."
+
+[["freegamesclaimerremaster<__instance>:RESET_DB_GAMES".options]]
+value = "'true'"
+label = "Enabled"
+help = "Forget them, to try those games again. Turn it off after one start."
+
+[["freegamesclaimerremaster<__instance>:RESET_DB_GAMES".options]]
+value = "'false'"
+label = "Disabled"
+help = "Remember every claim."

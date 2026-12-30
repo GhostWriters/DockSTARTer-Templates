@@ -1,0 +1,25 @@
+services:
+  freegamesclaimerremaster<__instance>:
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    cap_drop:
+      - ALL
+    container_name: ${FREEGAMESCLAIMERREMASTER<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.freegamesclaimerremaster<__instance>
+    environment:
+      - PGID=${PGID?}
+      - PUID=${PUID?}
+      - TZ=${TZ?}
+    read_only: true
+    restart: ${FREEGAMESCLAIMERREMASTER<__INSTANCE>__RESTART?}
+    security_opt:
+      - no-new-privileges:true
+    stdin_open: true
+    tmpfs:
+      - /tmp
+    tty: true
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/freegamesclaimerremaster<__instance>:/fgc/data
