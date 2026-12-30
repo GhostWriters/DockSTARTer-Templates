@@ -1,0 +1,3 @@
+services:
+  notifiarr<__instance>:
+    network_mode: ${NOTIFIARR<__INSTANCE>__NETWORK_MODE?}

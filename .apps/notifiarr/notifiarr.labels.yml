@@ -1,0 +1,6 @@
+services:
+  notifiarr<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Client for Notifiarr.com that sends notifications from your media apps and server to Discord"
+      com.dockstarter.appinfo.nicename: "Notifiarr<__Instance>"

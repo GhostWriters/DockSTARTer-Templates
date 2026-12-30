@@ -1,0 +1,3 @@
+services:
+  notifiarr<__instance>:
+    hostname: ${NOTIFIARR<__INSTANCE>__HOSTNAME?}

@@ -1,0 +1,3 @@
+services:
+  notifiarr<__instance>:
+    image: golift/notifiarr:${NOTIFIARR<__INSTANCE>__TAG?}

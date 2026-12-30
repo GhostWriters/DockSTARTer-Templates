@@ -1,0 +1,22 @@
+[app]
+description = "Client for Notifiarr.com that sends notifications from your media apps and server to Discord"
+helptext = "{{|App|}}Notifiarr{{[-]}} is the client for Notifiarr.com. It connects your media apps, such as {{|App|}}Radarr{{[-]}}, {{|App|}}Sonarr{{[-]}} and {{|App|}}Plex{{[-]}}, and your server's health to Discord notifications. It needs an account on notifiarr.com."
+website = "https://notifiarr.com/"
+
+["NOTIFIARR<__INSTANCE>__HOSTNAME"]
+helpline = "The name that notifiarr.com knows this client by. Changing it later makes a second client there."
+
+["NOTIFIARR<__INSTANCE>__PORT_5454"]
+helpline = "The port of the web page, which also receives Plex webhooks."
+
+["NOTIFIARR<__INSTANCE>__TAG"]
+helpline = "The image tag: latest, or cuda to monitor an Nvidia GPU, which needs more set-up (see the app's page)."
+
+["notifiarr<__instance>:DN_API_KEY"]
+helpline = "The Global API key from your profile on notifiarr.com. Leave it out to enter it in the web page; a blank one replaces that."
+
+["notifiarr<__instance>:DN_PLEX_TOKEN"]
+helpline = "The token of your Plex server. Leave it out to enter it in the web page; a blank one replaces that."
+
+["notifiarr<__instance>:DN_PLEX_URL"]
+helpline = "The address of your Plex server, such as http://plex:32400. Leave it out to enter it in the web page; a blank one replaces that."
