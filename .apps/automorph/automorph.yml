@@ -1,0 +1,12 @@
+services:
+  automorph<__instance>:
+    container_name: ${AUTOMORPH<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.automorph<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${AUTOMORPH<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/automorph<__instance>/apps:/automorph/apps
+      - ${DOCKER_VOLUME_CONFIG?}/automorph<__instance>/automorph-data:/automorph/tools/automorph-data
+      - ${DOCKER_VOLUME_CONFIG?}/automorph<__instance>/morphe-data:/automorph/tools/morphe-data

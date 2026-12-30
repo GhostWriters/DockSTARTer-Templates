@@ -1,0 +1,6 @@
+services:
+  automorph<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Patches Android apps automatically and shares them with your devices"
+      com.dockstarter.appinfo.nicename: "AutoMorph<__Instance>"

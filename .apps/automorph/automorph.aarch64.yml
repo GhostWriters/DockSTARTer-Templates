@@ -1,0 +1,3 @@
+services:
+  automorph<__instance>:
+    image: ghcr.io/holjab/automorph:${AUTOMORPH<__INSTANCE>__TAG?}
