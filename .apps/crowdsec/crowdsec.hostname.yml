@@ -1,0 +1,3 @@
+services:
+  crowdsec<__instance>:
+    hostname: ${CROWDSEC<__INSTANCE>__HOSTNAME?}

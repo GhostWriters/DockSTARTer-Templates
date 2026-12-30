@@ -1,0 +1,2 @@
+${DOCKER_VOLUME_CONFIG}/crowdsec<__instance>/config
+${DOCKER_VOLUME_CONFIG}/crowdsec<__instance>/data

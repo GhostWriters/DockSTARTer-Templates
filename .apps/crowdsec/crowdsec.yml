@@ -1,0 +1,12 @@
+services:
+  crowdsec<__instance>:
+    container_name: ${CROWDSEC<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.crowdsec<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${CROWDSEC<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/log:/var/log:ro
+      - ${DOCKER_VOLUME_CONFIG?}/crowdsec<__instance>/config:/etc/crowdsec
+      - ${DOCKER_VOLUME_CONFIG?}/crowdsec<__instance>/data:/var/lib/crowdsec/data

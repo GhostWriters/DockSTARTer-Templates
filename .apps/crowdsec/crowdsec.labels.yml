@@ -1,0 +1,6 @@
+services:
+  crowdsec<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Detects attacks in your logs and shares a community blocklist"
+      com.dockstarter.appinfo.nicename: "CrowdSec<__Instance>"
