@@ -1,0 +1,2 @@
+${DOCKER_VOLUME_CONFIG}/wallabag<__instance>/data
+${DOCKER_VOLUME_CONFIG}/wallabag<__instance>/images

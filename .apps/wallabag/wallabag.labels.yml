@@ -1,0 +1,6 @@
+services:
+  wallabag<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Read-it-later app that saves web pages"
+      com.dockstarter.appinfo.nicename: "Wallabag<__Instance>"

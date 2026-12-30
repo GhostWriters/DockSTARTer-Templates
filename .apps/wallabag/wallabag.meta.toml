@@ -1,0 +1,54 @@
+[app]
+description = "Read-it-later app that saves web pages"
+helptext = "{{|App|}}Wallabag{{[-]}} saves the articles you find on the web, without the clutter, so that you can read them when you have time."
+website = "https://www.wallabag.org/"
+
+["wallabag<__instance>:PHP_MEMORY_LIMIT"]
+helpline = "Memory that one PHP process may use, such as 512M. Leave blank for 256M."
+helptext = "Raise it if a big import fails."
+
+["wallabag<__instance>:SYMFONY__ENV__DOMAIN_NAME"]
+helpline = "Address you open Wallabag at, such as https://wallabag.example.com, without a slash at the end."
+helptext = "Wallabag loads its styles and scripts from this address, so pages look broken if it is wrong."
+
+["wallabag<__instance>:SYMFONY__ENV__FOSUSER_CONFIRMATION"]
+helpline = "Whether new users have to confirm their email address."
+
+[["wallabag<__instance>:SYMFONY__ENV__FOSUSER_CONFIRMATION".options]]
+value = "'true'"
+label = "Enabled"
+help = "Needs a mail server in SYMFONY__ENV__MAILER_DSN."
+
+[["wallabag<__instance>:SYMFONY__ENV__FOSUSER_CONFIRMATION".options]]
+value = "'false'"
+label = "Disabled"
+
+["wallabag<__instance>:SYMFONY__ENV__FOSUSER_REGISTRATION"]
+helpline = "Whether anyone who can open Wallabag may create an account."
+
+[["wallabag<__instance>:SYMFONY__ENV__FOSUSER_REGISTRATION".options]]
+value = "'false'"
+label = "Disabled"
+
+[["wallabag<__instance>:SYMFONY__ENV__FOSUSER_REGISTRATION".options]]
+value = "'true'"
+label = "Enabled"
+
+["wallabag<__instance>:SYMFONY__ENV__FROM_EMAIL"]
+helpline = "Sender of Wallabag's emails."
+
+["wallabag<__instance>:SYMFONY__ENV__LOCALE"]
+helpline = "Default language, such as en, de or fr."
+
+["wallabag<__instance>:SYMFONY__ENV__MAILER_DSN"]
+helpline = "Mail server, such as smtp://user:password@smtp.example.com:587."
+
+["wallabag<__instance>:SYMFONY__ENV__SECRET"]
+helpline = "Random string that protects logins and forms. Leave blank to use one that is publicly known."
+helptext = "Make one with: openssl rand -hex 32"
+
+["wallabag<__instance>:SYMFONY__ENV__SERVER_NAME"]
+helpline = "Name that two-factor authentication apps show."
+
+["wallabag<__instance>:SYMFONY__ENV__TWOFACTOR_SENDER"]
+helpline = "Sender of the emails with two-factor codes."

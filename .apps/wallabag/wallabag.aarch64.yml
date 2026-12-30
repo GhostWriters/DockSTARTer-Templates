@@ -1,0 +1,3 @@
+services:
+  wallabag<__instance>:
+    image: ghcr.io/wallabag/docker:${WALLABAG<__INSTANCE>__TAG?}
