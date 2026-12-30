@@ -1,0 +1,4 @@
+services:
+  qbitmanage<__instance>:
+    ports:
+      - ${QBITMANAGE<__INSTANCE>__IP_8181?}:${QBITMANAGE<__INSTANCE>__PORT_8181?}:8181

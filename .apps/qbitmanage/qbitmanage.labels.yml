@@ -1,0 +1,7 @@
+services:
+  qbitmanage<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Automates tedious qBittorrent tasks: tags, categories, share limits and clean-up"
+      com.dockstarter.appinfo.displayname: "qbit_manage"
+      com.dockstarter.appinfo.nicename: "qBitManage<__Instance>"
