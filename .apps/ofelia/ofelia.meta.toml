@@ -1,0 +1,4 @@
+[app]
+description = "Job scheduler for Docker containers"
+helptext = "{{|App|}}Ofelia{{[-]}} is a modern replacement for cron. It runs commands on a schedule, inside running containers or in new ones."
+website = "https://github.com/mcuadros/ofelia"

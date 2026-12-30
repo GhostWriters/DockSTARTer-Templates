@@ -1,0 +1,3 @@
+services:
+  ofelia<__instance>:
+    hostname: ${OFELIA<__INSTANCE>__HOSTNAME?}

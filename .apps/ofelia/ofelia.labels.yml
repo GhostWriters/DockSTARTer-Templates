@@ -1,0 +1,6 @@
+services:
+  ofelia<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Job scheduler for Docker containers"
+      com.dockstarter.appinfo.nicename: "Ofelia<__Instance>"
