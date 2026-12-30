@@ -1,0 +1,51 @@
+# ${NAME} is the value of a variable in .env.app.doplarrrs. DoplarrRS doesn't start
+# if one is blank, unless its line starts with a "#".
+#
+# Everything that this file can have:
+# https://github.com/activexray/doplarr_rs/blob/main/config.example.toml
+
+discord_token = "${DISCORD__TOKEN}"
+log_level = "${LOG_LEVEL}"
+
+# Seerr. To use Radarr and Sonarr without it, put a "#" in front of these lines,
+# and remove it from the ones below.
+
+[[backends]]
+media = "movie"
+
+[backends.config.Seerr]
+url = "${OVERSEERR__URL}"
+api_key = "${OVERSEERR__API}"
+media_filter = "movie"
+# fallback_user_id = ${OVERSEERR__DEFAULT_ID}
+
+[[backends]]
+media = "series"
+
+[backends.config.Seerr]
+url = "${OVERSEERR__URL}"
+api_key = "${OVERSEERR__API}"
+media_filter = "tv"
+# fallback_user_id = ${OVERSEERR__DEFAULT_ID}
+
+# Radarr
+
+# [[backends]]
+# media = "movie"
+#
+# [backends.config.Radarr]
+# url = "${RADARR__URL}"
+# api_key = "${RADARR__API}"
+# quality_profile = "${RADARR__QUALITY_PROFILE}"
+# rootfolder = "${RADARR__ROOTFOLDER}"
+
+# Sonarr
+
+# [[backends]]
+# media = "series"
+#
+# [backends.config.Sonarr]
+# url = "${SONARR__URL}"
+# api_key = "${SONARR__API}"
+# quality_profile = "${SONARR__QUALITY_PROFILE}"
+# rootfolder = "${SONARR__ROOTFOLDER}"

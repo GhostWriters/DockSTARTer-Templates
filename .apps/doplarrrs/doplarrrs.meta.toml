@@ -1,7 +1,30 @@
 [app]
 description = "An *arr request bot for Discord"
-helptext = "{{|App|}}DoplarrRS{{[-]}} is an *arr Request Bot for Discord"
+helptext = "{{|App|}}DoplarrRS{{[-]}} is an *arr Request Bot for Discord. It can run the developer's own image, linuxserver's, or hotio's, which adds a built-in WireGuard VPN."
 website = "https://github.com/activexray/doplarr_rs"
+
+["DOPLARRRS<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, official for the developer's own (activexray/doplarr_rs), lsio for linuxserver's (supports docker mods), hotio for hotio's (built-in WireGuard VPN). The official image is set up with variables, the other two with config.toml in the config folder."
+
+[["DOPLARRRS<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["DOPLARRRS<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'official'"
+label = "Official"
+help = "Always use the developer's own image (ghcr.io/activexray/doplarr_rs), even if the default changes."
+
+[["DOPLARRRS<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'lsio'"
+label = "linuxserver"
+help = "Use linuxserver's image (lscr.io/linuxserver/doplarr_rs)."
+
+[["DOPLARRRS<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'hotio'"
+label = "hotio"
+help = "Use hotio's image (ghcr.io/hotio/doplarr), with its built-in WireGuard VPN."
 
 ["doplarrrs<__instance>:LOG_LEVEL"]
 helpline = "Logging verbosity level."
@@ -17,6 +40,11 @@ label = "Debug"
 help = "Verbose output for troubleshooting."
 
 [["doplarrrs<__instance>:LOG_LEVEL".options]]
+value = "'trace'"
+label = "Trace"
+help = "Even more output than Debug."
+
+[["doplarrrs<__instance>:LOG_LEVEL".options]]
 value = "'warn'"
 label = "Warn"
 
@@ -27,38 +55,14 @@ label = "Error"
 ["doplarrrs<__instance>:DISCORD__TOKEN"]
 helpline = "Discord bot token from the Discord Developer Portal."
 
-["doplarrrs<__instance>:DISCORD__REQUESTED_MSG_STYLE"]
-helpline = "Style of the Discord request confirmation message."
-
-[["doplarrrs<__instance>:DISCORD__REQUESTED_MSG_STYLE".options]]
-value = "':plain'"
-label = "Plain"
-help = "Simple text message."
-
-[["doplarrrs<__instance>:DISCORD__REQUESTED_MSG_STYLE".options]]
-value = "':embed'"
-label = "Embed"
-help = "Rich embed with poster art."
-
-["doplarrrs<__instance>:DISCORD__MAX_RESULTS"]
-helpline = "Maximum number of search results shown in Discord."
-
-["doplarrrs<__instance>:PARTIAL_SEASONS"]
-helpline = "Allow requesting individual seasons rather than whole series."
-
-[["doplarrrs<__instance>:PARTIAL_SEASONS".options]]
-value = "'true'"
-label = "Enabled"
-
-[["doplarrrs<__instance>:PARTIAL_SEASONS".options]]
-value = "'false'"
-label = "Disabled"
-
 ["doplarrrs<__instance>:OVERSEERR__URL"]
 helpline = "URL of the Seerr instance (e.g. http://seerr:5055)."
 
 ["doplarrrs<__instance>:OVERSEERR__API"]
 helpline = "Seerr API key from Settings → General."
+
+["doplarrrs<__instance>:OVERSEERR__DEFAULT_ID"]
+helpline = "The ID of the Seerr user for requests from Discord users that aren't linked to one. Blank refuses them."
 
 ["doplarrrs<__instance>:RADARR__URL"]
 helpline = "URL of the Radarr instance (e.g. http://radarr:7878)."
@@ -66,8 +70,80 @@ helpline = "URL of the Radarr instance (e.g. http://radarr:7878)."
 ["doplarrrs<__instance>:RADARR__API"]
 helpline = "Radarr API key from Settings → General."
 
+["doplarrrs<__instance>:RADARR__QUALITY_PROFILE"]
+helpline = "lsio and hotio images only, where config.toml has it: the name of the quality profile for movies, as Radarr shows it."
+
+["doplarrrs<__instance>:RADARR__ROOTFOLDER"]
+helpline = "lsio and hotio images only, where config.toml has it: the root folder for movies, as Radarr shows it."
+
 ["doplarrrs<__instance>:SONARR__URL"]
 helpline = "URL of the Sonarr instance (e.g. http://sonarr:8989)."
 
 ["doplarrrs<__instance>:SONARR__API"]
 helpline = "Sonarr API key from Settings → General."
+
+["doplarrrs<__instance>:SONARR__QUALITY_PROFILE"]
+helpline = "lsio and hotio images only, where config.toml has it: the name of the quality profile for series, as Sonarr shows it."
+
+["doplarrrs<__instance>:SONARR__ROOTFOLDER"]
+helpline = "lsio and hotio images only, where config.toml has it: the root folder for series, as Sonarr shows it."
+
+["doplarrrs<__instance>:DOCKER_MODS"]
+helpline = "linuxserver image only: docker mods to install, separated by |."
+
+["doplarrrs<__instance>:VPN_ENABLED"]
+helpline = "hotio image only: 'true' sends all traffic through WireGuard, using /config/wireguard/<VPN_CONF>.conf."
+
+["doplarrrs<__instance>:VPN_CONF"]
+helpline = "hotio image only: the WireGuard config's name in /config/wireguard, without .conf."
+
+["doplarrrs<__instance>:VPN_PROVIDER"]
+helpline = "hotio image only: generic (your own WireGuard config), proton or pia."
+
+["doplarrrs<__instance>:VPN_LAN_NETWORK"]
+helpline = "hotio image only: LAN subnets allowed to reach the container, e.g. 192.168.1.0/24. Never Docker networks. Defaults to GLOBAL_LAN_NETWORK."
+
+["doplarrrs<__instance>:VPN_LAN_LEAK_ENABLED"]
+helpline = "hotio image only, unsafe: 'true' lets all traffic to VPN_LAN_NETWORK bypass the VPN."
+
+["doplarrrs<__instance>:VPN_EXPOSE_PORTS_ON_LAN"]
+helpline = "hotio image only: extra ports to open to the LAN, e.g. 8118/tcp for Privoxy."
+
+["doplarrrs<__instance>:VPN_AUTO_PORT_FORWARD"]
+helpline = "hotio image only: 'true' gets a forwarded port from proton or pia."
+
+["doplarrrs<__instance>:VPN_PORT_REDIRECTS"]
+helpline = "hotio image only: static port redirects, e.g. 3000@3001/tcp."
+
+["doplarrrs<__instance>:VPN_HEALTHCHECK_ENABLED"]
+helpline = "hotio image only: 'true' stops the container when the VPN connectivity check fails."
+
+["doplarrrs<__instance>:VPN_NAMESERVERS"]
+helpline = "hotio image only: DNS servers while the VPN is up, e.g. wg or 1.1.1.1. Blank uses Unbound."
+
+["doplarrrs<__instance>:VPN_INTERFACE_PREFIXES"]
+helpline = "hotio image only: name prefixes of the network interfaces the VPN treats as the LAN. Blank uses eth,enp."
+
+["doplarrrs<__instance>:VPN_PIA_USER"]
+helpline = "hotio image only: PIA username, used with VPN_PROVIDER pia."
+
+["doplarrrs<__instance>:VPN_PIA_PASS"]
+helpline = "hotio image only: PIA password, used with VPN_PROVIDER pia."
+
+["doplarrrs<__instance>:VPN_PIA_PREFERRED_REGION"]
+helpline = "hotio image only: PIA region. Blank picks a random server."
+
+["doplarrrs<__instance>:VPN_PIA_DIP_TOKEN"]
+helpline = "hotio image only: PIA dedicated IP token, if you have one."
+
+["doplarrrs<__instance>:VPN_PIA_PORT_FORWARD_PERSIST"]
+helpline = "hotio image only: PIA port forward persistence, used with VPN_PROVIDER pia (see hotio's docs)."
+
+["doplarrrs<__instance>:PRIVOXY_ENABLED"]
+helpline = "hotio image only: 'true' runs the Privoxy proxy on port 8118."
+
+["doplarrrs<__instance>:UNBOUND_ENABLED"]
+helpline = "hotio image only: 'true' runs the Unbound DNS resolver when the VPN is off."
+
+["doplarrrs<__instance>:UNBOUND_NAMESERVERS"]
+helpline = "hotio image only: upstream DNS servers for Unbound. Blank resolves recursively."

@@ -76,6 +76,7 @@ An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` 
 
 - Each file that differs has one copy per image, named `<file>-<variant>.yml`, such as `radarr.x86_64-hotio.yml`. An empty copy means the image doesn't need that file.
 - The file without a variant in its name must be identical to the default image's copy.
+- Config files (see [Config files](#config-files)) can differ too, in a folder for each image that needs them, named `config-<variant>`. An image without one gets no files.
 - Run `python3 .github/scripts/check_image_variants.py .apps` to check the rules.
 
 ## Variable files
@@ -87,6 +88,22 @@ An app can offer more than one image, chosen with its `<APPNAME>__IMAGE_SOURCE` 
 - Where a port shouldn't be open on every address of the computer by default, or needs a certain one, add a variable with the same number for the address (`<APPNAME><__INSTANCE>__IP_8080='127.0.0.1'`) and use it in `<appname>.ports.yml`: `${<APPNAME><__INSTANCE>__IP_8080?}:${<APPNAME><__INSTANCE>__PORT_8080?}:8080`. Blank means every address. If several ports share an address, let the others refer to the first one's variable. Other ports don't need one
 - Put values in single quotes. Use double quotes when a value refers to another variable, such as `"${GLOBAL_LAN_NETWORK?}"`
 - Give a variable whose use isn't obvious a one-line comment above it
+
+## Config files
+
+If an app doesn't start until it has a certain file in its config folder, put that file in the folder `config` of the template. That folder stands for `${DOCKER_VOLUME_CONFIG}`, and has these folders in it:
+
+| Folder in the template | Folder that the files are copied to |
+| --- | --- |
+| `config/<appname>` | `${DOCKER_VOLUME_CONFIG}/<appname><__instance>` |
+| `config/<appname>-<name>` | `${DOCKER_VOLUME_CONFIG}/<appname><__instance>-<name>`, for an app with more than one container |
+
+So `.apps/prometheus/config/prometheus/etc/prometheus.yml` becomes `~/.config/appdata/prometheus/etc/prometheus.yml`. When DockSTARTer starts the app, it copies each file that isn't there yet, exactly as it is, and never replaces one.
+
+- Only add what the app doesn't start without: no examples, and nothing that the app creates itself
+- Give the files the app's own default settings, and nothing secret. Placeholders and variables aren't filled in, but some apps can read variables in their config files
+- Mount the folder that a file is in, not the file itself: Docker creates a folder in place of a file that doesn't exist
+- Older versions of DockSTARTer don't copy the files, so show what's in them in the app's `README.md`, with the path to create them at
 
 ## Other files
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the image variant files of every app template.
+"""Check the image variant files and config folders of every app template.
 
 A variant of file <name>.yml is <name>-<value>.yml, chosen with the app's
 <APP><__INSTANCE>__IMAGE_SOURCE variable. Versions of DockSTARTer without
@@ -14,10 +14,15 @@ complete variant: the default. The rules:
 4. An arch file (<app>.<arch>.yml) may be missing for a variant: that variant
     isn't available on that arch. Rule 2 applies to each arch the untagged
     files cover.
+5. The folder with config files (config, or config-<value> for a variant) may
+    be missing for a variant: that variant gets no config files. Rules 2 and 3
+    apply to it as they do to a file.
 
-Also: 'default' is not a valid variant name (it means the same as blank),
-variant names are lowercase letters and digits, and an app with variants has
-an IMAGE_SOURCE variable in its .env file.
+Also: a template has no other folders; one with config files has only regular
+files in it, at least one, and each in a folder named <app> or <app>-<name>;
+'default' is not a valid variant name (it means the same as blank), variant
+names are lowercase letters and digits, and an app with variants has an
+IMAGE_SOURCE variable in its .env file.
 """
 
 import re
@@ -27,6 +32,31 @@ from pathlib import Path
 ARCHES = ("x86_64", "aarch64")
 VARIANT_FILE = re.compile(r"^(?P<base>.+)-(?P<value>[^-]+)\.yml$")
 VALID_VALUE = re.compile(r"^[a-z0-9]+$")
+
+
+def config_folders(folder: Path, errors: list[str]) -> dict[str, dict[str, bytes]]:
+    """Return the files in folder's config folders by variant, "" for the untagged one."""
+    app = folder.name
+    own = re.compile(rf"^{re.escape(app)}(-[a-z0-9]+)*/")
+    found: dict[str, dict[str, bytes]] = {}
+    for path in sorted(p for p in folder.iterdir() if p.is_dir()):
+        name, _, value = path.name.partition("-")
+        if name != "config" or path.name.endswith("-"):
+            errors.append(f"{path}: not a folder that templates have (config or config-<variant>)")
+            continue
+        files = {}
+        for file in sorted(path.rglob("*")):
+            if file.is_symlink() or not (file.is_file() or file.is_dir()):
+                errors.append(f"{file}: not a regular file")
+            elif file.is_file():
+                relative = file.relative_to(path).as_posix()
+                files[relative] = file.read_bytes()
+                if not own.match(relative):
+                    errors.append(f"{file}: not in a folder named {app} or {app}-<name>")
+        if not files:
+            errors.append(f"{path}: no files in it")
+        found[value] = files
+    return found
 
 
 def check_app(folder: Path) -> list[str]:
@@ -46,6 +76,10 @@ def check_app(folder: Path) -> list[str]:
             errors.append(f"{path}: variant name '{value}' must be lowercase letters and digits")
             continue
         variants.setdefault(m["base"] + ".yml", {})[value] = path.read_bytes()
+    configs = config_folders(folder, errors)
+    known = {v for copies in variants.values() for v in copies}
+    for value in sorted(configs.keys() - known - {""}):
+        errors.append(f"{folder}/config-{value}: the app has no image variant '{value}'")
     if not variants:
         return errors
 
@@ -78,6 +112,11 @@ def check_app(folder: Path) -> list[str]:
                 matching.add(value)
         if not matching:
             errors.append(f"{untagged}: matches no variant's copy (it must equal the default's)")
+        candidates &= matching
+    if configs:
+        matching = {value for value in values if configs.get(value) == configs.get("")}
+        if not matching:
+            errors.append(f"{folder}/config: matches no variant's copy (it must equal the default's)")
         candidates &= matching
 
     if not errors:
