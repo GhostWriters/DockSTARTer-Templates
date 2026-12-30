@@ -1,0 +1,3 @@
+services:
+  pocketid<__instance>:
+    hostname: ${POCKETID<__INSTANCE>__HOSTNAME?}
