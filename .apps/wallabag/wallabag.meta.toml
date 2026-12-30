@@ -44,8 +44,8 @@ helpline = "Default language, such as en, de or fr."
 helpline = "Mail server, such as smtp://user:password@smtp.example.com:587."
 
 ["wallabag<__instance>:SYMFONY__ENV__SECRET"]
-helpline = "Random string that protects logins and forms. Leave blank to use one that is publicly known."
-helptext = "Make one with: openssl rand -hex 32"
+helpline = "Random string that protects logins and forms. Always set it."
+helptext = "If it is blank, Wallabag uses one that is publicly known. Make one with: openssl rand -hex 32"
 
 ["wallabag<__instance>:SYMFONY__ENV__SERVER_NAME"]
 helpline = "Name that two-factor authentication apps show."

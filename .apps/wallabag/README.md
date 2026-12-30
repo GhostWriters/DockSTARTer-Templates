@@ -19,9 +19,9 @@ Before the first start, set these in `.env.app.wallabag`:
   `http://192.168.1.10:8014` or `https://wallabag.example.com`, without a slash
   at the end. Wallabag loads its styles and scripts from it, so the default only
   works in a browser on the same computer.
-- `SYMFONY__ENV__SECRET`: a random string that protects logins and forms. If it's
-  blank, Wallabag uses one that's publicly known, so don't leave it blank if
-  others can reach Wallabag. This command makes one:
+- `SYMFONY__ENV__SECRET`: a random string that protects logins and forms. Always
+  set it, because Wallabag uses one that's publicly known if it's blank. This
+  command makes one:
 
   ```bash
   openssl rand -hex 32
