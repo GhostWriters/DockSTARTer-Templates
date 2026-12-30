@@ -22,10 +22,10 @@ On linux you can run `tr -dc A-Za-z0-9 </dev/urandom | head -c 32; echo` to gene
 ### Running with PostgreSQL
 
 It is highly recommended to use this application with a [PostgreSQL](../postgres/README.md) database.
-To set it up with Postgres, after installing a postgres server (or enabling the DockSTARTer app) create a database and edit `.env.app.tandoor` to use postgres instead of sqlite.
+To set it up with PostgreSQL, after installing a PostgreSQL server (or enabling the DockSTARTer app) create a database and edit `.env.app.tandoor` to use PostgreSQL instead of SQLite.
 `DATABASE_URL='postgresql://<postgres_user>:<postgres_password>@<postgres_host>:5432/<tandoor_db>'`
 
-Optionally, make tandoor dependent on the postgres container
+Optionally, make Tandoor dependent on the PostgreSQL container
 
 ```yaml
 services:

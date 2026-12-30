@@ -7,7 +7,7 @@
 
 ## Description
 
-[Postgres](https://www.postgresql.org/): The World's Most Advanced Open Source Relational Database
+[PostgreSQL](https://www.postgresql.org/): The World's Most Advanced Open Source Relational Database
 
 ## Install/Setup
 

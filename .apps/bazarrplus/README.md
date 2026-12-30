@@ -38,10 +38,10 @@ first time:
 
 1. Stop Bazarr: `docker stop bazarr`
 1. Copy its folder: `cp -a ~/.config/appdata/bazarr/. ~/.config/appdata/bazarrplus`
-1. In DockSTARTer, disable Bazarr and enable BazarrPlus, then start your apps.
+1. In DockSTARTer, disable Bazarr and enable Bazarr+, then start your apps.
 1. Look at **Subtitle Hub** in Bazarr+: a subtitle provider that Bazarr+ doesn't have, such as Podnapisi, is gone from your list.
 
-To go back, disable BazarrPlus and enable Bazarr again. Its folder is as you left
+To go back, disable Bazarr+ and enable Bazarr again. Its folder is as you left
 it. Both use port 6767 by default, so change `BAZARRPLUS__PORT_6767` if you want
 to run them side by side.
 

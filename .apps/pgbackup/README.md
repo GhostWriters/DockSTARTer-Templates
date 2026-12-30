@@ -11,7 +11,7 @@
 
 ## Install/Setup
 
-Set your Postgres host, username and password in `.env.app.pgbackup` along with a comma separated list of databases you want to back up.
+Set your PostgreSQL host, username and password in `.env.app.pgbackup` along with a comma separated list of databases you want to back up.
 
 By default, backups run daily. Change `SCHEDULE` in `.env.app.pgbackup` to any valid [cron schedule](http://godoc.org/github.com/robfig/cron#hdr-Predefined_schedules) to modify the default.
 
@@ -19,7 +19,7 @@ By default, backups run daily. Change `SCHEDULE` in `.env.app.pgbackup` to any v
 
 For extra security, it is recommended to limit permissions on the backup folder to a privileged user. Modify docker-compose.override.yml as below.
 
-If you are using postgres docker container, add a dependency to the container
+If you are using the PostgreSQL docker container, add a dependency to the container
 
 ```yaml
 services:

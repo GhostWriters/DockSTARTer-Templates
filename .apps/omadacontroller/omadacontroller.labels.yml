@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Docker image based off of Ubuntu:18.04 for TP-Link Omada Controller to control TP-Link Omada EAP Series Wireless Access Points"
+      com.dockstarter.appinfo.displayname: "Omada Controller"
       com.dockstarter.appinfo.nicename: "OmadaController<__Instance>"

@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "A personal finance manager"
+      com.dockstarter.appinfo.displayname: "Firefly III"
       com.dockstarter.appinfo.nicename: "FireflyIII<__Instance>"

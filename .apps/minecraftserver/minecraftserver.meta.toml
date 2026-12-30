@@ -1,4 +1,5 @@
 [app]
+displayname = "Minecraft Server"
 description = "{{|App|}}Minecraft Java Edition Server{{[-]}}"
 helptext = "{{|App|}}Minecraft Server{{[-]}} will automatically download the latest stable version at startup. You can also run/upgrade to any specific version or the latest snapshot."
 website = "https://www.minecraft.net/en-us/download/server"

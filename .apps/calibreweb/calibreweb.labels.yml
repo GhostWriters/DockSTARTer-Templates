@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Web app for browsing, reading and downloading eBooks"
+      com.dockstarter.appinfo.displayname: "Calibre-Web"
       com.dockstarter.appinfo.nicename: "CalibreWeb<__Instance>"

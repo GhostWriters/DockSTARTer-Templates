@@ -1,4 +1,5 @@
 [app]
+displayname = "Minecraft Bedrock Server"
 description = "{{|App|}}Minecraft Bedrock Server{{[-]}}"
 helptext = "{{|App|}}Minecraft Bedrock Server{{[-]}} will automatically download the latest stable version at startup. {{|App|}}Bedrock Dedicated Server{{[-]}} is official server software to host your own server for {{|App|}}Minecraft{{[-]}} (Bedrock)."
 website = "https://www.minecraft.net/en-us/download/server/bedrock"

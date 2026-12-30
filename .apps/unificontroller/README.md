@@ -6,7 +6,7 @@ status: deprecated
 
 ## DEPRECATED
 
-DEPRECATION NOTICE: This image is deprecated as of 2026-03-26 and replaced with [UnifiNetworkApplication](../unifinetworkapplication/README.md).
+DEPRECATION NOTICE: This image is deprecated as of 2026-03-26 and replaced with [UniFi Network Application](../unifinetworkapplication/README.md).
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/unificontroller)
 

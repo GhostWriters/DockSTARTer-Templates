@@ -1,4 +1,5 @@
 [app]
+displayname = "Time Machine"
 description = "Docker image to run {{|App|}}Samba{{[-]}} to provide a compatible {{|App|}}Time Machine{{[-]}} for macOS"
 helptext = "Docker image to run {{|App|}}Samba{{[-]}} to provide a compatible Time Machine for macOS."
 website = "https://github.com/mbentley/docker-timemachine"
