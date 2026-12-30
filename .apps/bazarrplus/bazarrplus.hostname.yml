@@ -1,0 +1,3 @@
+services:
+  bazarrplus<__instance>:
+    hostname: ${BAZARRPLUS<__INSTANCE>__HOSTNAME?}
