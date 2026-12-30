@@ -1,0 +1,3 @@
+services:
+  pocketid<__instance>:
+    network_mode: ${POCKETID<__INSTANCE>__NETWORK_MODE?}

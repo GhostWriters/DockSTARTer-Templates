@@ -1,0 +1,3 @@
+services:
+  pocketid<__instance>:
+    image: ghcr.io/pocket-id/pocket-id:${POCKETID<__INSTANCE>__TAG?}

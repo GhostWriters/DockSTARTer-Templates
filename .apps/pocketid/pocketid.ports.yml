@@ -1,0 +1,4 @@
+services:
+  pocketid<__instance>:
+    ports:
+      - ${POCKETID<__INSTANCE>__PORT_1411?}:1411

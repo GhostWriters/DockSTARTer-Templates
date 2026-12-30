@@ -1,0 +1,12 @@
+services:
+  pocketid<__instance>:
+    container_name: ${POCKETID<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.pocketid<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${POCKETID<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/pocketid<__instance>/cache:/app/cache
+      - ${DOCKER_VOLUME_CONFIG?}/pocketid<__instance>/data:/app/data

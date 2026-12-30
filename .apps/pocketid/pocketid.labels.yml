@@ -1,0 +1,7 @@
+services:
+  pocketid<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "OpenID Connect provider that signs users in to your apps with passkeys"
+      com.dockstarter.appinfo.displayname: "Pocket ID"
+      com.dockstarter.appinfo.nicename: "PocketID<__Instance>"

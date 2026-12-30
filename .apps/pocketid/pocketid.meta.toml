@@ -1,0 +1,28 @@
+[app]
+displayname = "Pocket ID"
+description = "OpenID Connect provider that signs users in to your apps with passkeys"
+helptext = "{{|App|}}Pocket ID{{[-]}} is a self-hosted OpenID Connect and OAuth 2.0 provider that lets users sign in to your apps with passkeys instead of passwords."
+website = "https://pocket-id.org/"
+
+["pocketid<__instance>:APP_URL"]
+helpline = "Public HTTPS address of Pocket ID without a path, such as https://id.example.com."
+helptext = "Passkeys belong to the host name in this address, so set the final one before you add any."
+
+["pocketid<__instance>:ENCRYPTION_KEY"]
+helpline = "Required, at least 16 characters. Generate one with `openssl rand -base64 32`."
+helptext = "It protects the signing keys and the saved secrets. Keep a copy: the data can't be read without it."
+
+["pocketid<__instance>:MAXMIND_LICENSE_KEY"]
+helpline = "MaxMind license key to show the location of sign-ins. Leave blank to show none."
+
+["pocketid<__instance>:TRUST_PROXY"]
+helpline = "Addresses or ranges of your reverse proxy, separated by commas, such as 172.18.0.0/16."
+helptext = "Pocket ID then sees the real address of your visitors. Don't use true: it trusts every address, so anyone who can reach the port can fake theirs."
+
+[["pocketid<__instance>:TRUST_PROXY".options]]
+value = "'false'"
+label = "Disabled"
+help = "Trusts no proxy."
+
+["POCKETID<__INSTANCE>__TAG"]
+helpline = "Image tag. The tag v3 gets every v3 release, but never the next major version."
