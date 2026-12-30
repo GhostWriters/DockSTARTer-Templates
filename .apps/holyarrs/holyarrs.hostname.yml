@@ -1,0 +1,3 @@
+services:
+  holyarrs<__instance>:
+    hostname: ${HOLYARRS<__INSTANCE>__HOSTNAME?}

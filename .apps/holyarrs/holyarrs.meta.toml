@@ -1,0 +1,16 @@
+[app]
+description = "All-in-one manager for shows, movies, music, requests and subtitles"
+helptext = "{{|App|}}HolyArrs{{[-]}} is one app for shows, movies and music. It takes requests, searches your indexers, sends releases to your downloader, and files them in your library with subtitles."
+website = "https://holyarrs.com/"
+
+["holyarrs<__instance>:HOLYARRS_ALLOWED_HOSTS"]
+helpline = "Extra host names used to reach HolyArrs, comma separated. IP addresses and localhost always work."
+
+["holyarrs<__instance>:HOLYARRS_SAVE_PATH"]
+helpline = "The downloader's save folder, as the downloader sees it. It is sent with every download. Leave blank to use the downloader's own setting."
+
+["holyarrs<__instance>:HOLYARRS_TRUSTED_PROXIES"]
+helpline = "Address or network of your reverse proxy, comma separated. Needed for real client addresses. Leave blank without a proxy."
+
+["holyarrs<__instance>:HOLYARRS_URL_BASE"]
+helpline = "Path to serve HolyArrs under behind a reverse proxy, such as /holyarrs. Leave blank to serve it at the root."
