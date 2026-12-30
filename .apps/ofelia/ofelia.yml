@@ -1,0 +1,11 @@
+services:
+  ofelia<__instance>:
+    container_name: ${OFELIA<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.ofelia<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${OFELIA<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/ofelia<__instance>:/etc/ofelia
+      - ${OFELIA<__INSTANCE>__VOLUME_DOCKER_SOCKET?}:/var/run/docker.sock:ro

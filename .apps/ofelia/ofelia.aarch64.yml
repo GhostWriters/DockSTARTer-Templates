@@ -1,0 +1,3 @@
+services:
+  ofelia<__instance>:
+    image: mcuadros/ofelia:${OFELIA<__INSTANCE>__TAG?}
