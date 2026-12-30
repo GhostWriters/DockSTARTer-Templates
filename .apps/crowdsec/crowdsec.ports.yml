@@ -1,0 +1,5 @@
+services:
+  crowdsec<__instance>:
+    ports:
+      - ${CROWDSEC<__INSTANCE>__IP_6060?}:${CROWDSEC<__INSTANCE>__PORT_6060?}:6060
+      - ${CROWDSEC<__INSTANCE>__IP_8080?}:${CROWDSEC<__INSTANCE>__PORT_8080?}:8080

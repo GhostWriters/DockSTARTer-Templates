@@ -1,0 +1,128 @@
+[app]
+description = "Detects attacks in your logs and shares a community blocklist"
+helptext = "{{|App|}}CrowdSec{{[-]}} reads the logs of your system and apps to find attacks, and decides which addresses to block. It shares them with other users and gets their blocklist in return. A bouncer does the blocking."
+website = "https://www.crowdsec.net/"
+
+["CROWDSEC<__INSTANCE>__IP_6060"]
+helpline = "IP address that the metrics port is open on. The metrics have no login: keep 127.0.0.1 unless you trust every computer that can reach the address."
+
+["CROWDSEC<__INSTANCE>__IP_8080"]
+helpline = "IP address that the local API is open on. Keep 127.0.0.1 unless bouncers or agents on other computers need it."
+
+["CROWDSEC<__INSTANCE>__PORT_6060"]
+helpline = "Port for the metrics that Prometheus can read."
+
+["CROWDSEC<__INSTANCE>__PORT_8080"]
+helpline = "Port for the local API that bouncers and other agents connect to."
+
+["CROWDSEC<__INSTANCE>__TAG"]
+helpline = "Version of the image. A tag that ends with -debian can also read the systemd journal."
+
+[["CROWDSEC<__INSTANCE>__TAG".options]]
+value = "'latest'"
+label = "Latest"
+help = "The latest stable release."
+
+[["CROWDSEC<__INSTANCE>__TAG".options]]
+value = "'latest-debian'"
+label = "Latest, Debian"
+help = "Can also read the systemd journal, which needs an override (see the README)."
+
+[["CROWDSEC<__INSTANCE>__TAG".options]]
+value = "'slim'"
+label = "Slim"
+help = "Smaller, without the notification plugins and the GeoIP database."
+
+["crowdsec<__instance>:AGENT_PASSWORD"]
+helpline = "Password for AGENT_USERNAME."
+
+["crowdsec<__instance>:AGENT_USERNAME"]
+helpline = "Another agent to register here. With DISABLE_LOCAL_API, the name that this agent logs in with."
+
+["crowdsec<__instance>:COLLECTIONS"]
+helpline = "Collections to install, separated by spaces, such as crowdsecurity/nginx crowdsecurity/sshd."
+helptext = "A collection has what CrowdSec needs to read the logs of an app and find attacks in them. Find them on https://hub.crowdsec.net/. crowdsecurity/linux is already installed."
+
+["crowdsec<__instance>:DISABLE_AGENT"]
+helpline = "Whether to only run the local API, without reading logs."
+
+[["crowdsec<__instance>:DISABLE_AGENT".options]]
+value = "'false'"
+label = "Run the agent"
+
+[["crowdsec<__instance>:DISABLE_AGENT".options]]
+value = "'true'"
+label = "Only the local API"
+help = "Don't use it together with DISABLE_LOCAL_API, or nothing runs."
+
+["crowdsec<__instance>:DISABLE_COLLECTIONS"]
+helpline = "Collections to remove, separated by spaces."
+
+["crowdsec<__instance>:DISABLE_LOCAL_API"]
+helpline = "Whether to only run the agent, with the local API of another CrowdSec."
+
+[["crowdsec<__instance>:DISABLE_LOCAL_API".options]]
+value = "'false'"
+label = "Run the local API"
+
+[["crowdsec<__instance>:DISABLE_LOCAL_API".options]]
+value = "'true'"
+label = "Only the agent"
+help = "Also set AGENT_PASSWORD, AGENT_USERNAME and LOCAL_API_URL. Don't use it together with DISABLE_AGENT, or nothing runs."
+
+["crowdsec<__instance>:DISABLE_ONLINE_API"]
+helpline = "Whether to keep CrowdSec from sharing attacks and getting the community blocklist."
+
+[["crowdsec<__instance>:DISABLE_ONLINE_API".options]]
+value = "'false'"
+label = "Share attacks"
+help = "Sends the addresses of attackers to CrowdSec and gets the community blocklist."
+
+[["crowdsec<__instance>:DISABLE_ONLINE_API".options]]
+value = "'true'"
+label = "Don't share attacks"
+help = "Only blocks the attackers that this CrowdSec finds itself."
+
+["crowdsec<__instance>:ENROLL_INSTANCE_NAME"]
+helpline = "Name for this instance in the CrowdSec Console."
+
+["crowdsec<__instance>:ENROLL_KEY"]
+helpline = "Key from https://app.crowdsec.net/ to add this instance to the CrowdSec Console."
+
+["crowdsec<__instance>:ENROLL_TAGS"]
+helpline = "Tags for this instance in the CrowdSec Console, separated by spaces."
+
+["crowdsec<__instance>:LOCAL_API_URL"]
+helpline = "Address of the other local API, such as http://192.168.1.10:8080. Needed with DISABLE_LOCAL_API; otherwise leave it blank."
+
+["crowdsec<__instance>:NO_HUB_UPGRADE"]
+helpline = "Whether to skip updating the installed collections when the container starts."
+
+[["crowdsec<__instance>:NO_HUB_UPGRADE".options]]
+value = "'false'"
+label = "Update"
+
+[["crowdsec<__instance>:NO_HUB_UPGRADE".options]]
+value = "'true'"
+label = "Don't update"
+
+["crowdsec<__instance>:PARSERS"]
+helpline = "Parsers to install, separated by spaces."
+
+["crowdsec<__instance>:POSTOVERFLOWS"]
+helpline = "Postoverflows to install, separated by spaces."
+
+["crowdsec<__instance>:SCENARIOS"]
+helpline = "Scenarios to install, separated by spaces."
+
+["crowdsec<__instance>:USE_WAL"]
+helpline = "Whether the SQLite database uses write-ahead logging, which makes it faster."
+
+[["crowdsec<__instance>:USE_WAL".options]]
+value = "'false'"
+label = "Disabled"
+
+[["crowdsec<__instance>:USE_WAL".options]]
+value = "'true'"
+label = "Enabled"
+help = "Only if the config folder isn't on a network share."
