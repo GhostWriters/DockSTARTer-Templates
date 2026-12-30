@@ -1,0 +1,105 @@
+[app]
+description = "Hard drive health dashboard and S.M.A.R.T. monitoring"
+helptext = "{{|App|}}Scrutiny{{[-]}} is a dashboard for the health of your drives. It records their S.M.A.R.T. data over time and compares it with real-world failure rates. It can run Starosdev's fork, which adds features such as sign-in, or the original by AnalogJ."
+website = "https://github.com/Starosdev/scrutiny"
+
+["SCRUTINY<__INSTANCE>__IMAGE_SOURCE"]
+helpline = "Which image to run: blank for the template's default, starosdev for Starosdev's fork (sign-in and more features), analogj for the original. The original can't use the fork's data, so back up the config folder before switching an app that's already set up."
+
+[["SCRUTINY<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "''"
+label = "Default"
+help = "Follow the template's default image."
+
+[["SCRUTINY<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'starosdev'"
+label = "Starosdev"
+help = "Always use Starosdev's fork (ghcr.io/starosdev/scrutiny), even if the default changes."
+
+[["SCRUTINY<__INSTANCE>__IMAGE_SOURCE".options]]
+value = "'analogj'"
+label = "AnalogJ"
+help = "Use the original image (ghcr.io/analogj/scrutiny). It has no sign-in."
+
+["SCRUTINY<__INSTANCE>__DEVICES"]
+helpline = "Gives Scrutiny access to the drives in the DEVICE_DEV variables. It has no drives to monitor without this."
+helptext = "Set the DEVICE_DEV variables first: the container doesn't start if one of them doesn't exist."
+
+["SCRUTINY<__INSTANCE>__DEVICE_DEV1"]
+helpline = "First drive to monitor, such as /dev/sda, or /dev/nvme0 for an NVMe drive."
+helptext = "Run 'sudo smartctl --scan' or 'lsblk -d' to list your drives. For NVMe, use the controller (/dev/nvme0), not the namespace (/dev/nvme0n1)."
+
+["SCRUTINY<__INSTANCE>__DEVICE_DEV2"]
+helpline = "Second drive to monitor. Leave as it is if you don't have one."
+
+["SCRUTINY<__INSTANCE>__DEVICE_DEV3"]
+helpline = "Third drive to monitor. Leave as it is if you don't have one."
+
+["SCRUTINY<__INSTANCE>__DEVICE_DEV4"]
+helpline = "Fourth drive to monitor. Leave as it is if you don't have one."
+helptext = "The app's README describes how to add more than four."
+
+["scrutiny<__instance>:COLLECTOR_CRON_SCHEDULE"]
+helpline = "When to read the S.M.A.R.T. data of the drives, in cron format."
+
+[["scrutiny<__instance>:COLLECTOR_CRON_SCHEDULE".options]]
+value = "'0 0 * * *'"
+label = "Daily"
+help = "Every day at midnight (default)."
+
+[["scrutiny<__instance>:COLLECTOR_CRON_SCHEDULE".options]]
+value = "'0 */6 * * *'"
+label = "Every 6 hours"
+help = "Four times a day."
+
+["scrutiny<__instance>:COLLECTOR_HOST_ID"]
+helpline = "Name of this computer, by which Scrutiny groups the drives."
+helptext = "Give each computer its own name if more than one reports to the same Scrutiny."
+
+["scrutiny<__instance>:COLLECTOR_RUN_STARTUP"]
+helpline = "starosdev image only: whether to also read the S.M.A.R.T. data when the container starts."
+
+[["scrutiny<__instance>:COLLECTOR_RUN_STARTUP".options]]
+value = "'true'"
+label = "Enabled"
+help = "Read the drives at startup and on the schedule (default)."
+
+[["scrutiny<__instance>:COLLECTOR_RUN_STARTUP".options]]
+value = "'false'"
+label = "Disabled"
+help = "Read the drives only on the schedule."
+
+["scrutiny<__instance>:SCRUTINY_INFLUXDB_29_BACKUP_CONFIRMED"]
+helpline = "starosdev image only: confirms that you've backed up an existing InfluxDB folder, so that Scrutiny may upgrade it."
+helptext = "Only needed for data from the analogj image or an older Scrutiny. A new installation doesn't need it."
+
+[["scrutiny<__instance>:SCRUTINY_INFLUXDB_29_BACKUP_CONFIRMED".options]]
+value = "'false'"
+label = "Not confirmed"
+help = "Older data isn't upgraded, and Scrutiny doesn't start with it (default)."
+
+[["scrutiny<__instance>:SCRUTINY_INFLUXDB_29_BACKUP_CONFIRMED".options]]
+value = "'true'"
+label = "Confirmed"
+help = "Older data is upgraded. Back it up first."
+
+["scrutiny<__instance>:SCRUTINY_WEB_AUTH_ADMIN_PASSWORD"]
+helpline = "starosdev image only: password for the user admin. Leave blank to only allow signing in with the token."
+helptext = "Only used if SCRUTINY_WEB_AUTH_ENABLED is true."
+
+["scrutiny<__instance>:SCRUTINY_WEB_AUTH_ENABLED"]
+helpline = "starosdev image only: whether Scrutiny requires signing in."
+
+[["scrutiny<__instance>:SCRUTINY_WEB_AUTH_ENABLED".options]]
+value = "'false'"
+label = "Disabled"
+help = "Anyone on your network can view and change Scrutiny (default)."
+
+[["scrutiny<__instance>:SCRUTINY_WEB_AUTH_ENABLED".options]]
+value = "'true'"
+label = "Enabled"
+help = "Sign in with the token or the password."
+
+["scrutiny<__instance>:SCRUTINY_WEB_AUTH_TOKEN"]
+helpline = "starosdev image only: token for signing in. Leave blank to have Scrutiny generate one."
+helptext = "Only used if SCRUTINY_WEB_AUTH_ENABLED is true. A generated token is in the file .auth-token in Scrutiny's config folder."

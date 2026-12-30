@@ -1,0 +1,6 @@
+services:
+  scrutiny<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "Hard drive health dashboard and S.M.A.R.T. monitoring"
+      com.dockstarter.appinfo.nicename: "Scrutiny<__Instance>"

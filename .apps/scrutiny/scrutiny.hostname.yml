@@ -1,0 +1,3 @@
+services:
+  scrutiny<__instance>:
+    hostname: ${SCRUTINY<__INSTANCE>__HOSTNAME?}
