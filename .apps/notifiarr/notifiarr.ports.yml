@@ -1,0 +1,4 @@
+services:
+  notifiarr<__instance>:
+    ports:
+      - ${NOTIFIARR<__INSTANCE>__PORT_5454?}:5454
