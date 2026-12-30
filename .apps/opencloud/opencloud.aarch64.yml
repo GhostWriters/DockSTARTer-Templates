@@ -1,0 +1,3 @@
+services:
+  opencloud<__instance>:
+    image: opencloudeu/opencloud:${OPENCLOUD<__INSTANCE>__TAG?}

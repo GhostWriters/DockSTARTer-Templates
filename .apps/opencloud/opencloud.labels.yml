@@ -1,0 +1,6 @@
+services:
+  opencloud<__instance>:
+    labels:
+      com.dockstarter.appinfo.deprecated: "false"
+      com.dockstarter.appinfo.description: "File sync, sharing and collaboration platform"
+      com.dockstarter.appinfo.nicename: "OpenCloud<__Instance>"

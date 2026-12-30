@@ -1,0 +1,4 @@
+services:
+  opencloud<__instance>:
+    ports:
+      - ${OPENCLOUD<__INSTANCE>__PORT_9200?}:9200
