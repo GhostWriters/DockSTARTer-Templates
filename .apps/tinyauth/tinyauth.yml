@@ -1,0 +1,11 @@
+services:
+  tinyauth<__instance>:
+    container_name: ${TINYAUTH<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.tinyauth<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${TINYAUTH<__INSTANCE>__RESTART?}
+    user: ${PUID?}:${PGID?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/tinyauth<__instance>:/data

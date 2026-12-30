@@ -1,0 +1,43 @@
+[app]
+description = "Tiny authentication and authorization server for your apps"
+helptext = "{{|App|}}Tinyauth{{[-]}} adds a login screen in front of your apps through your reverse proxy, with local users, OAuth or LDAP."
+website = "https://tinyauth.app/"
+
+["TINYAUTH<__INSTANCE>__IP_3000"]
+helpline = "Address that the port is open on. Blank means every address."
+helptext = "Only your reverse proxy should be able to reach Tinyauth. A proxy on the same Docker network doesn't need this port."
+
+["tinyauth<__instance>:TINYAUTH_ANALYTICS_ENABLED"]
+helpline = "Whether Tinyauth sends its version and an anonymous ID to its developers every 12 hours."
+
+[["tinyauth<__instance>:TINYAUTH_ANALYTICS_ENABLED".options]]
+value = "'true'"
+label = "Enabled"
+
+[["tinyauth<__instance>:TINYAUTH_ANALYTICS_ENABLED".options]]
+value = "'false'"
+label = "Disabled"
+
+["tinyauth<__instance>:TINYAUTH_APPURL"]
+helpline = "Address where you open Tinyauth, such as https://tinyauth.example.com. Required."
+helptext = "Tinyauth doesn't start without it. Your apps must be on subdomains of the same domain."
+
+["tinyauth<__instance>:TINYAUTH_AUTH_SECURECOOKIE"]
+helpline = "Whether browsers only send the login cookie over HTTPS."
+
+[["tinyauth<__instance>:TINYAUTH_AUTH_SECURECOOKIE".options]]
+value = "'false'"
+label = "Disabled"
+
+[["tinyauth<__instance>:TINYAUTH_AUTH_SECURECOOKIE".options]]
+value = "'true'"
+label = "Enabled"
+help = "You can only log in over HTTPS."
+
+["tinyauth<__instance>:TINYAUTH_AUTH_TRUSTEDPROXIES"]
+helpline = "Addresses or subnets of your reverse proxy, separated by commas, such as 172.17.0.0/16."
+helptext = "Tinyauth needs it to see the real addresses of visitors. Rules for IP addresses don't work without it."
+
+["tinyauth<__instance>:TINYAUTH_AUTH_USERS"]
+helpline = "Users as name:hash, separated by commas. Keep the single quotes around the value."
+helptext = "Tinyauth doesn't start without users, unless you set up another way to log in, such as OAuth. Create a user with `docker run -it --rm ghcr.io/tinyauthapp/tinyauth:v5 user create --interactive`, without the format for Docker."

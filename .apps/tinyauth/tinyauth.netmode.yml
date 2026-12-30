@@ -1,0 +1,3 @@
+services:
+  tinyauth<__instance>:
+    network_mode: ${TINYAUTH<__INSTANCE>__NETWORK_MODE?}

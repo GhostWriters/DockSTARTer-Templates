@@ -1,0 +1,3 @@
+services:
+  tinyauth<__instance>:
+    hostname: ${TINYAUTH<__INSTANCE>__HOSTNAME?}

@@ -1,0 +1,4 @@
+services:
+  tinyauth<__instance>:
+    ports:
+      - ${TINYAUTH<__INSTANCE>__IP_3000?}:${TINYAUTH<__INSTANCE>__PORT_3000?}:3000
