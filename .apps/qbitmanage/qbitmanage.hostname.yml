@@ -1,0 +1,3 @@
+services:
+  qbitmanage<__instance>:
+    hostname: ${QBITMANAGE<__INSTANCE>__HOSTNAME?}

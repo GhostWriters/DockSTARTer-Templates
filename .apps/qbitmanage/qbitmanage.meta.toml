@@ -1,0 +1,207 @@
+[app]
+displayname = "qbit_manage"
+description = "Automates tedious qBittorrent tasks: tags, categories, share limits and clean-up"
+helptext = "{{|App|}}qbit_manage{{[-]}} automates tedious tasks in {{|App|}}qBittorrent{{[-]}}. It sets tags, categories and share limits, removes unregistered torrents, and cleans up orphaned files."
+website = "https://github.com/StuffAnThings/qbit_manage"
+
+["QBITMANAGE<__INSTANCE>__IP_8181"]
+helpline = "Address of this computer that the web UI is open on."
+helptext = "127.0.0.1 allows only this computer. Use its LAN address to open the web UI from other devices, or leave it blank for every address."
+
+["qbitmanage<__instance>:QBT_BASE_URL"]
+helpline = "Path of the web UI behind a reverse proxy, such as /qbitmanage. Leave blank for the root."
+
+["qbitmanage<__instance>:QBT_CAT_UPDATE"]
+helpline = "Sets the categories of torrents by their save path."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_CAT_UPDATE".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves categories alone."
+
+[["qbitmanage<__instance>:QBT_CAT_UPDATE".options]]
+value = "'true'"
+label = "Enabled"
+help = "Uses the cat section of config.yml."
+
+["qbitmanage<__instance>:QBT_DRY_RUN"]
+helpline = "Only logs what would happen, without changing anything."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_DRY_RUN".options]]
+value = "'false'"
+label = "Disabled"
+help = "Runs the enabled commands for real."
+
+[["qbitmanage<__instance>:QBT_DRY_RUN".options]]
+value = "'true'"
+label = "Enabled"
+help = "Changes nothing. Use this to try out your settings."
+
+["qbitmanage<__instance>:QBT_LOG_LEVEL"]
+helpline = "How much is logged."
+
+[["qbitmanage<__instance>:QBT_LOG_LEVEL".options]]
+value = "'INFO'"
+label = "Info"
+help = "The default."
+
+[["qbitmanage<__instance>:QBT_LOG_LEVEL".options]]
+value = "'DEBUG'"
+label = "Debug"
+help = "More detail, for finding problems."
+
+["qbitmanage<__instance>:QBT_RECHECK"]
+helpline = "Rechecks paused torrents and resumes the complete ones."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_RECHECK".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves paused torrents alone."
+
+[["qbitmanage<__instance>:QBT_RECHECK".options]]
+value = "'true'"
+label = "Enabled"
+help = "Rechecks them, smallest first."
+
+["qbitmanage<__instance>:QBT_REM_ORPHANED"]
+helpline = "Moves files that no torrent uses out of root_dir."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_REM_ORPHANED".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves those files alone."
+
+[["qbitmanage<__instance>:QBT_REM_ORPHANED".options]]
+value = "'true'"
+label = "Enabled"
+help = "Moves them to the orphaned data folder, which is emptied later. Try it with QBT_DRY_RUN first."
+
+["qbitmanage<__instance>:QBT_REM_UNREGISTERED"]
+helpline = "Removes torrents that their tracker doesn't know anymore."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_REM_UNREGISTERED".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves those torrents alone."
+
+[["qbitmanage<__instance>:QBT_REM_UNREGISTERED".options]]
+value = "'true'"
+label = "Enabled"
+help = "Removes the data too, if it isn't cross-seeded. Try it with QBT_DRY_RUN first."
+
+["qbitmanage<__instance>:QBT_SCHEDULE"]
+helpline = "Minutes between runs, or a cron schedule."
+helptext = "For example 1440 for once a day, or 0 4 * * * for every day at 4:00."
+
+["qbitmanage<__instance>:QBT_SHARE_LIMITS"]
+helpline = "Applies share limits to groups of torrents."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_SHARE_LIMITS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves share limits alone."
+
+[["qbitmanage<__instance>:QBT_SHARE_LIMITS".options]]
+value = "'true'"
+label = "Enabled"
+help = "Uses the share_limits section of config.yml."
+
+["qbitmanage<__instance>:QBT_SKIP_CLEANUP"]
+helpline = "Doesn't empty the recycle bin and the orphaned data folder."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_SKIP_CLEANUP".options]]
+value = "'false'"
+label = "Disabled"
+help = "Empties them as set in config.yml."
+
+[["qbitmanage<__instance>:QBT_SKIP_CLEANUP".options]]
+value = "'true'"
+label = "Enabled"
+help = "Keeps their files."
+
+["qbitmanage<__instance>:QBT_SKIP_QB_VERSION_CHECK"]
+helpline = "Works with qBittorrent versions that qbit_manage doesn't support yet."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_SKIP_QB_VERSION_CHECK".options]]
+value = "'false'"
+label = "Disabled"
+help = "Stops with an error if the qBittorrent version isn't supported (recommended)."
+
+[["qbitmanage<__instance>:QBT_SKIP_QB_VERSION_CHECK".options]]
+value = "'true'"
+label = "Enabled"
+help = "Doesn't check the version. This may cause problems, and qbit_manage gives no support for it."
+
+["qbitmanage<__instance>:QBT_STARTUP_DELAY"]
+helpline = "Seconds to wait before the first run."
+
+["qbitmanage<__instance>:QBT_TAG_NOHARDLINKS"]
+helpline = "Tags torrents that have no hard links outside root_dir."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_TAG_NOHARDLINKS".options]]
+value = "'false'"
+label = "Disabled"
+help = "Doesn't look for hard links."
+
+[["qbitmanage<__instance>:QBT_TAG_NOHARDLINKS".options]]
+value = "'true'"
+label = "Enabled"
+help = "Uses the nohardlinks section of config.yml."
+
+["qbitmanage<__instance>:QBT_TAG_TRACKER_ERROR"]
+helpline = "Tags torrents without a working tracker."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_TAG_TRACKER_ERROR".options]]
+value = "'false'"
+label = "Disabled"
+help = "Doesn't tag them."
+
+[["qbitmanage<__instance>:QBT_TAG_TRACKER_ERROR".options]]
+value = "'true'"
+label = "Enabled"
+help = "Tags them."
+
+["qbitmanage<__instance>:QBT_TAG_UPDATE"]
+helpline = "Sets the tags of torrents by their tracker."
+helptext = "Only used if config.yml has no commands section."
+
+[["qbitmanage<__instance>:QBT_TAG_UPDATE".options]]
+value = "'false'"
+label = "Disabled"
+help = "Leaves tags alone."
+
+[["qbitmanage<__instance>:QBT_TAG_UPDATE".options]]
+value = "'true'"
+label = "Enabled"
+help = "Uses the tracker section of config.yml."
+
+["qbitmanage<__instance>:QBT_WEB_PASSWORD"]
+helpline = "Password for the web UI, only used on the first start."
+helptext = "It needs 8 or more characters and 3 of: upper case, lower case, number, special character. If it's blank, qbit_manage makes one and saves it in qbm_initial_password.txt in its config folder."
+
+["qbitmanage<__instance>:QBT_WEB_SERVER"]
+helpline = "Turns the web UI and API on."
+
+[["qbitmanage<__instance>:QBT_WEB_SERVER".options]]
+value = "'true'"
+label = "Enabled"
+help = "Always needs a login."
+
+[["qbitmanage<__instance>:QBT_WEB_SERVER".options]]
+value = "'false'"
+label = "Disabled"
+help = "Only runs the schedule. Edit config.yml by hand."
+
+["qbitmanage<__instance>:QBT_WEB_USERNAME"]
+helpline = "User name for the web UI, only used on the first start."
+helptext = "Set QBT_WEB_PASSWORD too."
