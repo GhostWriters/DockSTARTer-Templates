@@ -1,4 +1,5 @@
 [app]
+displayname = "Portainer Agent"
 description = "An agent used to manage all the resources in a Swarm cluster"
 helptext = "The {{|App|}}Portainer Agent{{[-]}} allows the Docker host to be managed by an instance of {{|App|}}Portainer{{[-]}} running on another machine."
 website = "https://github.com/portainer/agent"

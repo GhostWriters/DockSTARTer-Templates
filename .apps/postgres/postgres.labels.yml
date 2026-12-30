@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: The PostgreSQL object-relational database system provides reliability and data integrity.
+      com.dockstarter.appinfo.displayname: "PostgreSQL"
       com.dockstarter.appinfo.nicename: "Postgres<__Instance>"

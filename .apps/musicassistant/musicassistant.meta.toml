@@ -1,4 +1,5 @@
 [app]
+displayname = "Music Assistant"
 description = "Music library manager for streaming to players and Home Assistant"
 helptext = "{{|App|}}Music Assistant{{[-]}} is a music library manager that connects your streaming services and local music to players like Sonos, Cast, AirPlay and Home Assistant."
 website = "https://music-assistant.io/"

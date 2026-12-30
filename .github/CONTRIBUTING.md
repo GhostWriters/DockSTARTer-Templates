@@ -50,6 +50,7 @@ Once your pull request is merged, remove your user template, or hide it by start
   - `<appname>.labels.yml` sets the labels used by the app menu:
     - `com.dockstarter.appinfo.deprecated: "<true|false>"` indicates if an app is deprecated
     - `com.dockstarter.appinfo.description: "<Description>"` will show the description in the menus
+    - `com.dockstarter.appinfo.displayname: "<App Name>"` is the app's own name, such as `Home Assistant`, for the menus and the headings in the `.env` files. Leave it out if it only differs from the `nicename` in upper and lower case. Put it in `<appname>.meta.toml` too
     - `com.dockstarter.appinfo.nicename: "<AppName>"` must match `<appname><__Instance>` exactly but can have mixed case and no spaces. Ex: `Portainer<__Instance>`
   - `<appname>.hostname.yml` sets the hostname from the `<APPNAME>__HOSTNAME` variable
   - `<appname>.storage.yml`, `<appname>.storage2.yml`, `<appname>.storage3.yml`, `<appname>.storage4.yml` mount `${DOCKER_VOLUME_STORAGE}`, `${DOCKER_VOLUME_STORAGE2}`, etc. Omit any that aren't needed
@@ -116,9 +117,9 @@ So `.apps/prometheus/config/prometheus/etc/prometheus.yml` becomes `~/.config/ap
   paths = ["${DOCKER_VOLUME_CONFIG}/<appname><__instance>/upload"]
   ```
 
-- `<appname>.meta.toml` holds the help texts and the lists of values that DockSTARTer2 shows for the app and its variables. Run `python3 .github/scripts/check_meta_toml.py .apps` to check it
+- `<appname>.meta.toml` holds the help texts and the lists of values that DockSTARTer2 shows for the app and its variables. `displayname = "<App Name>"` in its `[app]` section has to be the same as in `<appname>.labels.yml`, where DockSTARTer reads it. Run `python3 .github/scripts/check_meta_toml.py .apps` to check it
 - `<appname>.migrate` renames variables from earlier versions of a template. Each line has the new name followed by the old names, separated by `|`. When you rename a variable, add a line for it here
-- `README.md` is the app's page on the documentation site. Copy its start from `.apps/.TEMPLATE/README.md`: above `## Description` it has the Compose Templates badge and a table with one row for each image that the app can use. The badges in a row name the image from the `.x86_64.yml` and `.aarch64.yml` files. For an image on `ghcr.io`, use the GitHub Container Registry badge, as in `.apps/homeio/README.md`. Run `python3 .github/scripts/check_readme_images.py .apps` to check it. When you mention another app that we have a template for, link its first mention to that app's page, such as `[Sonarr](../sonarr/README.md)`; the documentation site and DockSTARTer2 change these links so that they work there too
+- `README.md` is the app's page on the documentation site. Its title is the app's `displayname`, if it has one, and texts that mention the app use that name too. Write the name out: GitHub and the documentation site don't fill in placeholders such as `<App Name>`. Copy its start from `.apps/.TEMPLATE/README.md`: above `## Description` it has the Compose Templates badge and a table with one row for each image that the app can use. The badges in a row name the image from the `.x86_64.yml` and `.aarch64.yml` files. For an image on `ghcr.io`, use the GitHub Container Registry badge, as in `.apps/homeio/README.md`. Run `python3 .github/scripts/check_readme_images.py .apps` to check it. When you mention another app that we have a template for, link its first mention to that app's page, such as `[Sonarr](../sonarr/README.md)`; the documentation site and DockSTARTer2 change these links so that they work there too
 
 ## Markdown files
 

@@ -7,7 +7,7 @@
 
 ## Description
 
-[http-server](https://github.com/patrickdappollonio/http-server) is a simple binary to provide a static http server from a given folder.
+[HTTP Server](https://github.com/patrickdappollonio/http-server) is a simple binary to provide a static http server from a given folder.
 
 ## Install/Setup
 

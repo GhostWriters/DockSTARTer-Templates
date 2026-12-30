@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Free service which will point a DNS to an IP of your choice"
+      com.dockstarter.appinfo.displayname: "CloudFlare DDNS"
       com.dockstarter.appinfo.nicename: "CloudFlareDDNS<__Instance>"

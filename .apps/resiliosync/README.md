@@ -1,4 +1,4 @@
-# Resilio-sync
+# Resilio Sync
 
 [![Compose Templates](https://img.shields.io/static/v1?style=flat-square&color=607D8B&label=compose&message=templates)](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/resiliosync)
 
@@ -7,7 +7,7 @@
 
 ## Description
 
-[Resilio-sync](https://www.resilio.com) (formerly BitTorrent Sync) uses the
+[Resilio Sync](https://www.resilio.com) (formerly BitTorrent Sync) uses the
 BitTorrent protocol to sync files and folders between all of your devices. There
 are both free and paid versions, this container supports both. There is an
 official sync image but we created this one as it supports user mapping to

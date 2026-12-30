@@ -1,4 +1,5 @@
 [app]
+displayname = "HTTP Server"
 description = "{{|App|}}http-server{{[-]}} is a simple binary to provide a static http server from a given folder."
 helptext = "http-server is a simple binary to provide a static http server from a given folder."
 website = "https://github.com/patrickdappollonio/http-server"

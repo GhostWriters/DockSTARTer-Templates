@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Docker image to run Samba to provide a compatible Time Machine for macOS"
+      com.dockstarter.appinfo.displayname: "Time Machine"
       com.dockstarter.appinfo.nicename: "TimeMachine<__Instance>"

@@ -1,4 +1,5 @@
 [app]
+displayname = "Tdarr Node"
 description = "{{|App|}}Tdarr Node{{[-]}} is a self hosted module used for encoding in conjunction with {{|App|}}Tdarr{{[-]}}"
 helptext = "{{|App|}}Tdarr Node{{[-]}} is a companion module to {{|App|}}Tdarr{{[-]}}. Nodes are a cross-platform module which work together with {{|App|}}Tdarr{{[-]}} to process your files. Can be run on same machine as {{|App|}}Tdarr{{[-]}} or remotely."
 website = "https://dockstarter.com/apps/tdarr"

@@ -1,4 +1,5 @@
 [app]
+displayname = "Kiwix-Serve"
 description = "{{|App|}}Kiwix{{[-]}} HTTP daemon"
 helptext = "{{|App|}}Kiwix{{[-]}} lets you access free knowledge – even offline. Store Wikipedia or any website on your mobile phone or computer, easily."
 website = "https://www.kiwix.org/en/"

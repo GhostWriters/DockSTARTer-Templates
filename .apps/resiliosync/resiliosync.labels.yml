@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "A fast, reliable, and simple P2P file sync and share solution"
+      com.dockstarter.appinfo.displayname: "Resilio Sync"
       com.dockstarter.appinfo.nicename: "ResilioSync<__Instance>"

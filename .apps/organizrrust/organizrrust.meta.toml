@@ -1,6 +1,7 @@
 [app]
+displayname = "Organizr (Rust)"
 description = "HTPC/Homelab Services Organizer in Rust"
-helptext = "{{|App|}}OrganizrRust{{[-]}} is one start page for your home server. It shows your applications as tabs, and your login decides which ones you see. It's a rewrite of PHP {{|App|}}Organizr{{[-]}} in Rust that keeps its API, and it's still beta software."
+helptext = "{{|App|}}Organizr (Rust){{[-]}} is one start page for your home server. It shows your applications as tabs, and your login decides which ones you see. It's a rewrite of PHP {{|App|}}Organizr{{[-]}} in Rust that keeps its API, and it's still beta software."
 website = "https://github.com/tronyx/organizr-rust"
 
 ["organizrrust<__instance>:ORGANIZR_ALLOWED_HOSTS"]

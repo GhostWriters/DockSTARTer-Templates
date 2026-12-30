@@ -55,10 +55,10 @@ Netdata will not pick up CPU temps by default from a Raspberry Pi. To activate
 chart for the Pi's CPU temp add a file with name `charts.d.conf` in the Netdata
 config directory and add the following line. `sensors=force`
 
-### How To Get Data From Netdata To HomeAssistant
+### How To Get Data From Netdata To Home Assistant
 
-To identify the correct data group and element to input in netdata home
-assistant component use
+To identify the correct data group and element to input in the Netdata
+component of [Home Assistant](../homeassistant/README.md) use
 `http://yournetdataip:19999/api/v1/allmetrics?format=json`
 
 ### Monitor services with Netdata

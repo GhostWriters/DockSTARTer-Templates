@@ -1,4 +1,5 @@
 [app]
+displayname = "Firefly III"
 description = "A personal finance manager"
 helptext = "{{|App|}}Firefly III{{[-]}} is a personal finances manager."
 website = "https://github.com/firefly-iii/firefly-iii"
