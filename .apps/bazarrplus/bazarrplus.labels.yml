@@ -3,4 +3,5 @@ services:
     labels:
       com.dockstarter.appinfo.deprecated: "false"
       com.dockstarter.appinfo.description: "Subtitles for movies, TV and sports, with or without Sonarr and Radarr"
+      com.dockstarter.appinfo.displayname: "Bazarr+"
       com.dockstarter.appinfo.nicename: "BazarrPlus<__Instance>"

@@ -1,4 +1,5 @@
 [app]
+displayname = "Bazarr+"
 description = "Subtitles for movies, TV and sports, with or without Sonarr and Radarr"
 helptext = "{{|App|}}Bazarr+{{[-]}} is a fork of {{|App|}}Bazarr{{[-]}} that also works without a library. It finds, downloads, syncs and translates subtitles for movies, TV and sports."
 website = "https://lavx.github.io/bazarr/"
