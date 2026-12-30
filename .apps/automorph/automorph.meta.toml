@@ -1,0 +1,34 @@
+[app]
+description = "Patches Android apps automatically and shares them with your devices"
+helptext = "{{|App|}}AutoMorph{{[-]}} downloads Android apps, patches them with Morphe Desktop when a new version of the patches comes out, and shares the results through its web interface, Obtainium or F-Droid."
+website = "https://github.com/holjab/AutoMorph"
+
+["AUTOMORPH<__INSTANCE>__IP_8080"]
+helpline = "IP address that the port is open on. AutoMorph has no login: use 127.0.0.1 if you don't trust every computer on your network."
+
+["automorph<__instance>:BASE_URL"]
+helpline = "Address of AutoMorph for Obtainium and F-Droid when not using a tunnel, such as http://192.168.1.100:8080."
+
+["automorph<__instance>:CLOUDFLARE_TUNNEL_URL"]
+helpline = "Public address of your Cloudflare Tunnel. Leave blank if you don't use one."
+
+["automorph<__instance>:GITHUB_TOKEN"]
+helpline = "Optional GitHub token, without any permissions, that raises the limit of 60 requests an hour."
+
+["automorph<__instance>:GOOPDL_AAS_TOKEN"]
+helpline = "AAS token of the Google account for Google Play downloads. Leave blank to download anonymously."
+
+["automorph<__instance>:GOOPDL_ACCOUNT_EMAIL"]
+helpline = "Google account for Google Play downloads. Use a disposable one, never your own."
+
+["automorph<__instance>:PANGOLIN_URL"]
+helpline = "Public address of your Pangolin tunnel. Leave blank if you don't use one."
+
+["automorph<__instance>:SMTP_PASSWORD"]
+helpline = "Password for sending email reports. For Gmail, use an App Password."
+
+["automorph<__instance>:SMTP_USERNAME"]
+helpline = "User name for sending email reports. Leave blank if you don't want any."
+
+["automorph<__instance>:TAILSCALE_FUNNEL_URL"]
+helpline = "Public address of your Tailscale Funnel. Leave blank if you don't use one."

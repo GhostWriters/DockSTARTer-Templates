@@ -1,0 +1,4 @@
+services:
+  automorph<__instance>:
+    ports:
+      - ${AUTOMORPH<__INSTANCE>__IP_8080?}:${AUTOMORPH<__INSTANCE>__PORT_8080?}:8080
