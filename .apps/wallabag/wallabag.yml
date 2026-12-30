@@ -1,0 +1,11 @@
+services:
+  wallabag<__instance>:
+    container_name: ${WALLABAG<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.wallabag<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${WALLABAG<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${DOCKER_VOLUME_CONFIG?}/wallabag<__instance>/data:/var/www/wallabag/data
+      - ${DOCKER_VOLUME_CONFIG?}/wallabag<__instance>/images:/var/www/wallabag/web/assets/images

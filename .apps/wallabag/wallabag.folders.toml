@@ -1,0 +1,6 @@
+[[folders]]
+user = "65534:65534" # the user that the image runs as
+paths = [
+  "${DOCKER_VOLUME_CONFIG}/wallabag<__instance>/data",
+  "${DOCKER_VOLUME_CONFIG}/wallabag<__instance>/images",
+]
