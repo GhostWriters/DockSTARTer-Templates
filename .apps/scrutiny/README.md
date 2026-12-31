@@ -34,8 +34,9 @@ the other one ignores them.
 
 You can move from `analogj` to `starosdev` and keep your history, as described
 under [Moving from another Scrutiny](#moving-from-another-scrutiny). The other
-way doesn't work: `analogj` can't use the data of `starosdev`, so start it with an
-empty config folder.
+way doesn't work: `analogj` can't use the data of `starosdev`. To switch to it,
+stop Scrutiny and move both of its folders, `config` and `influxdb`, out of
+`${DOCKER_VOLUME_CONFIG}/scrutiny` first, so that it starts without data.
 
 ### Choose your drives
 
@@ -89,5 +90,5 @@ The `starosdev` image takes over the data of `analogj`, but it upgrades InfluxDB
 to version 2.9, and doesn't start until you confirm that you have a backup:
 
 1. Stop the old container and back up its config and InfluxDB folders.
-1. If it wasn't this template's, copy their contents to `config` and `influxdb` in `~/.config/appdata/scrutiny`.
+1. If it wasn't this template's, copy their contents to `config` and `influxdb` in `${DOCKER_VOLUME_CONFIG}/scrutiny` (`~/.config/appdata/scrutiny` by default).
 1. Set `SCRUTINY_INFLUXDB_29_BACKUP_CONFIRMED='true'` in `.env.app.scrutiny`, then start the `starosdev` image.
