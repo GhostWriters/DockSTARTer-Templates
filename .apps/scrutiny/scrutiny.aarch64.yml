@@ -1,0 +1,3 @@
+services:
+  scrutiny<__instance>:
+    image: ghcr.io/starosdev/scrutiny:${SCRUTINY<__INSTANCE>__TAG?}

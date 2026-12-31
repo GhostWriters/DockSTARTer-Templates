@@ -1,0 +1,7 @@
+services:
+  scrutiny<__instance>:
+    devices:
+      - ${SCRUTINY<__INSTANCE>__DEVICE_DEV1}
+      - ${SCRUTINY<__INSTANCE>__DEVICE_DEV2}
+      - ${SCRUTINY<__INSTANCE>__DEVICE_DEV3}
+      - ${SCRUTINY<__INSTANCE>__DEVICE_DEV4}

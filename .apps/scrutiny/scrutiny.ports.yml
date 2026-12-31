@@ -1,0 +1,4 @@
+services:
+  scrutiny<__instance>:
+    ports:
+      - ${SCRUTINY<__INSTANCE>__PORT_8080?}:8080

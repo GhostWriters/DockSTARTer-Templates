@@ -1,0 +1,15 @@
+services:
+  scrutiny<__instance>:
+    cap_add:
+      - SYS_ADMIN # Required for NVMe drives
+      - SYS_RAWIO
+    container_name: ${SCRUTINY<__INSTANCE>__CONTAINER_NAME?}
+    env_file: .env.app.scrutiny<__instance>
+    environment:
+      - TZ=${TZ?}
+    restart: ${SCRUTINY<__INSTANCE>__RESTART?}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /run/udev:/run/udev:ro
+      - ${DOCKER_VOLUME_CONFIG?}/scrutiny<__instance>/config:/opt/scrutiny/config
+      - ${DOCKER_VOLUME_CONFIG?}/scrutiny<__instance>/influxdb:/opt/scrutiny/influxdb
